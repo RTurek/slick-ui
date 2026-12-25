@@ -11,12 +11,7 @@
       }
     }
   },
-  "parser": "@babel/eslint-parser",
-  "parserOptions": {
-    "ecmaFeatures": {
-      "experimentalDecorators": true
-    }
-  },
+  "parser": "@typescript-eslint/parser",
   "extends": [
     "airbnb",
     "plugin:jest/recommended",
@@ -33,6 +28,7 @@
     "arrow-parens": "off",
     "comma-dangle": ["error", "never"],
     "implicit-arrow-linebreak": "off",
+    "import/extensions": ["error", "ignorePackages", { "ts": "never", "tsx": "never" }],
     "import/named": "off",
     "import/no-extraneous-dependencies": [
       "error",
@@ -50,6 +46,7 @@
     "react/destructuring-assignment": "off",
     "react/forbid-prop-types": "off",
     "react/jsx-curly-newline": "off",
+    "react/jsx-filename-extension": ["error", { "extensions": [".tsx"] }],
     "react/jsx-fragments": "off",
     "react/jsx-one-expression-per-line": "off",
     "react/jsx-props-no-spreading": "off",
@@ -57,7 +54,9 @@
     "react/jsx-wrap-multilines": "off",
     "react/no-access-state-in-setstate": "off",
     "react/no-did-update-set-state": "off",
-    "react/prop-types": ["error", { "ignore": ["tracking"] }],
+    "react/prop-types": "off",
+    "react/react-in-jsx-scope": "off",
+    "react/require-default-props": "off",
     "react/sort-comp": "off",
     "react/state-in-constructor": "off",
     "react-hooks/rules-of-hooks": "error",

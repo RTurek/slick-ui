@@ -1,4 +1,6 @@
-export default function getColorFromTheme(theme, color) {
+import { Theme } from '@material-ui/core/styles';
+
+export default function getColorFromTheme(theme: Theme, color?: string) {
   try {
     switch (color) {
       case 'textSecondary':
@@ -24,7 +26,6 @@ export default function getColorFromTheme(theme, color) {
       case 'darkGrey':
       case 'darkOrange':
       case 'darkGreen':
-      case 'modernBlack':
       case 'backgroundColor':
         if (theme.palette[color]) {
           return theme.palette[color].main;

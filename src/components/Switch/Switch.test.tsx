@@ -1,16 +1,16 @@
-import React from 'react';
 import renderer from 'react-test-renderer';
-import Button from './Button';
+import Switch from './Switch';
 import ThemeWrapper from '../../styles/ThemeWrapper';
 
-test('Button should render', () => {
+test('Switch should render', () => {
   const component = (
     <ThemeWrapper>
-      <Button
-        color="primary"
-      >
-        This Is A Test
-      </Button>
+      <Switch
+        id="test"
+        data-test-id="jest-test-switch-1"
+        onChange={() => {}}
+        checked
+      />
     </ThemeWrapper>
   );
   const tree = renderer.create(component).toJSON();

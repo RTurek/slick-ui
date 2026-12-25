@@ -1,4 +1,3 @@
-import React from 'react';
 import { withInfo } from '@storybook/addon-info';
 import { boolean, select, object, text } from '@storybook/addon-knobs';
 import { storybookStyles } from '../../../.storybook/storybookTheming';
@@ -22,7 +21,7 @@ const VARIANTS = [
   'overline',
   'srOnly',
   'inherit'
-];
+] as const;
 
 export default {
   title: 'Core / Typography',
@@ -50,13 +49,12 @@ export const typographyList = () => (
             variant={variant}
             {...{
               align: select('align', [
-                'initial',
                 'inherit',
                 'left',
                 'center',
                 'right',
                 'justify'
-              ], 'left'),
+              ] as const, 'left'),
               color: select('color', [
                 'inherit',
                 'primary',
@@ -66,8 +64,8 @@ export const typographyList = () => (
                 'error',
                 'warning',
                 'success'
-              ]),
-              display: select('display', ['initial', 'block', 'inline']),
+              ] as const, 'textPrimary'),
+              display: select('display', ['initial', 'block', 'inline'] as const, 'initial'),
               gutterBottom: boolean('gutterBottom', false),
               noWrap: boolean('noWrap', false),
               paragraph: boolean('paragraph', false),

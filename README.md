@@ -15,6 +15,7 @@ Frontend architecture, ui component development, accessibility, clean and mainta
 
 _Things I'm playing around with for this project just to practice and learn..._
 - React.js
+- TypeScript
 - Material-UI
 - Semantic HTML
 - styled-components (css-in-js)
@@ -25,7 +26,6 @@ _Things I'm playing around with for this project just to practice and learn..._
 - CircleCI
 - Codecov
 - (not yet) tailwindcss (utility based css)
-- (not yet) TypeScript
 - (not yet) Custom HTML Elements (web components)
 - Accessibility testing
 

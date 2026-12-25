@@ -1,4 +1,3 @@
-import React from 'react';
 import { boolean, select } from '@storybook/addon-knobs';
 import { withActions } from '@storybook/addon-actions';
 import { withInfo } from '@storybook/addon-info';

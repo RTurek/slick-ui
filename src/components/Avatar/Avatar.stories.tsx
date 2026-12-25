@@ -1,21 +1,13 @@
-import React from 'react';
 import { withInfo } from '@storybook/addon-info';
 import { select, text } from '@storybook/addon-knobs';
 import AccountCircle from '@material-ui/icons/AccountCircle';
 import Avatar from './Avatar';
 import StoryWrapper from '../../styles/StoryWrapper';
+import { AVATAR_SIZE_OPTIONS } from '../../styles/sizes';
 import { storybookStyles } from '../../../.storybook/storybookTheming';
 import avatarNotes from './avatarNotes.md';
 
-const defaultSize = 'small';
-
-const sizeOptions = {
-  xxsmall: 'xxsmall',
-  xsmall: 'xsmall',
-  small: 'small',
-  medium: 'medium',
-  large: 'large'
-};
+const selectSize = () => select('Size', AVATAR_SIZE_OPTIONS, 'small');
 
 export default {
   title: 'Core / Avatar',
@@ -40,7 +32,7 @@ export const sandbox = () => (
       firstName={text('First Name', 'Sandbox')}
       lastName={text('Last Name', 'User')}
       imageUrl={text('Avatar Source URL', 'http://placekitten.com/g/60/60')}
-      size={select('Size', sizeOptions, defaultSize)}
+      size={selectSize()}
     />
   </StoryWrapper>
 );
@@ -56,7 +48,7 @@ export const withImage = () => (
       firstName="Erwin"
       lastName="Schrödinger"
       imageUrl="http://placekitten.com/60/60"
-      size={select('Size', sizeOptions, defaultSize)}
+      size={selectSize()}
     />
   </StoryWrapper>
 );
@@ -71,7 +63,7 @@ export const withInitials = () => (
     <Avatar
       firstName="Erwin"
       lastName="Schrödinger"
-      size={select('Size', sizeOptions, defaultSize)}
+      size={selectSize()}
     />
   </StoryWrapper>
 );
@@ -101,7 +93,7 @@ withInitials.story = {
 
 export const placeholderSvg = () => (
   <StoryWrapper>
-    <Avatar size={select('Size', sizeOptions, defaultSize)} />
+    <Avatar size={selectSize()} />
   </StoryWrapper>
 );
 
