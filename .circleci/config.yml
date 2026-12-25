@@ -20,11 +20,41 @@ orbs:
 #           file: ./coverage/lcov-report
 #           token: CODECOV_TOKEN
 
+# Temporary: one job per suspect, to find out why `test` fails before it runs anything
+jobs:
+  probe-default-size:
+    docker:
+      - image: cimg/node:16.10
+    steps:
+      - run: node -v
+  probe-medium-size:
+    docker:
+      - image: cimg/node:16.10
+    resource_class: medium
+    steps:
+      - run: node -v
+  probe-ssh-checkout:
+    docker:
+      - image: cimg/node:16.10
+    resource_class: medium
+    steps:
+      - checkout
+  probe-https-checkout:
+    docker:
+      - image: cimg/node:16.10
+    resource_class: medium
+    steps:
+      - run: git clone --depth 1 "https://github.com/$CIRCLE_PROJECT_USERNAME/$CIRCLE_PROJECT_REPONAME" .
+
 # Invoke jobs via workflows
 # See: https://circleci.com/docs/2.0/configuration-reference/#workflows
 workflows:
   test:
     jobs:
+      - probe-default-size
+      - probe-medium-size
+      - probe-ssh-checkout
+      - probe-https-checkout
       - node/test:
           executor:
             name: node/default
