@@ -1,4 +1,6 @@
+.playwright-cli/
 /node_modules
 /dist
 .DS_store
 /coverage
+/static-storybook

@@ -1,0 +1,41 @@
+# MUI components for the daily-slick-component workflow to build, one per line, in order.
+#
+# Each run builds the first one that has no folder in src/components.
+# Move a line up to build it sooner, or delete it to skip it. Changes apply once they are on main.
+
+# Inputs and small pieces
+Checkbox
+Radio
+Divider
+Tooltip
+LinearProgress
+CircularProgress
+Slider
+Link
+Breadcrumbs
+IconButton
+Fab
+ButtonGroup
+
+# Containers and forms
+Paper
+Card
+Accordion
+Tabs
+TextField
+Select
+
+# Lists, overlays and navigation
+List
+Menu
+Snackbar
+Dialog
+Drawer
+AppBar
+BottomNavigation
+Stepper
+MobileStepper
+Table
+Backdrop
+Popover
+ImageList
