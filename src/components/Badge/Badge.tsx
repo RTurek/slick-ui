@@ -1,13 +1,24 @@
-import React from 'react';
-import PropTypes from 'prop-types';
-import MaterialBadge from '@material-ui/core/Badge';
-import { useTheme, withStyles } from '@material-ui/core/styles';
-import { COLORS } from '../../styles/colors';
+import MaterialBadge, { BadgeProps as MaterialBadgeProps } from '@material-ui/core/Badge';
+import { Theme, useTheme, withStyles } from '@material-ui/core/styles';
+import { CSSProperties } from '@material-ui/core/styles/withStyles';
 import hexToRgba from '../../utils/hexToRgba';
 import { decagramWithBorderEncoded, santaHatEncoded } from '../../assets/encodedSVGs';
 
-function buildStyle(props) {
-  const style = {
+interface BadgeProps extends MaterialBadgeProps {
+  /** customBadgeVariant of various types */
+  customBadgeVariant?: 'alert-right' | 'grey-left' | 'decagram-left' | 'menu-dot' | 'mobile-dot' | 'dot' | 'point-progress' | 'bottom-right' | 'alert-top-right' | 'seasonal-badge-left';
+  /** invisible true/false */
+  invisible?: boolean;
+  /** badgeContent typically a numerical value representing # of notifications, etc. */
+  badgeContent?: MaterialBadgeProps['badgeContent'];
+  /** max number to show in badge */
+  max?: number;
+}
+
+type VariantBadgeProps = BadgeProps & { classes: { badge: string } };
+
+function buildStyle(props: BadgeProps & { theme: Theme }) {
+  const style: CSSProperties = {
     lineHeight: 1,
     boxShadow: `0 2px 4px 0 ${hexToRgba(props.theme.palette.alert.main, 0.4)}`,
     color: props.theme.palette.common.white
@@ -79,10 +90,11 @@ function buildStyle(props) {
   return {
     ...style,
     ...props.style
-  };
+  } as CSSProperties;
 }
 
-function Badge(props) {
+function Badge({ customBadgeVariant = 'alert-right', max = 9, ...otherProps }: BadgeProps) {
+  const props = { ...otherProps, customBadgeVariant, max };
   const styles = {
     badge: buildStyle({
       ...props,
@@ -90,22 +102,22 @@ function Badge(props) {
     })
   };
 
-  const VariantBadge = withStyles(styles)((variantProps) => {
+  const VariantBadge = withStyles(styles)((variantProps: VariantBadgeProps) => {
     const {
       classes,
       children,
       style,
-      customBadgeVariant,
-      ...otherProps
+      customBadgeVariant: badgeVariant,
+      ...badgeProps
     } = variantProps;
 
     return (
       <MaterialBadge
-        variant={customBadgeVariant.includes('dot') ? 'dot' : 'standard'}
+        variant={badgeVariant?.includes('dot') ? 'dot' : 'standard'}
         classes={{
           badge: classes.badge
         }}
-        {...otherProps}
+        {...badgeProps}
       >
         {children}
       </MaterialBadge>
@@ -116,69 +128,5 @@ function Badge(props) {
     <VariantBadge {...props} />
   );
 }
-
-Badge.propTypes = {
-  /** customBadgeVariant of various types */
-  customBadgeVariant: PropTypes.oneOf(['alert-right', 'grey-left', 'decagram-left', 'menu-dot', 'dot', 'point-progress', 'bottom-right', 'alert-top-right', 'seasonal-badge-left']),
-  /** invisible true/false */
-  invisible: PropTypes.bool,
-  /** badgeContent typically a numerical value representing # of notifications, etc. */
-  badgeContent: PropTypes.node,
-  /** max number to show in badge */
-  max: PropTypes.number,
-  /** theming object */
-  theme: PropTypes.shape({
-    palette: PropTypes.shape({
-      mediumGrey: PropTypes.shape({
-        main: PropTypes.string
-      }),
-      alert: PropTypes.shape({
-        main: PropTypes.string
-      }),
-      warning: PropTypes.shape({
-        main: PropTypes.string
-      }),
-      secondary: PropTypes.shape({
-        main: PropTypes.string
-      }),
-      text: PropTypes.shape({
-        secondary: PropTypes.string
-      }),
-      common: PropTypes.shape({
-        white: PropTypes.string
-      })
-    })
-  })
-};
-
-Badge.defaultProps = {
-  invisible: undefined,
-  badgeContent: null,
-  customBadgeVariant: 'alert-right',
-  max: 9,
-  theme: {
-    palette: {
-      mediumGrey: {
-        main: COLORS.mediumGrey
-      },
-      alert: {
-        main: COLORS.alert
-      },
-      warning: {
-        main: COLORS.warning
-      },
-      secondary: {
-        main: COLORS.secondary
-      },
-      text: {
-        secondary: COLORS.gray
-      },
-      common: {
-        white: COLORS.binary,
-        black: COLORS.black
-      }
-    }
-  }
-};
 
 export default Badge;

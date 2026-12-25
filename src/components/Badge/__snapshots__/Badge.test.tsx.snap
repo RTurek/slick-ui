@@ -3,31 +3,6 @@
 exports[`Badge should render 1`] = `
 <span
   className="MuiBadge-root"
-  theme={
-    Object {
-      "palette": Object {
-        "alert": Object {
-          "main": "#FF3D7F",
-        },
-        "common": Object {
-          "black": undefined,
-          "white": "#FFFFFF",
-        },
-        "mediumGrey": Object {
-          "main": "#7E8E9F",
-        },
-        "secondary": Object {
-          "main": "#00A0DF",
-        },
-        "text": Object {
-          "secondary": "#929292",
-        },
-        "warning": Object {
-          "main": "#FB8B23",
-        },
-      },
-    }
-  }
 >
   <svg
     aria-hidden={true}

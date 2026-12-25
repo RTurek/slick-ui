@@ -6,13 +6,10 @@ module.exports = {
   target: 'web',
   mode: 'production',
   entry: {
-    index: path.resolve(__dirname, 'src', 'index.js')
+    index: path.resolve(__dirname, 'src', 'index.ts')
   },
   resolve: {
-    extensions: ['.js', '.jsx'],
-    alias: {
-      '@components': path.resolve(__dirname, './src/components')
-    }
+    extensions: ['.ts', '.tsx', '.js', '.jsx']
   },
   output: {
     path: path.join(__dirname, './dist'),
@@ -25,6 +22,7 @@ module.exports = {
     /@material-ui\/.*/,
     {
       react: 'commonjs react',
+      'react/jsx-runtime': 'commonjs react/jsx-runtime',
       'react-dom': 'commonjs react-dom',
       '@babel/polyfill': '@babel/polyfill',
       'css-loader': 'css-loader',
@@ -35,7 +33,7 @@ module.exports = {
   module: {
     rules: [
       {
-        test: /\.(js|jsx)$/,
+        test: /\.(ts|tsx|js|jsx)$/,
         use: 'babel-loader',
         exclude: /node_modules/
       },

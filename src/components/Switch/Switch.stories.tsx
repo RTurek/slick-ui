@@ -1,5 +1,4 @@
-import React, { useState } from 'react';
-import PropTypes from 'prop-types';
+import { useState } from 'react';
 import { withInfo } from '@storybook/addon-info';
 import StoryWrapper from '../../styles/StoryWrapper';
 import { storybookStyles } from '../../../.storybook/storybookTheming';
@@ -8,7 +7,12 @@ import switchNotes from './switchNotes.md';
 
 // https://material-ui.com/components/switches
 
-const SwitchStory = (props) => {
+interface SwitchStoryProps {
+  disabled: boolean;
+  isCheckedByDefault: boolean;
+}
+
+const SwitchStory = (props: SwitchStoryProps) => {
   const [isChecked, setIsChecked] = useState(props.isCheckedByDefault);
 
   const handleChange = () => {
@@ -27,14 +31,6 @@ const SwitchStory = (props) => {
       />
     </StoryWrapper>
   );
-};
-
-SwitchStory.propTypes = {
-  disabled: PropTypes.bool.isRequired,
-  isCheckedByDefault: PropTypes.bool
-};
-SwitchStory.defaultProps = {
-  isCheckedByDefault: true
 };
 
 export default {

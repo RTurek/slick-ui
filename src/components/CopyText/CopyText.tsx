@@ -1,5 +1,4 @@
-import React, { useRef, useEffect, useReducer } from 'react';
-import PropTypes from 'prop-types';
+import { useRef, useEffect, useReducer, CSSProperties, MouseEvent } from 'react';
 import InputBase from '@material-ui/core/InputBase';
 import styled from 'styled-components';
 import Button from '../Button/Button';
@@ -30,7 +29,7 @@ const TextInput = styled(InputBase)`
   }
 `;
 
-const buttonStyle = {
+const buttonStyle: CSSProperties = {
   float: 'right'
 };
 
@@ -41,7 +40,12 @@ const initialState = {
   copied: false
 };
 
-function reducer(state, action) {
+interface CopyAction {
+  type: typeof SET_COPIED;
+  copied: boolean;
+}
+
+function reducer(state: typeof initialState, action: CopyAction) {
   switch (action.type) {
     case SET_COPIED:
       return { ...state, copied: action.copied };
@@ -50,10 +54,14 @@ function reducer(state, action) {
   }
 }
 
-function CopyText(props) {
-  const { textToCopy } = props;
+interface CopyTextProps {
+  /** Text To Be Copied */
+  textToCopy?: string;
+}
+
+function CopyText({ textToCopy = '' }: CopyTextProps) {
   const [state, dispatch] = useReducer(reducer, initialState);
-  const referralUrlRef = useRef(null);
+  const referralUrlRef = useRef<HTMLInputElement>(null);
   useEffect(() => {
     if (state.copied) {
       setTimeout(() => {
@@ -62,10 +70,10 @@ function CopyText(props) {
     }
   }, [state.copied]);
 
-  const copyToClipboard = (e) => {
-    referralUrlRef.current.select();
+  const copyToClipboard = (e: MouseEvent<HTMLButtonElement>) => {
+    referralUrlRef.current?.select();
     document.execCommand('copy');
-    e.target.focus();
+    e.currentTarget.focus();
     dispatch({ type: SET_COPIED, copied: true });
   };
 
@@ -94,14 +102,5 @@ function CopyText(props) {
     </CopyTextWrapper>
   );
 }
-
-CopyText.propTypes = {
-  /** Text To Be Copied */
-  textToCopy: PropTypes.string
-};
-
-CopyText.defaultProps = {
-  textToCopy: ''
-};
 
 export default CopyText;

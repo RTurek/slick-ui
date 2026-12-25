@@ -1,31 +1,47 @@
-import React from 'react';
-import PropTypes from 'prop-types';
 import { useTheme } from '@material-ui/core/styles';
 import styled, { css } from 'styled-components';
 import classNames from 'classnames';
 import { rgba } from 'polished';
-import MaterialButton from '@material-ui/core/Button';
+import MaterialButton, { ButtonProps as MaterialButtonProps } from '@material-ui/core/Button';
 import getColorFromTheme from '../../styles/getColorFromTheme';
-import { BUTTON_SIZES } from '../../styles/sizes';
+import { BUTTON_SIZES, ButtonSize } from '../../styles/sizes';
 
-/*
-TODO: Refactor color choices for button to be an array of const values...
-TODO: ...that can be exported to other files for use in PropTypes, Storybook, and tests
-*/
-
-/** checks to see if the color is default of inherit - set it to */
-function defaultColors(color) {
-  return ['default', 'inherit'].includes(color) ? 'secondary' : color;
+interface ButtonProps extends Omit<MaterialButtonProps, 'color' | 'variant'> {
+  /** variant */
+  variant?: 'contained' | 'outlined' | 'light' | 'text';
+  /** color, one of BUTTON_COLORS or any CSS color */
+  color?: string;
+  /** size, one of three options */
+  size?: ButtonSize;
+  /** textColor, one of BUTTON_TEXT_COLORS or any CSS color */
+  textColor?: string;
+  /** disabled */
+  disabled?: boolean;
+  /** add class */
+  className?: string;
+  /** inputProps */
+  inputProps?: object;
+  /** sets border radius to 8px */
+  square?: boolean;
+  /** adds hover elevation to contained variant */
+  makeItPop?: boolean;
+  /** sets padding to 6px so icon-only buttons look better */
+  iconPadding?: boolean;
 }
 
-function validVariant(variant) {
+/** checks to see if the color is default of inherit - set it to */
+function defaultColors(color?: string) {
+  return color === 'default' || color === 'inherit' ? 'secondary' : color;
+}
+
+function validVariant(variant: ButtonProps['variant']) {
   if (variant === 'light') {
     return 'outlined';
   }
   return variant;
 }
 
-function sizeAndFontCss(size, iconPadding) {
+function sizeAndFontCss(size?: ButtonSize, iconPadding?: boolean) {
   switch (size) {
     case BUTTON_SIZES.small:
       return `
@@ -48,7 +64,7 @@ function sizeAndFontCss(size, iconPadding) {
   }
 }
 
-function basicCss(color, size, iconPadding) {
+function basicCss(color: string, size?: ButtonSize, iconPadding?: boolean) {
   return `
     transition: box-shadow 0.3s ease-in-out, transform 0.3s ease-in-out;
     color: ${color};
@@ -62,7 +78,7 @@ function basicCss(color, size, iconPadding) {
   `;
 }
 
-function focusCss(square, colorVariant) {
+function focusCss(square: boolean | undefined, colorVariant: string) {
   return `
     &:focus {
       border-radius: ${square ? 8 : 999}px;
@@ -71,7 +87,7 @@ function focusCss(square, colorVariant) {
   `;
 }
 
-function hoverAndPopCss(square, colorVariant, makeItPop) {
+function hoverAndPopCss(square: boolean | undefined, colorVariant: string, makeItPop?: boolean) {
   return `
     &:hover {
       transform: ${makeItPop ? 'scale(1.1)' : 'scale(1)'};
@@ -83,7 +99,7 @@ function hoverAndPopCss(square, colorVariant, makeItPop) {
 
 const StyledButton = styled(({
   square, variant, color, textColor, iconPadding, makeItPop, ...rest
-}) =>
+}: ButtonProps) =>
   <MaterialButton variant={validVariant(variant)} {...rest}/>)`
 &&& {
   .MuiButton-startIcon {
@@ -157,64 +173,27 @@ const StyledButton = styled(({
 }
 `;
 
-function Button(props) {
-  const {
-    className, inputProps, ...otherProps
-  } = props;
-  let spreadIP;
-  if (inputProps || otherProps['data-testid']) {
-    spreadIP = {
-      ...otherProps['data-testid'] && { 'data-testid': otherProps['data-testid'] },
-      ...inputProps
-    };
-  }
+function Button({
+  variant = 'contained',
+  color = 'primary',
+  size = BUTTON_SIZES.medium,
+  className,
+  inputProps,
+  ...otherProps
+}: ButtonProps) {
   return (
     <StyledButton
       className={classNames(
         'react-css',
         className
       )}
-      {...spreadIP}
+      {...inputProps}
       {...otherProps}
+      variant={variant}
+      color={color}
+      size={size}
     />
   );
 }
-
-Button.propTypes = {
-  /** variant */
-  variant: PropTypes.oneOf(['contained', 'outlined', 'light', 'text']),
-  /** color */
-  color: PropTypes.string,
-  /** size, one of three options */
-  size: PropTypes.oneOf([BUTTON_SIZES.small, BUTTON_SIZES.medium, BUTTON_SIZES.large]),
-  /** textColor */
-  textColor: PropTypes.string,
-  /** disabled */
-  disabled: PropTypes.bool,
-  /** add class */
-  className: PropTypes.string,
-  /** inputProps */
-  inputProps: PropTypes.shape({
-  }),
-  /** sets border radius to 8px */
-  square: PropTypes.bool,
-  /** adds hover elevation to contained variant */
-  makeItPop: PropTypes.bool,
-  /** sets padding to 6px so icon-only buttons look better */
-  iconPadding: PropTypes.bool
-};
-
-Button.defaultProps = {
-  variant: 'contained',
-  color: 'primary',
-  size: BUTTON_SIZES.medium,
-  className: '',
-  disabled: false,
-  textColor: undefined,
-  inputProps: undefined,
-  square: false,
-  makeItPop: false,
-  iconPadding: false
-};
 
 export default Button;

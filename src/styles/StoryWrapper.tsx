@@ -1,6 +1,5 @@
-import React from 'react';
+import { ReactNode } from 'react';
 import styled from 'styled-components';
-import PropTypes from 'prop-types';
 import ThemeWrapper from './ThemeWrapper';
 
 const StyledStoryWrapper = styled.div`
@@ -10,16 +9,16 @@ const StyledStoryWrapper = styled.div`
   margin: 32px;
 `;
 
-const StoryWrapper = (props) => (
+interface StoryWrapperProps {
+  children: ReactNode;
+}
+
+const StoryWrapper = (props: StoryWrapperProps) => (
   <ThemeWrapper>
     <StyledStoryWrapper>
       {props.children}
     </StyledStoryWrapper>
   </ThemeWrapper>
 );
-
-StoryWrapper.propTypes = {
-  children: PropTypes.node.isRequired
-};
 
 export default StoryWrapper;

@@ -1,4 +1,3 @@
-import React from 'react';
 import { withInfo } from '@storybook/addon-info';
 import { text } from '@storybook/addon-knobs';
 import styled from 'styled-components';

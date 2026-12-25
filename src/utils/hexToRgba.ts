@@ -1,4 +1,4 @@
-export default function hexToRgba(hex, alpha = 1) {
+export default function hexToRgba(hex: string, alpha = 1) {
   // Expand shorthand form (e.g. "03F") to full form (e.g. "0033FF")
   const shorthandRegex = /^#?([a-f\d])([a-f\d])([a-f\d])$/i;
   const hex1 = hex.replace(shorthandRegex, (m, r, g, b) => r + r + g + g + b + b);

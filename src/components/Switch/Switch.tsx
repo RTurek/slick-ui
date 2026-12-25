@@ -1,11 +1,23 @@
-import React, { Fragment } from 'react';
-import { PropTypes } from 'prop-types';
+import { Fragment } from 'react';
 import { makeStyles, useTheme } from '@material-ui/core/styles';
-import MuiSwitch from '@material-ui/core/Switch';
+import MuiSwitch, { SwitchProps as MuiSwitchProps } from '@material-ui/core/Switch';
 
 // https://mui.com/components/switches
 
-function Switch(props) {
+interface SwitchProps extends MuiSwitchProps {
+  /** id (use for accessibility or nav) */
+  id: string;
+  /** classes */
+  classes?: MuiSwitchProps['classes'];
+  /** On Change Event handler (typically makes an API call and changes the checked value) */
+  onChange: NonNullable<MuiSwitchProps['onChange']>;
+  /** Checked sets switch to true or false (right or left) */
+  checked: boolean;
+  /** Renders a disabled switch element */
+  disabled?: boolean;
+}
+
+function Switch(props: SwitchProps) {
   const { onChange, checked, disabled, ...otherProps } = props;
 
   const theme = useTheme();
@@ -46,23 +58,5 @@ function Switch(props) {
     </Fragment>
   );
 }
-
-Switch.propTypes = {
-  /** id (use for accessibility or nav) */
-  id: PropTypes.string.isRequired,
-  /** classes */
-  classes: PropTypes.shape({}),
-  /** On Change Event handler (typically makes an API call and changes the checked value) */
-  onChange: PropTypes.func.isRequired,
-  /** Checked sets switch to true or false (right or left) */
-  checked: PropTypes.bool.isRequired,
-  /** Renders a disabled switch element */
-  disabled: PropTypes.bool
-};
-
-Switch.defaultProps = {
-  classes: {},
-  disabled: false
-};
 
 export default Switch;

@@ -1,17 +1,11 @@
-import React from 'react';
 import renderer from 'react-test-renderer';
-import Typography from './Typography';
+import Chip from './Chip';
 import ThemeWrapper from '../../styles/ThemeWrapper';
 
-test('Typography should render', () => {
+test('Chip should render', () => {
   const component = (
     <ThemeWrapper>
-      <Typography
-        variant="body1"
-        color="primary"
-      >
-        This Is A Test
-      </Typography>
+      <Chip label="test" />
     </ThemeWrapper>
   );
   const tree = renderer.create(component).toJSON();

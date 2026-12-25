@@ -1,4 +1,3 @@
-import React from 'react';
 import { withInfo } from '@storybook/addon-info';
 import { text, select, boolean } from '@storybook/addon-knobs';
 import StoryWrapper from '../../styles/StoryWrapper';
@@ -11,7 +10,7 @@ const colorOptions = {
   secondary: 'secondary',
   warning: 'warning',
   success: 'success'
-};
+} as const;
 
 export default {
   title: 'Inputs / Chip',
@@ -35,7 +34,7 @@ export const containedDefault = () => (
     <Chip
       color={select('Color', colorOptions, 'primary')}
       label={text('Label', 'test@turekworks.com')}
-      onDelete={boolean('Has Delete', true)}
+      onDelete={boolean('Has Delete', true) ? () => {} : undefined}
       clickable={boolean('Clickable', true)}
     />
   </StoryWrapper>
@@ -53,7 +52,7 @@ export const outlined = () => (
       variant="outlined"
       color={select('Color', colorOptions, 'primary')}
       label={text('Label', 'test@turekworks.com')}
-      onDelete={boolean('Has Delete', true)}
+      onDelete={boolean('Has Delete', true) ? () => {} : undefined}
       clickable={boolean('Clickable', true)}
     />
   </StoryWrapper>

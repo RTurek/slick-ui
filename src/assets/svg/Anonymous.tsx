@@ -1,22 +1,21 @@
-import React from 'react';
-import PropTypes from 'prop-types';
+import { SVGProps } from 'react';
 
 const Anonymous = ({
-  style,
-  fill,
-  width,
-  height,
-  className,
-  viewBox,
-  onClick
-}) => (
+  style = {},
+  fill = '#7E8E9F',
+  width = '100%',
+  height = '100%',
+  className = '',
+  viewBox = '0 0 11 18',
+  onClick = () => {}
+}: SVGProps<SVGSVGElement>) => (
   <svg
     width={width}
     style={style}
     height={height}
     viewBox={viewBox}
     xmlns="http://www.w3.org/2000/svg"
-    className={`svg-icon ${className || ''}`}
+    className={`svg-icon ${className}`}
     xmlnsXlink="http://www.w3.org/1999/xlink"
     onClick={onClick}
   >
@@ -26,25 +25,5 @@ const Anonymous = ({
     />
   </svg>
 );
-
-Anonymous.propTypes = {
-  style: PropTypes.shape({}),
-  fill: PropTypes.string,
-  width: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
-  height: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
-  className: PropTypes.string,
-  viewBox: PropTypes.string,
-  onClick: PropTypes.func
-};
-
-Anonymous.defaultProps = {
-  style: {},
-  fill: '#7E8E9F',
-  width: '100%',
-  height: '100%',
-  className: '',
-  viewBox: '0 0 11 18',
-  onClick: () => {}
-};
 
 export default Anonymous;

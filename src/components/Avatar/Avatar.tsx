@@ -1,21 +1,41 @@
-import React from 'react';
+import { ComponentType, CSSProperties, PureComponent, SyntheticEvent } from 'react';
 import MaterialAvatar from '@material-ui/core/Avatar';
 import { withStyles } from '@material-ui/core/styles';
-import PropTypes from 'prop-types';
 import { COLORS } from '../../styles/colors';
 import Anonymous from '../../assets/svg/Anonymous';
 import { hasFullName, getFirstLetter } from '../../utils/string';
 import {
-  AVATAR_SIZE_OPTIONS,
   AVATAR_SIZES,
   AVATAR_VIEWBOX_SIZES,
-  AVATAR_FONT_SIZES
+  AVATAR_FONT_SIZES,
+  AvatarSize
 } from '../../styles/sizes';
 
 // TODO: Add a border with a few color variants
 // TODO: refactor to be a functional component
 
-function buildStyle(props) {
+interface AvatarProps {
+  /** url of avatar image */
+  imageUrl?: string;
+  /** first name */
+  firstName?: string;
+  /** last name */
+  lastName?: string;
+  /** size options */
+  size: AvatarSize;
+  /** custom margin */
+  margin?: string;
+  /** show initials as default if image doesn't exist  */
+  defaultToInitials?: boolean;
+  /** onError function */
+  onError: (e: SyntheticEvent) => void;
+  /** optional override for style */
+  style?: CSSProperties;
+}
+
+type StyledAvatarProps = AvatarProps & { classes: { root: string } };
+
+function buildStyle(props: AvatarProps) {
   const backgroundColor = COLORS.primary;
   const textColor = COLORS.white;
   const style = {
@@ -29,16 +49,23 @@ function buildStyle(props) {
   return style;
 }
 
-class Avatar extends React.PureComponent {
-  constructor(props) {
-    super(props);
-    this.state = {
-      error: false
-    };
-    this.styles = () => ({ root: buildStyle(this.props) });
-  }
+class Avatar extends PureComponent<AvatarProps, { error: boolean }> {
+  static defaultProps = {
+    size: 'small',
+    margin: 'auto',
+    defaultToInitials: true,
+    onError: () => {}
+  };
 
-  handleError = (e) => {
+  MaterialAvatar!: ComponentType<AvatarProps>;
+
+  state = {
+    error: false
+  };
+
+  styles = () => ({ root: buildStyle(this.props) });
+
+  handleError = (e: SyntheticEvent) => {
     this.props.onError(e);
     this.setState({ error: true });
   };
@@ -56,7 +83,7 @@ class Avatar extends React.PureComponent {
 
     if (showImageAvatar) {
       const altInitials = '-';
-      this.MaterialAvatar = withStyles(this.styles)((props) => {
+      this.MaterialAvatar = withStyles(this.styles)((props: StyledAvatarProps) => {
         const { classes } = props;
         const height = AVATAR_SIZES.get(props.size);
         const width = height;
@@ -78,7 +105,7 @@ class Avatar extends React.PureComponent {
         );
       });
     } else if (showInitialsAvatar) {
-      this.MaterialAvatar = withStyles(this.styles)((props) => {
+      this.MaterialAvatar = withStyles(this.styles)((props: StyledAvatarProps) => {
         const { classes } = props;
         const initials = `${getFirstLetter(this.props.firstName)}${getFirstLetter(this.props.lastName)}`;
         return (
@@ -99,7 +126,7 @@ class Avatar extends React.PureComponent {
         );
       });
     } else {
-      this.MaterialAvatar = withStyles(this.styles)(props => (
+      this.MaterialAvatar = withStyles(this.styles)((props: StyledAvatarProps) => (
         <Anonymous
           fill={COLORS.primary}
           height={AVATAR_SIZES.get(props.size)}
@@ -115,32 +142,5 @@ class Avatar extends React.PureComponent {
     return <this.MaterialAvatar {...this.props} />;
   }
 }
-
-Avatar.propTypes = {
-  /** url of avatar image */
-  imageUrl: PropTypes.string,
-  /** first name */
-  firstName: PropTypes.string,
-  /** last name */
-  lastName: PropTypes.string,
-  /** size options */
-  size: PropTypes.oneOf(AVATAR_SIZE_OPTIONS),
-  /** custom margin */
-  margin: PropTypes.string,
-  /** show initials as default if image doesn't exist  */
-  defaultToInitials: PropTypes.bool,
-  /** onError function */
-  onError: PropTypes.func
-};
-
-Avatar.defaultProps = {
-  firstName: null,
-  lastName: null,
-  imageUrl: null,
-  size: 'small',
-  margin: 'auto',
-  defaultToInitials: true,
-  onError: () => {}
-};
 
 export default Avatar;

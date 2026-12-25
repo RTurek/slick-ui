@@ -1,4 +1,3 @@
-import React from 'react';
 import { withInfo } from '@storybook/addon-info';
 import AccountCircle from '@material-ui/icons/AccountCircle';
 import { storybookStyles } from '../../../.storybook/storybookTheming';
