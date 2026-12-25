@@ -24,6 +24,7 @@ _Things I'm playing around with for this project just to practice and learn..._
 - Netlify
 - CircleCI
 - Codecov
+- GitHub Agentic Workflows
 - (not yet) tailwindcss (utility based css)
 - (not yet) TypeScript
 - (not yet) Custom HTML Elements (web components)
@@ -94,6 +95,32 @@ _Requires `@storybook/cli`_
   ```shell
     npx sb upgrade
   ```
+
+# Daily Component Workflow
+
+Once a day, [`daily-slick-component`](.github/workflows/daily-slick-component.md) adds a new component based on one of Material-UI's. It's a [GitHub Agentic Workflow](https://github.github.com/gh-aw/) that opens an issue, has Copilot build the component with stories and tests, and then opens a PR with a screenshot of it in Storybook. If lint, a test, or either build fails, the PR isn't opened.
+
+**It only starts the next component once you have approved _and_ merged its last PR.** If you merged without approving, you can still approve it afterwards.
+
+### Setup
+
+1. Add a repository secret called `COPILOT_GITHUB_TOKEN`. It should be a fine-grained token owned by your own account, with the `Copilot Requests` permission ([this link](https://github.com/settings/personal-access-tokens/new?name=COPILOT_GITHUB_TOKEN&description=GitHub+Agentic+Workflows+-+Copilot+engine+authentication&user_copilot_requests=read) fills that in for you).
+2. In `Settings > Actions > General`, turn on `Allow GitHub Actions to create and approve pull requests`.
+3. If you don't want to wait for the first daily run, start one from `Actions > Daily Slick Component > Run workflow`.
+
+### Making changes
+
+| To... | Do this |
+| --- | --- |
+| choose what gets built next | Edit [`components.txt`](.github/daily-slick-component/components.txt). |
+| carry on after closing a PR without merging it | Run the workflow from the `Actions` tab with its box checked. It will try the same component again, unless you delete it from `components.txt` first. |
+| change how components are built | Comment on a PR, and the next component will take it into account. To make it permanent, edit the instructions in the [workflow file](.github/workflows/daily-slick-component.md). |
+| change the workflow's settings | Edit the top part of the same file, between the `---` lines. Then run `gh aw compile daily-slick-component` and commit the `.lock.yml` file it updates. This needs `gh extension install github/gh-aw`. |
+| spend less | Add `max-ai-credits: 500` to those settings. A credit is $0.01, and the default limit is 1000 per run. |
+
+If a run fails, it opens an issue that explains why, and the next day's run tries the same component again.
+
+_GitHub turns off scheduled workflows in public repos after 60 days without any activity. You can turn it back on from the `Actions` tab._
 
 # Netlify Deployment
 
