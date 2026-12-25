@@ -38,6 +38,7 @@
   },
   "jest": {
     "moduleNameMapper": {
+      "\\.(css|md)$": "<rootDir>/.storybook/jestAssetStub.js",
       "^@root/(.*)$": "<rootDir>/src/$1",
       "^@assets/(.*)$": "<rootDir>/src/assets/$1",
       "^@components/(.*)$": "<rootDir>/src/components/$1",
@@ -130,6 +131,7 @@
     "eslint-plugin-react-hooks": "^4.2.0",
     "file-loader": "^6.0.0",
     "jest": "^26.0.1",
+    "jest-axe": "^4.1.0",
     "jest-styled-components": "^7.0.5",
     "js-yaml": "^3.11.0",
     "prop-types": "^15.6.1",
