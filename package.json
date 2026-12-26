@@ -20,7 +20,7 @@
     "material-ui",
     "components",
     "react",
-    "javascript"
+    "typescript"
   ],
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
@@ -34,6 +34,7 @@
     "typecheck": "tsc",
     "test": "TZ=UTC jest --runInBand",
     "test-windows": "jest --runInBand",
+    "test:e2e": "playwright test",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build -o static-storybook",
     "test-update-lint-css": "npm test -- -u && npm run lint && npm run lint:css"
@@ -68,6 +69,7 @@
     "@eslint/js": "^10.0.1",
     "@mui/icons-material": "^9.6.0",
     "@mui/material": "^9.6.0",
+    "@playwright/test": "^1.66.1",
     "@storybook/addon-a11y": "^11.1.0",
     "@storybook/addon-docs": "^11.1.0",
     "@storybook/addon-links": "^11.1.0",
@@ -90,6 +92,7 @@
     "eslint-plugin-jsx-a11y-x": "^0.2.1",
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-storybook": "^11.1.0",
+    "http-server": "^14.1.1",
     "jest": "^30.5.2",
     "jest-environment-jsdom": "^30.5.2",
     "jiti": "^2.7.0",

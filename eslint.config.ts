@@ -10,7 +10,7 @@ import storybook from 'eslint-plugin-storybook';
 import ts from 'typescript-eslint';
 
 export default defineConfig(
-  globalIgnores(['dist', 'coverage', 'static-storybook']),
+  globalIgnores(['dist', 'coverage', 'static-storybook', 'playwright-report', 'test-results']),
   js.configs.recommended,
   ts.configs.recommended,
   react.configs['recommended-typescript'],
