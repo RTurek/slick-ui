@@ -52,7 +52,9 @@ export default defineConfig(
       globals: { __dirname: 'readonly' }
     },
     rules: {
-      '@typescript-eslint/no-require-imports': 'off'
+      '@typescript-eslint/no-require-imports': 'off',
+      // check-builds.js imports the package itself, which can't be found until it's built
+      'import-x/no-unresolved': ['error', { ignore: ['^@rturek/slick-ui$'] }]
     }
   },
   {
