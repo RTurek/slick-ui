@@ -9,11 +9,11 @@ import { BUTTON_SIZES, type ButtonSize } from '../../styles/sizes';
 interface ButtonProps extends Omit<MaterialButtonProps, 'color' | 'variant'> {
   /** variant */
   variant?: 'contained' | 'outlined' | 'light' | 'text';
-  /** color, one of BUTTON_COLORS or any CSS color */
+  /** color, one of `BUTTON_COLORS` or any CSS color */
   color?: string;
   /** size, one of three options */
   size?: ButtonSize;
-  /** textColor, one of BUTTON_TEXT_COLORS or any CSS color */
+  /** textColor, one of `BUTTON_TEXT_COLORS` or any CSS color */
   textColor?: string;
   /** disabled */
   disabled?: boolean;
