@@ -12,3 +12,8 @@ test('Badge should render', () => {
   );
   expect(container.firstChild).toMatchSnapshot();
 });
+
+test('Badge should treat numbers in its style as pixels', () => {
+  const { getByText } = render(<Badge badgeContent={1} style={{ margin: 4 }} />, { wrapper: ThemeWrapper });
+  expect(getByText('1').style.margin).toBe('4px');
+});

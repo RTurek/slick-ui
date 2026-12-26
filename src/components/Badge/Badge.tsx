@@ -75,7 +75,7 @@ function variantStyle(variant: BadgeProps['customBadgeVariant'], { palette }: Th
       return {
         right: '0',
         bottom: '0',
-        top: 'unset !important',
+        top: 'unset',
         backgroundColor: palette.warning.main,
         transform: 'scale(1) translateX(50%)'
       };
@@ -93,12 +93,12 @@ function Badge({ customBadgeVariant = 'alert-right', max = 9, style, ...otherPro
       max={max}
       slotProps={{
         badge: {
+          style,
           sx: {
             lineHeight: 1,
             boxShadow: shadow(theme.palette.alert.main),
             color: theme.palette.common.white,
-            ...variantStyle(customBadgeVariant, theme),
-            ...style
+            ...variantStyle(customBadgeVariant, theme)
           }
         }
       }}
