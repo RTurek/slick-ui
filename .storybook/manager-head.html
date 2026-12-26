@@ -1,0 +1,7 @@
+<style>
+  /* Storybook gives these icons its muted text color, which is hard to see on our navy bars */
+  .sb-bar button:where(:not([aria-checked='true'])),
+  :has(> .tablist) button {
+    color: #fff;
+  }
+</style>

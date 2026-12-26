@@ -1,0 +1,52 @@
+import { expect, test, type Page } from '@playwright/test';
+
+/** Opens a story without the Storybook UI around it */
+async function openStory(page: Page, id: string) {
+  await page.goto(`/iframe.html?id=${id}&viewMode=story`);
+  return page.locator('#storybook-root');
+}
+
+test('Avatar falls back to initials when its image is broken', async ({ page }) => {
+  await page.route('**/*.svg', route => route.abort());
+  const story = await openStory(page, 'core-avatar--with-image');
+  await expect(story.getByText('ES')).toBeVisible();
+});
+
+test('Badge shows its content', async ({ page }) => {
+  const story = await openStory(page, 'core-badge--alert-text');
+  await expect(story.getByText('NEW')).toBeVisible();
+});
+
+test('Button shows every variant, with text and with an icon', async ({ page }) => {
+  const story = await openStory(page, 'core-button--button');
+  for (const variant of ['contained', 'outlined', 'light', 'text']) {
+    await expect(story.getByRole('button', { name: variant })).toBeVisible();
+  }
+  await expect(story.getByRole('button')).toHaveCount(8);
+});
+
+test('Chip shows its label', async ({ page }) => {
+  const story = await openStory(page, 'inputs-chip--contained-default');
+  await expect(story.getByRole('button', { name: 'test@turekworks.com' })).toBeVisible();
+});
+
+test('CopyText copies its text to the clipboard', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  const story = await openStory(page, 'novel-features-copytext--copy-text');
+  await story.getByRole('button', { name: 'Copy Text' }).click();
+  await expect(story.getByRole('button', { name: 'Copied!' })).toBeVisible();
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('123TEST');
+});
+
+test('Switch turns on when it is clicked', async ({ page }) => {
+  const story = await openStory(page, 'inputs-switch--enabled-and-unchecked-switch');
+  const toggle = story.getByRole('switch', { name: 'Switch Input Label:' });
+  await expect(toggle).not.toBeChecked();
+  await toggle.click();
+  await expect(toggle).toBeChecked();
+});
+
+test('Typography shows its headings', async ({ page }) => {
+  const story = await openStory(page, 'core-typography--typography-list');
+  await expect(story.getByRole('heading', { name: 'h1 Slick-UI' })).toBeVisible();
+});

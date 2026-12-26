@@ -1,0 +1,11 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`Button should render 1`] = `
+<button
+  class="MuiButtonBase-root MuiButton-root MuiButton-contained MuiButton-sizeMedium MuiButton-colorPrimary Button__StyledButton-sc-wz4ohv-0 fUHZQm react-css css-jsvn0s-MuiButtonBase-root-MuiButton-root"
+  tabindex="0"
+  type="button"
+>
+  This Is A Test
+</button>
+`;

@@ -1,4 +1,5 @@
 [![Netlify Status](https://api.netlify.com/api/v1/badges/73200f96-fc74-4825-98cd-a97f105e3155/deploy-status)](https://app.netlify.com/sites/slick-ui/deploys)
+[![GitHub Actions](https://github.com/RTurek/slick-ui/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/RTurek/slick-ui/actions/workflows/ci.yml?query=branch%3Amain)
 [![CircleCI](https://img.shields.io/circleci/project/github/RTurek/slick-ui/main.svg?style=flat&logo=circleci)](https://app.circleci.com/pipelines/github/RTurek/slick-ui?branch=main)
 
 <!-- [![Coverage Status](https://img.shields.io/codecov/c/github/RTurek/slick-ui/main.svg)](https://codecov.io/gh/RTurek/slick-ui/branch/main) -->
@@ -9,23 +10,27 @@
 # slick-ui (alpha)
 `slick-ui` is a component library based on Material-UI and the Material Design System. At the moment this is just a side project for fun, practice, and teaching.
 
+![The Button component in Storybook, in every variant, with text and with an icon](docs/storybook.png)
+
 This library is a collection of work I've done over the last few years that demonstrates my ui development capabilities. It's meant for use on my other side projects, not necessarily for use by the general public.
 
 Frontend architecture, ui component development, accessibility, clean and maintainable code, user experience, documentation, and ui testing are my passions as a developer. I like to live where all of those things come together!
 
 _Things I'm playing around with for this project just to practice and learn..._
 - React.js
+- TypeScript
 - Material-UI
 - Semantic HTML
 - styled-components (css-in-js)
 - Jest and storybook testing
+- Playwright (browser testing)
 - eslint / stylelint
 - Storybook
 - Netlify
+- GitHub Actions
 - CircleCI
 - Codecov
 - (not yet) tailwindcss (utility based css)
-- (not yet) TypeScript
 - (not yet) Custom HTML Elements (web components)
 - Accessibility testing
 
@@ -34,23 +39,27 @@ https://slick-ui.netlify.app/
 
 # Instructions for LOCAL development
 
-Clone `slick-ui` from GitHub - [https://github.com/rturek/slick-ui](https://github.com/rturek/slick-ui)
+### Quick start
+
+You need `git` and [nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
 
   ```shell
-    gh repo clone rturek/slick-ui
+    git clone https://github.com/RTurek/slick-ui.git
+    cd slick-ui
+    nvm install
+    npm ci
+    npm run storybook
   ```
+
+Open http://localhost:6006 to see Storybook. It updates when you save a file, and there is nothing else to configure. When you open a new terminal, run `nvm use` first to get the right version of Node.
+
+_Working with an AI agent? Ask it to "set up this project". It will find the steps in [AGENTS.md](AGENTS.md)._
 
 ### Dependencies:
 
 _The project might work with previous versions, but I can only guarantee it works on these versions_
-- node v14.17.6
-- npm v8.1.2
-
-### Install
-
-  ```shell
-    npm install
-  ```
+- node v26.15.1 (`nvm install` reads the version from `.nvmrc`)
+- npm v11.21.3 (comes with node)
 
 ### Tests
 
@@ -61,10 +70,38 @@ Run tests
 
 Update Snapshots
   ```shell
-    npm run test -u
+    npm test -- -u
   ```
 
 Coverage report should be generated at `coverage/lcov-report/index.html`
+
+### Browser Tests
+
+Download the browser (only once, and again after upgrading Playwright)
+  ```shell
+    npx playwright install chromium
+  ```
+
+Build Storybook and test it with Playwright
+  ```shell
+    npm run test:e2e
+  ```
+
+Run them in Playwright's UI instead
+  ```shell
+    npm run test:e2e -- --ui
+  ```
+
+Open the report of the last run
+  ```shell
+    npx playwright show-report
+  ```
+
+### Types
+
+  ```shell
+    npm run typecheck
+  ```
 
 ### Lint
 
@@ -76,6 +113,17 @@ Coverage report should be generated at `coverage/lcov-report/index.html`
     npm run lint:css
   ```
 
+### Build
+
+Bundle the library into `dist/`
+  ```shell
+    npm run build
+  ```
+
+### CI
+
+GitHub Actions runs the types, lint, tests, build and browser tests on every pull request, and on every push to `main`. The steps are in `.github/workflows/ci.yml`.
+
 ## Storybook
 
 ### Local Development
@@ -85,14 +133,13 @@ Coverage report should be generated at `coverage/lcov-report/index.html`
 
 ### Static Build
   ```shell
-    build-storybook -c .storybook -o static-storybook
+    npm run build-storybook
   ```
 
 ### Upgrade Storybook
 
-_Requires `@storybook/cli`_
   ```shell
-    npx sb upgrade
+    npx storybook@latest upgrade
   ```
 
 # Netlify Deployment
@@ -124,3 +171,9 @@ NOTE: This is from an old repo that I wrote, and may not work for slick-ui but I
   - Run the application in watch mode a you normally would (e.g. `foreman s -f Procfile.hot` etc.)
   - In the slick-ui repo, run `yarn build` to re-build the distributed files on file changes (you'll need to do this manually), and foreman should pick up the updates immediately and re-build the app. This is because Yarn Link is pointing to the new build in the slick repo
  -->
+
+# Playwright
+
+The browser tests in Playwright's UI (`npm run test:e2e -- --ui`)
+
+![Playwright's UI, with all of the browser tests passing and the Button test open](docs/playwright.png)

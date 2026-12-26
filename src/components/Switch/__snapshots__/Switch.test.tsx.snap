@@ -1,0 +1,26 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`Switch should render 1`] = `
+<span
+  class="MuiSwitch-root MuiSwitch-sizeMedium css-rehya9-MuiSwitch-root"
+>
+  <span
+    class="MuiButtonBase-root MuiSwitch-switchBase MuiSwitch-colorSuccess Mui-checked PrivateSwitchBase-root MuiSwitch-switchBase MuiSwitch-colorSuccess Mui-checked Mui-checked css-j0ye95-MuiButtonBase-root-MuiSwitchBase-root-MuiSwitch-switchBase"
+    data-test-id="jest-test-switch-1"
+  >
+    <input
+      checked=""
+      class="PrivateSwitchBase-input MuiSwitch-input css-12xagqm-MuiSwitchBase-root"
+      id="test"
+      role="switch"
+      type="checkbox"
+    />
+    <span
+      class="MuiSwitch-thumb css-1mw77bv-MuiSwitch-thumb"
+    />
+  </span>
+  <span
+    class="MuiSwitch-track css-pm6g3f-MuiSwitch-track"
+  />
+</span>
+`;

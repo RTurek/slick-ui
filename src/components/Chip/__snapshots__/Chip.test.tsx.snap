@@ -1,0 +1,15 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`Chip should render 1`] = `
+<div
+  class="MuiButtonBase-root MuiChip-root MuiChip-filled MuiChip-sizeMedium MuiChip-colorPrimary MuiChip-clickable css-54jsr6-MuiButtonBase-root-MuiChip-root"
+  role="button"
+  tabindex="0"
+>
+  <span
+    class="MuiChip-label css-1dybbl5-MuiChip-label"
+  >
+    test
+  </span>
+</div>
+`;

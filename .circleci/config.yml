@@ -1,13 +1,26 @@
-# This config is equivalent to both the '.circleci/extended/orb-free.yml' and the base '.circleci/config.yml'
 version: 2.1
 
 # Orbs are reusable packages of CircleCI configuration that you may share across projects, enabling you to create encapsulated, parameterized commands, jobs, and executors that can be used across multiple projects.
 # See: https://circleci.com/docs/2.0/orb-intro/
-orbs:
-  node: circleci/node@4.7.0
-  # codecov: codecov/codecov@3.2.0
+# orbs:
+#   codecov: codecov/codecov@3.2.0
 
-# jobs:
+jobs:
+  test:
+    docker:
+      # Relevant tags can be found on the CircleCI Developer Hub
+      # https://circleci.com/developer/images/image/cimg/node
+      - image: cimg/node:26.15
+    steps:
+      # The built-in `checkout` step fails for this project. A public repo can be cloned over HTTPS without a key.
+      - run:
+          name: Checkout code
+          command: |
+            git init
+            git fetch --depth 1 "https://github.com/$CIRCLE_PROJECT_USERNAME/$CIRCLE_PROJECT_REPONAME" "$CIRCLE_SHA1"
+            git checkout FETCH_HEAD
+      - run: npm ci
+      - run: npm test
 #   node-run-test-with-codecov:
 #     docker:
 #       - image: cimg/base:stable
@@ -25,13 +38,7 @@ orbs:
 workflows:
   test:
     jobs:
-      - node/test:
-          # This is the node version to use for the `cimg/node` tag
-          # Relevant tags can be found on the CircleCI Developer Hub
-          # https://circleci.com/developer/images/image/cimg/node
-          version: '16.10'
-          # If you are using yarn, change the line below from "npm" to "yarn"
-          pkg-manager: npm
+      - test
   #test-and-upload-codecov:
     # jobs:
     #   - node-run-test-with-codecov
