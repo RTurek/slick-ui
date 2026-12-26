@@ -48,9 +48,3 @@ export const BUTTON_TEXT_COLORS = [
   'white',
   'black'
 ] as const;
-
-export default {
-  COLORS,
-  BUTTON_COLORS,
-  BUTTON_TEXT_COLORS
-};

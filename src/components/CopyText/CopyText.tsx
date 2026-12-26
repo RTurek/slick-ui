@@ -1,4 +1,4 @@
-import { useRef, useEffect, useReducer, type CSSProperties, type MouseEvent } from 'react';
+import { useEffect, useState, type CSSProperties } from 'react';
 import InputBase from '@mui/material/InputBase';
 import styled from 'styled-components';
 import Button from '../Button/Button';
@@ -33,62 +33,39 @@ const buttonStyle: CSSProperties = {
   float: 'right'
 };
 
-const SET_COPIED = 'SET_COPIED';
-const copyCommandSupported = document.queryCommandSupported('copy');
-
-const initialState = {
-  copied: false
-};
-
-interface CopyAction {
-  type: typeof SET_COPIED;
-  copied: boolean;
-}
-
-function reducer(state: typeof initialState, action: CopyAction) {
-  switch (action.type) {
-    case SET_COPIED:
-      return { ...state, copied: action.copied };
-    default:
-      return state;
-  }
-}
-
 interface CopyTextProps {
   /** Text To Be Copied */
   textToCopy?: string;
 }
 
 function CopyText({ textToCopy = '' }: CopyTextProps) {
-  const [state, dispatch] = useReducer(reducer, initialState);
-  const referralUrlRef = useRef<HTMLInputElement>(null);
-  useEffect(() => {
-    if (state.copied) {
-      setTimeout(() => {
-        dispatch({ type: SET_COPIED, copied: false });
-      }, 5000);
-    }
-  }, [state.copied]);
+  const [copied, setCopied] = useState(false);
 
-  const copyToClipboard = (e: MouseEvent<HTMLButtonElement>) => {
-    referralUrlRef.current?.select();
-    document.execCommand('copy');
-    e.currentTarget.focus();
-    dispatch({ type: SET_COPIED, copied: true });
+  useEffect(() => {
+    if (copied) {
+      const timer = setTimeout(() => setCopied(false), 5000);
+      return () => clearTimeout(timer);
+    }
+  }, [copied]);
+
+  const copyToClipboard = async () => {
+    await navigator.clipboard.writeText(textToCopy);
+    setCopied(true);
   };
 
   return (
     <CopyTextWrapper>
       <TextInput
-        inputRef={referralUrlRef}
         value={textToCopy}
+        readOnly
         inputProps={{
           title: 'Text To Copy',
           name: 'Text To Copy',
           className: 'react-css'
         }}
       />
-      {copyCommandSupported && (
+      {/* Browsers only have a clipboard on https and localhost */}
+      {navigator.clipboard && (
         <Button
           variant="contained"
           color="lightGrey"
@@ -96,7 +73,7 @@ function CopyText({ textToCopy = '' }: CopyTextProps) {
           onClick={copyToClipboard}
           style={buttonStyle}
         >
-          {state.copied ? 'Copied!' : 'Copy Text'}
+          {copied ? 'Copied!' : 'Copy Text'}
         </Button>
       )}
     </CopyTextWrapper>

@@ -36,7 +36,7 @@ export default defineConfig(
       '@stylistic/list-style': 'off',
       '@stylistic/operator-linebreak': 'off',
       '@typescript-eslint/no-empty-object-type': ['error', { allowInterfaces: 'with-single-extends' }],
-      '@typescript-eslint/no-unused-vars': 'off',
+      '@typescript-eslint/no-unused-vars': ['error', { ignoreRestSiblings: true }],
       'import-x/extensions': ['error', 'ignorePackages', { ts: 'never', tsx: 'never' }],
       'import-x/no-extraneous-dependencies': ['error', { devDependencies: true, optionalDependencies: false, peerDependencies: false }],
       'import-x/no-named-as-default': 'off',
