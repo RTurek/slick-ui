@@ -177,3 +177,7 @@ NOTE: This is from an old repo that I wrote, and may not work for slick-ui but I
 The browser tests in Playwright's UI (`npm run test:e2e -- --ui`)
 
 ![Playwright's UI, with all of the browser tests passing and the Button test open](docs/playwright.png)
+
+A closer look at the test that opens a story in Storybook, with the button it checks highlighted
+
+![The Button story in Storybook, inside Playwright's browser frame, with the contained button highlighted](docs/playwright-storybook.png)
