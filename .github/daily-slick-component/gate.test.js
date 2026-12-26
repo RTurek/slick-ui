@@ -1,7 +1,7 @@
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
-const gate = require('./gate');
+const gate = require('./gate.js');
 
 const OWNER = 'RTurek';
 const REPO = 'slick-ui';

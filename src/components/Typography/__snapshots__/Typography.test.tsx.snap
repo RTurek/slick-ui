@@ -1,0 +1,9 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`Typography should render 1`] = `
+<p
+  class="MuiTypography-root MuiTypography-body1 css-mih7w7-MuiTypography-root"
+>
+  This Is A Test
+</p>
+`;

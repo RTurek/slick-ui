@@ -1,4 +1,4 @@
-const openIssue = require('./issue');
+const openIssue = require('./issue.js');
 
 const run = async (openItems) => {
   const outputs = {};
