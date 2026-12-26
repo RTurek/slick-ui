@@ -1,9 +1,7 @@
-import { withInfo } from '@storybook/addon-info';
-import { text } from '@storybook/addon-knobs';
 import styled from 'styled-components';
-import { storybookStyles } from '../../../.storybook/storybookTheming';
+import preview from '../../../.storybook/preview';
 import CopyText from './CopyText';
-import StoryWrapper from '../../styles/StoryWrapper';
+import copyTextNotes from './copyTextNotes.md';
 
 const CopyTextStoryWrapper = styled.div`
   justify-content: center;
@@ -13,30 +11,22 @@ const CopyTextStoryWrapper = styled.div`
   margin: auto;
 `;
 
-export default {
+const meta = preview.meta({
   title: 'Novel Features / CopyText',
-
-  decorators: [
-    withInfo({
-      text: '',
-      header: true,
-      inline: true,
-      source: false,
-      styles: storybookStyles,
-      propTables: [CopyText],
-      propTablesExclude: []
-    })
-  ]
-};
-
-export const copyText = () => (
-  <StoryWrapper>
+  component: CopyText,
+  parameters: {
+    docs: { description: { component: copyTextNotes } }
+  },
+  args: {
+    textToCopy: '123TEST'
+  },
+  render: args => (
     <CopyTextStoryWrapper>
-      <CopyText textToCopy={text('Text To Copy', '123TEST')} />
+      <CopyText {...args} />
     </CopyTextStoryWrapper>
-  </StoryWrapper>
-);
+  )
+});
 
-copyText.story = {
+export const copyText = meta.story({
   name: 'CopyText'
-};
+});

@@ -1,6 +1,4 @@
-import { Fragment } from 'react';
-import { makeStyles, useTheme } from '@material-ui/core/styles';
-import MuiSwitch, { SwitchProps as MuiSwitchProps } from '@material-ui/core/Switch';
+import MuiSwitch, { type SwitchProps as MuiSwitchProps } from '@mui/material/Switch';
 
 // https://mui.com/components/switches
 
@@ -18,45 +16,7 @@ interface SwitchProps extends MuiSwitchProps {
 }
 
 function Switch(props: SwitchProps) {
-  const { onChange, checked, disabled, ...otherProps } = props;
-
-  const theme = useTheme();
-
-  const useStyles = makeStyles({
-    switchBase: {
-      '&$checked': {
-        color: theme?.palette?.success?.main
-      },
-      '&$checked + $track': {
-        backgroundColor: theme?.palette?.success?.main
-      }
-    },
-    checked: {},
-    track: {}
-  });
-
-  const classes = useStyles(props);
-
-  return (
-    <Fragment>
-      {!disabled &&
-        <MuiSwitch
-          {...otherProps}
-          classes={classes}
-          onChange={onChange}
-          checked={checked}
-        />
-      }
-      {disabled &&
-        <MuiSwitch
-          {...otherProps}
-          classes={classes}
-          checked={checked}
-          disabled
-        />
-      }
-    </Fragment>
-  );
+  return <MuiSwitch {...props} color="success" />;
 }
 
 export default Switch;

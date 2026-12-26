@@ -1,6 +1,6 @@
-import { ReactNode } from 'react';
-import { useTheme } from '@material-ui/core/styles';
-import MuiChip, { ChipProps as MuiChipProps } from '@material-ui/core/Chip';
+import type { ReactNode } from 'react';
+import { useTheme } from '@mui/material/styles';
+import MuiChip, { type ChipProps as MuiChipProps } from '@mui/material/Chip';
 
 // https://mui.com/components/chips/
 
@@ -17,8 +17,8 @@ interface ChipProps extends Omit<MuiChipProps, 'color'> {
   label: ReactNode;
   /** Function to fire when delete is clicked */
   onDelete?: MuiChipProps['onDelete'];
-  /** Varaint, default or outlined */
-  variant?: 'default' | 'outlined';
+  /** Variant, filled or outlined */
+  variant?: 'filled' | 'outlined';
   /** optional override for style */
   style?: MuiChipProps['style'];
 }

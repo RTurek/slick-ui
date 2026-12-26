@@ -1,4 +1,4 @@
-import renderer from 'react-test-renderer';
+import { render } from '@testing-library/react';
 import Chip from './Chip';
 import ThemeWrapper from '../../styles/ThemeWrapper';
 
@@ -8,6 +8,6 @@ test('Chip should render', () => {
       <Chip label="test" />
     </ThemeWrapper>
   );
-  const tree = renderer.create(component).toJSON();
-  expect(tree).toMatchSnapshot();
+  const { container } = render(component);
+  expect(container.firstChild).toMatchSnapshot();
 });

@@ -1,4 +1,4 @@
-import renderer from 'react-test-renderer';
+import { fireEvent, render } from '@testing-library/react';
 import Avatar from './Avatar';
 import ThemeWrapper from '../../styles/ThemeWrapper';
 
@@ -19,22 +19,33 @@ test('Avatar should render', () => {
       <Avatar {...fullProps} />
     </ThemeWrapper>
   );
-  const tree = renderer.create(component).toJSON();
-  expect(tree).toMatchSnapshot();
+  const { container } = render(component);
+  expect(container.firstChild).toMatchSnapshot();
 });
 
 test('Avatar should render Initials when there is no image', () => {
   const component = (
     <Avatar {...hasInitialsProps} />
   );
-  const tree = renderer.create(component).toJSON();
-  expect(tree).toMatchSnapshot();
+  const { container } = render(component);
+  expect(container.firstChild).toMatchSnapshot();
 });
 
 test('Avatar should render Anonymous when there is no image or full name', () => {
   const component = (
     <Avatar {...anonProps} />
   );
-  const tree = renderer.create(component).toJSON();
-  expect(tree).toMatchSnapshot();
+  const { container } = render(component);
+  expect(container.firstChild).toMatchSnapshot();
+});
+
+test('Avatar should render Initials when the image fails to load', () => {
+  const onError = jest.fn();
+  const component = (
+    <Avatar {...fullProps} onError={onError} />
+  );
+  const { container, getByAltText } = render(component);
+  fireEvent.error(getByAltText('-'));
+  expect(onError).toHaveBeenCalledTimes(1);
+  expect(container.textContent).toBe('JM');
 });

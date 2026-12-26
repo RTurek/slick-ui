@@ -1,6 +1,5 @@
-import { ReactNode } from 'react';
-import { createTheme } from '@material-ui/core/styles';
-import { ThemeProvider } from '@material-ui/styles';
+import type { ReactNode } from 'react';
+import { createTheme, ThemeProvider } from '@mui/material/styles';
 import { COLORS } from './colors';
 
 /** Colors that slick-ui adds to the Material UI palette */
@@ -15,7 +14,7 @@ interface CustomColors {
   darkOrange: { main: string };
 }
 
-declare module '@material-ui/core/styles/createPalette' {
+declare module '@mui/material/styles' {
   interface Palette extends CustomColors {}
   interface PaletteOptions extends CustomColors {}
 }
@@ -127,18 +126,20 @@ const muiTheme = createTheme({
       main: COLORS.darkOrange
     }
   },
-  overrides: {
+  components: {
     MuiTypography: {
-      root: {
-        display: 'block'
+      styleOverrides: {
+        root: {
+          display: 'block'
+        }
       }
-    }
-  },
-  props: {
+    },
     MuiButtonBase: {
-      TouchRippleProps: {
-        style: {
-          color: COLORS.lightGrey
+      defaultProps: {
+        TouchRippleProps: {
+          style: {
+            color: COLORS.lightGrey
+          }
         }
       }
     }

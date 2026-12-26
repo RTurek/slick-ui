@@ -1,95 +1,52 @@
-import { useState } from 'react';
-import { withInfo } from '@storybook/addon-info';
-import StoryWrapper from '../../styles/StoryWrapper';
-import { storybookStyles } from '../../../.storybook/storybookTheming';
+import { useArgs } from 'storybook/preview-api';
+import preview from '../../../.storybook/preview';
 import Switch from './Switch';
 import switchNotes from './switchNotes.md';
 
 // https://material-ui.com/components/switches
 
-interface SwitchStoryProps {
-  disabled: boolean;
-  isCheckedByDefault: boolean;
-}
-
-const SwitchStory = (props: SwitchStoryProps) => {
-  const [isChecked, setIsChecked] = useState(props.isCheckedByDefault);
-
-  const handleChange = () => {
-    setIsChecked(!isChecked);
-  };
-
-  return (
-    <StoryWrapper>
-      {/* eslint-disable-next-line jsx-a11y/label-has-associated-control */}
-      <label htmlFor="switch-story" style={{ alignSelf: 'center' }}>Switch Input Label:</label>
-      <Switch
-        id="switch-story"
-        onChange={handleChange}
-        checked={isChecked}
-        disabled={props.disabled}
-      />
-    </StoryWrapper>
-  );
-};
-
-export default {
+const meta = preview.meta({
   title: 'Inputs / Switch',
+  component: Switch,
+  parameters: {
+    docs: { description: { component: switchNotes } }
+  },
+  args: {
+    disabled: false,
+    onChange: () => {}
+  },
+  render: function SwitchStory(args) {
+    const [{ checked }, updateArgs] = useArgs();
 
-  decorators: [
-    withInfo({
-      text: switchNotes,
-      header: true,
-      inline: true,
-      source: false,
-      styles: storybookStyles,
-      propTables: [Switch]
-    })
-  ]
-};
+    const handleChange = () => {
+      updateArgs({ checked: !checked });
+    };
 
-// NOTE: There were some issues with knobs for Switch, so I just separated these out
+    return (
+      <>
+        <label htmlFor={args.id} style={{ alignSelf: 'center' }}>Switch Input Label:</label>
+        <Switch {...args} onChange={handleChange} />
+      </>
+    );
+  }
+});
 
-export const enabledAndCheckedSwitch = () => (
-  <SwitchStory
-    disabled={false}
-    isCheckedByDefault
-  />
-);
+export const enabledAndCheckedSwitch = meta.story({
+  name: 'Enabled And Checked',
+  args: { id: 'enabled-and-checked', checked: true }
+});
 
-enabledAndCheckedSwitch.story = {
-  name: 'Enabled And Checked'
-};
+export const enabledAndUncheckedSwitch = meta.story({
+  name: 'Enabled And Unchecked',
+  args: { id: 'enabled-and-unchecked', checked: false }
+});
 
-export const enabledAndUncheckedSwitch = () => (
-  <SwitchStory
-    disabled={false}
-    isCheckedByDefault={false}
-  />
-);
+export const disabledAndCheckedSwitch = meta.story({
+  name: 'Disabled And Checked',
+  args: { id: 'disabled-and-checked', checked: true, disabled: true }
+});
 
-enabledAndUncheckedSwitch.story = {
-  name: 'Enabled And Unchecked'
-};
-
-export const disabledAndCheckedSwitch = () => (
-  <SwitchStory
-    disabled
-    isCheckedByDefault
-  />
-);
-
-disabledAndCheckedSwitch.story = {
-  name: 'Disabled And Checked'
-};
-
-export const disabledAndUncheckedSwitch = () => (
-  <SwitchStory
-    disabled
-    isCheckedByDefault={false}
-  />
-);
-
-disabledAndUncheckedSwitch.story = {
-  name: 'Disabled And Unchecked'
-};
+export const disabledAndUncheckedSwitch = meta.story({
+  name: 'Disabled And Unchecked',
+  args: { id: 'disabled-and-unchecked', checked: false, disabled: true }
+});

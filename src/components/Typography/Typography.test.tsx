@@ -1,4 +1,4 @@
-import renderer from 'react-test-renderer';
+import { render } from '@testing-library/react';
 import Typography from './Typography';
 import ThemeWrapper from '../../styles/ThemeWrapper';
 
@@ -13,6 +13,6 @@ test('Typography should render', () => {
       </Typography>
     </ThemeWrapper>
   );
-  const tree = renderer.create(component).toJSON();
-  expect(tree).toMatchSnapshot();
+  const { container } = render(component);
+  expect(container.firstChild).toMatchSnapshot();
 });

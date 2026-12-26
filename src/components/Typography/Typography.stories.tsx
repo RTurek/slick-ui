@@ -1,7 +1,4 @@
-import { withInfo } from '@storybook/addon-info';
-import { boolean, select, object, text } from '@storybook/addon-knobs';
-import { storybookStyles } from '../../../.storybook/storybookTheming';
-import StoryWrapper from '../../styles/StoryWrapper';
+import preview from '../../../.storybook/preview';
 import Typography from './Typography';
 import typographyNotes from './typographyNotes.md';
 
@@ -19,67 +16,40 @@ const VARIANTS = [
   'caption',
   'button',
   'overline',
-  'srOnly',
   'inherit'
 ] as const;
 
-export default {
+const meta = preview.meta({
   title: 'Core / Typography',
+  component: Typography,
+  parameters: {
+    docs: { description: { component: typographyNotes } }
+  },
+  argTypes: {
+    align: { control: 'select', options: ['inherit', 'left', 'center', 'right', 'justify'] },
+    color: { control: 'select', options: ['inherit', 'primary', 'secondary', 'textPrimary', 'textSecondary', 'error', 'warning', 'success'] },
+    children: { control: 'text' }
+  },
+  args: {
+    align: 'left',
+    color: 'textPrimary',
+    gutterBottom: false,
+    noWrap: false,
+    style: { display: 'inherit' },
+    children: 'Slick-UI'
+  }
+});
 
-  decorators: [
-    withInfo({
-      text: typographyNotes,
-      header: true,
-      inline: true,
-      source: false,
-      styles: storybookStyles,
-      propTables: [Typography],
-      propTablesExclude: [],
-      excludedPropTypes: ['theme']
-    })
-  ]
-};
-
-export const typographyList = () => (
-  <StoryWrapper>
+export const typographyList = meta.story({
+  render: ({ children, ...args }) => (
     <div style={{ backgroundColor: '#fff' }}>
       {VARIANTS.map(variant => (
         <div style={{ margin: '10px' }} key={variant}>
-          <Typography
-            variant={variant}
-            {...{
-              align: select('align', [
-                'inherit',
-                'left',
-                'center',
-                'right',
-                'justify'
-              ] as const, 'left'),
-              color: select('color', [
-                'inherit',
-                'primary',
-                'secondary',
-                'textPrimary',
-                'textSecondary',
-                'error',
-                'warning',
-                'success'
-              ] as const, 'textPrimary'),
-              display: select('display', ['initial', 'block', 'inline'] as const, 'initial'),
-              gutterBottom: boolean('gutterBottom', false),
-              noWrap: boolean('noWrap', false),
-              paragraph: boolean('paragraph', false),
-              style: object('style', { display: 'inherit' })
-            }}
-          >
-            {variant} {text('text', 'Slick-UI')}
+          <Typography {...args} variant={variant}>
+            {variant} {children}
           </Typography>
         </div>
       ))}
     </div>
-  </StoryWrapper>
-);
-
-typographyList.story = {
-  name: 'Typography List'
-};
+  )
+});

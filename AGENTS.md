@@ -4,7 +4,7 @@
 
 ## Commands
 
-- `npm install` - install dependencies
+- `npm install` - install dependencies (needs the Node version in `.nvmrc`)
 - `npm test` - run Jest (`npm test -- Button` runs one component, `npm test -- -u` updates snapshots)
 - `npm run typecheck` - check the types
 - `npm run lint` - run ESLint

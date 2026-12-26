@@ -1,107 +1,48 @@
-import { withInfo } from '@storybook/addon-info';
-import AccountCircle from '@material-ui/icons/AccountCircle';
-import { storybookStyles } from '../../../.storybook/storybookTheming';
-import StoryWrapper from '../../styles/StoryWrapper';
+import AccountCircle from '@mui/icons-material/AccountCircle';
+import preview from '../../../.storybook/preview';
 import Badge from './Badge';
 import badgeNotes from './badgeNotes.md';
 
-export default {
+const meta = preview.meta({
   title: 'Core / Badge',
-
-  decorators: [
-    withInfo({
-      text: badgeNotes,
-      header: true,
-      inline: true,
-      source: false,
-      styles: storybookStyles,
-      propTables: [Badge],
-      propTablesExclude: [Badge, AccountCircle],
-      excludedPropTypes: ['theme']
-    })
-  ]
-};
-
-export const alertRight = () => (
-  <StoryWrapper>
-    <Badge invisible={false} badgeContent={1} customBadgeVariant="alert-right">
+  component: Badge,
+  parameters: {
+    docs: { description: { component: badgeNotes } }
+  },
+  args: {
+    invisible: false
+  },
+  render: args => (
+    <Badge {...args}>
       <AccountCircle fontSize="large" />
     </Badge>
-  </StoryWrapper>
-);
+  )
+});
 
-alertRight.story = {
-  name: 'Alert Right'
-};
+export const alertRight = meta.story({
+  args: { badgeContent: 1, customBadgeVariant: 'alert-right' }
+});
 
-export const alertText = () => (
-  <StoryWrapper>
-    <Badge invisible={false} badgeContent="NEW" customBadgeVariant="alert-right">
-      <AccountCircle fontSize="large" />
-    </Badge>
-  </StoryWrapper>
-);
+export const alertText = meta.story({
+  args: { badgeContent: 'NEW', customBadgeVariant: 'alert-right' }
+});
 
-alertText.story = {
-  name: 'Alert Text'
-};
+export const alertDot = meta.story({
+  args: { customBadgeVariant: 'dot' }
+});
 
-export const alertDot = () => (
-  <StoryWrapper>
-    <Badge invisible={false} customBadgeVariant="dot">
-      <AccountCircle fontSize="large" />
-    </Badge>
-  </StoryWrapper>
-);
+export const greyLeft = meta.story({
+  args: { badgeContent: 3, customBadgeVariant: 'grey-left' }
+});
 
-alertDot.story = {
-  name: 'Alert Dot'
-};
+export const decagramLeft = meta.story({
+  args: { badgeContent: 3, customBadgeVariant: 'decagram-left' }
+});
 
-export const greyLeft = () => (
-  <StoryWrapper>
-    <Badge invisible={false} badgeContent={3} customBadgeVariant="grey-left">
-      <AccountCircle fontSize="large" />
-    </Badge>
-  </StoryWrapper>
-);
+export const seasonalBadgeLeft = meta.story({
+  args: { badgeContent: 3, customBadgeVariant: 'seasonal-badge-left' }
+});
 
-greyLeft.story = {
-  name: 'Grey Left'
-};
-
-export const decagramLeft = () => (
-  <StoryWrapper>
-    <Badge invisible={false} badgeContent={3} customBadgeVariant="decagram-left">
-      <AccountCircle fontSize="large" />
-    </Badge>
-  </StoryWrapper>
-);
-
-decagramLeft.story = {
-  name: 'Decagram Left'
-};
-
-export const seasonalBadgeLeft = () => (
-  <StoryWrapper>
-    <Badge invisible={false} badgeContent={3} customBadgeVariant="seasonal-badge-left">
-      <AccountCircle fontSize="large" />
-    </Badge>
-  </StoryWrapper>
-);
-
-seasonalBadgeLeft.story = {
-  name: 'Seasonal Badge Left'
-};
-
-export const bottomRight = () => (
-  <StoryWrapper>
-    <Badge invisible={false} badgeContent={3} customBadgeVariant="bottom-right">
-      <AccountCircle fontSize="large" />
-    </Badge>
-  </StoryWrapper>
-);
-
-bottomRight.story = {
-  name: 'Bottom Right'
-};
+export const bottomRight = meta.story({
+  args: { badgeContent: 3, customBadgeVariant: 'bottom-right' }
+});
