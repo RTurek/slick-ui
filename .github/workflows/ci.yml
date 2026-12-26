@@ -25,13 +25,15 @@ jobs:
       - run: npm run lint:css
       - run: npm test
       - run: npm run build
-      - name: Render a component from the build
+      - name: Render a component from both builds
         run: |
           node -e "
             const { createElement } = require('react');
             const { renderToString } = require('react-dom/server');
-            const { Chip } = require('./dist');
-            console.log(renderToString(createElement(Chip, { label: 'It works' })));
+            const render = ({ Chip }) => console.log(renderToString(createElement(Chip, { label: 'It works' })));
+
+            render(require('@rturek/slick-ui'));
+            import('@rturek/slick-ui').then(render);
           "
 
   e2e:

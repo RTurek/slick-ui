@@ -20,17 +20,10 @@ const config: Configuration = {
       type: 'umd'
     },
     globalObject: 'this',
-    clean: true
+    // The two builds share this folder, so neither should delete the other's file
+    clean: { keep: /^index\.m?js$/ }
   },
-  externals: [
-    /^@(mui|emotion)\//,
-    {
-      react: 'commonjs react',
-      'react/jsx-runtime': 'commonjs react/jsx-runtime',
-      'react-dom': 'commonjs react-dom',
-      'styled-components': 'styled-components'
-    }
-  ],
+  externals: /^(@emotion|@mui|react|react-dom|styled-components)(\/|$)/,
   module: {
     rules: [
       {
@@ -59,4 +52,16 @@ const config: Configuration = {
   // ]
 };
 
-export default config;
+// Material UI has separate files for `import` and `require`, so we need a build for each.
+// With only the one above, an app that imports Material UI would load it twice.
+const esmConfig: Configuration = {
+  ...config,
+  output: {
+    ...config.output,
+    filename: 'index.mjs',
+    library: { type: 'module' },
+    module: true
+  }
+};
+
+export default [config, esmConfig];
