@@ -115,6 +115,9 @@
     "minimatch": "^11.0.26",
     "parse5": "^8.1.1",
     "css-select": "^7.0.0",
-    "htmlparser2": "^12.0.0"
+    "htmlparser2": "^12.0.0",
+    "babel-preset-current-node-syntax": {
+      "@babel/core": "$@babel/core"
+    }
   }
 }

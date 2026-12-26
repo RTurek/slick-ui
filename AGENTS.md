@@ -7,11 +7,12 @@
 Run this from the root of the repo to set up a local dev environment:
 
 ```shell
-. ~/.nvm/nvm.sh                    # nvm is a shell function, so load it in every new shell
-nvm install                        # installs and uses the Node version in .nvmrc
-npm ci                             # installs exactly what is in package-lock.json
-npx playwright install chromium    # the browser for npm run test:e2e
+. ~/.nvm/nvm.sh --no-use && nvm install    # installs and uses the Node version in .nvmrc
+npm ci                                     # installs exactly what is in package-lock.json
+npx playwright install chromium            # the browser for npm run test:e2e
 ```
+
+Run the first line again in every new shell, for example `. ~/.nvm/nvm.sh --no-use && nvm install && npm test`. Otherwise you get the wrong version of Node. Keep the `--no-use`, because without it the line stops before `nvm install` if that version isn't installed yet.
 
 Then check that everything works:
 
@@ -23,6 +24,7 @@ Start Storybook with `npm run storybook -- --ci`, so it never stops to ask a que
 
 - There are no environment variables, secrets, databases or other services.
 - If `~/.nvm` doesn't exist, ask before installing nvm. Any other way to get the Node version in `.nvmrc` is fine too.
+- `npm ci` prints a few warnings about deprecated packages and install scripts. They are harmless, so don't try to fix them.
 - If something fails to install or start, check `node --version` first. Don't pipe `nvm install` into another command, because then it can't change the version for your shell.
 
 ## Commands

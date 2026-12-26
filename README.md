@@ -51,7 +51,7 @@ You need `git` and [nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
     npm run storybook
   ```
 
-Open http://localhost:6006 to see Storybook. It updates when you save a file, and there is nothing else to configure.
+Open http://localhost:6006 to see Storybook. It updates when you save a file, and there is nothing else to configure. When you open a new terminal, run `nvm use` first to get the right version of Node.
 
 _Working with an AI agent? Ask it to "set up this project". It will find the steps in [AGENTS.md](AGENTS.md)._
 
