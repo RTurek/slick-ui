@@ -10,6 +10,8 @@
 # slick-ui (alpha)
 `slick-ui` is a component library based on Material-UI and the Material Design System. At the moment this is just a side project for fun, practice, and teaching.
 
+![The Button component in Storybook, in every variant, with text and with an icon](docs/storybook.png)
+
 This library is a collection of work I've done over the last few years that demonstrates my ui development capabilities. It's meant for use on my other side projects, not necessarily for use by the general public.
 
 Frontend architecture, ui component development, accessibility, clean and maintainable code, user experience, documentation, and ui testing are my passions as a developer. I like to live where all of those things come together!
@@ -169,3 +171,9 @@ NOTE: This is from an old repo that I wrote, and may not work for slick-ui but I
   - Run the application in watch mode a you normally would (e.g. `foreman s -f Procfile.hot` etc.)
   - In the slick-ui repo, run `yarn build` to re-build the distributed files on file changes (you'll need to do this manually), and foreman should pick up the updates immediately and re-build the app. This is because Yarn Link is pointing to the new build in the slick repo
  -->
+
+# Playwright
+
+The browser tests in Playwright's UI (`npm run test:e2e -- --ui`)
+
+![Playwright's UI, with all of the browser tests passing and the Button test open](docs/playwright.png)
