@@ -35,7 +35,9 @@ const config: Configuration = {
     rules: [
       {
         test: /\.tsx?$/,
-        use: 'babel-loader',
+        loader: 'babel-loader',
+        // Without this, Babel compiles the JSX for React's development mode
+        options: { envName: 'production' },
         exclude: /node_modules/
       },
       {
