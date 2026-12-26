@@ -1,6 +1,5 @@
 [![Netlify Status](https://api.netlify.com/api/v1/badges/73200f96-fc74-4825-98cd-a97f105e3155/deploy-status)](https://app.netlify.com/sites/slick-ui/deploys)
 [![GitHub Actions](https://github.com/RTurek/slick-ui/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/RTurek/slick-ui/actions/workflows/ci.yml?query=branch%3Amain)
-[![CircleCI](https://img.shields.io/circleci/project/github/RTurek/slick-ui/main.svg?style=flat&logo=circleci)](https://app.circleci.com/pipelines/github/RTurek/slick-ui?branch=main)
 
 <!-- [![Coverage Status](https://img.shields.io/codecov/c/github/RTurek/slick-ui/main.svg)](https://codecov.io/gh/RTurek/slick-ui/branch/main) -->
 
@@ -28,7 +27,6 @@ _Things I'm playing around with for this project just to practice and learn..._
 - Storybook
 - Netlify
 - GitHub Actions
-- CircleCI
 - Codecov
 - GitHub Agentic Workflows
 - (not yet) tailwindcss (utility based css)
