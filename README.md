@@ -43,8 +43,8 @@ Clone `slick-ui` from GitHub - [https://github.com/rturek/slick-ui](https://gith
 ### Dependencies:
 
 _The project might work with previous versions, but I can only guarantee it works on these versions_
-- node v14.17.6
-- npm v8.1.2
+- node v26.15.1
+- npm v11.21.3
 
 ### Install
 
@@ -61,10 +61,16 @@ Run tests
 
 Update Snapshots
   ```shell
-    npm run test -u
+    npm test -- -u
   ```
 
 Coverage report should be generated at `coverage/lcov-report/index.html`
+
+### Types
+
+  ```shell
+    npm run typecheck
+  ```
 
 ### Lint
 
@@ -85,14 +91,13 @@ Coverage report should be generated at `coverage/lcov-report/index.html`
 
 ### Static Build
   ```shell
-    build-storybook -c .storybook -o static-storybook
+    npm run build-storybook
   ```
 
 ### Upgrade Storybook
 
-_Requires `@storybook/cli`_
   ```shell
-    npx sb upgrade
+    npx storybook@latest upgrade
   ```
 
 # Netlify Deployment

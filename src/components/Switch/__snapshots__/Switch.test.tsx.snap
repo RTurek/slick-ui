@@ -1,43 +1,26 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`Switch should render 1`] = `
 <span
-  className="MuiSwitch-root"
+  class="MuiSwitch-root MuiSwitch-sizeMedium css-rehya9-MuiSwitch-root"
 >
   <span
-    aria-disabled={false}
-    className="MuiButtonBase-root MuiIconButton-root PrivateSwitchBase-root-4 MuiSwitch-switchBase makeStyles-switchBase-1 MuiSwitch-colorSecondary PrivateSwitchBase-checked-5 Mui-checked makeStyles-checked-2"
+    class="MuiButtonBase-root MuiSwitch-switchBase MuiSwitch-colorSuccess Mui-checked PrivateSwitchBase-root MuiSwitch-switchBase MuiSwitch-colorSuccess Mui-checked Mui-checked css-j0ye95-MuiButtonBase-root-MuiSwitchBase-root-MuiSwitch-switchBase"
     data-test-id="jest-test-switch-1"
-    onBlur={[Function]}
-    onDragLeave={[Function]}
-    onFocus={[Function]}
-    onKeyDown={[Function]}
-    onKeyUp={[Function]}
-    onMouseDown={[Function]}
-    onMouseLeave={[Function]}
-    onMouseUp={[Function]}
-    onTouchEnd={[Function]}
-    onTouchMove={[Function]}
-    onTouchStart={[Function]}
-    tabIndex={null}
   >
+    <input
+      checked=""
+      class="PrivateSwitchBase-input MuiSwitch-input css-12xagqm-MuiSwitchBase-root"
+      id="test"
+      role="switch"
+      type="checkbox"
+    />
     <span
-      className="MuiIconButton-label"
-    >
-      <input
-        checked={true}
-        className="PrivateSwitchBase-input-7 MuiSwitch-input"
-        id="test"
-        onChange={[Function]}
-        type="checkbox"
-      />
-      <span
-        className="MuiSwitch-thumb"
-      />
-    </span>
+      class="MuiSwitch-thumb css-1mw77bv-MuiSwitch-thumb"
+    />
   </span>
   <span
-    className="MuiSwitch-track makeStyles-track-3"
+    class="MuiSwitch-track css-pm6g3f-MuiSwitch-track"
   />
 </span>
 `;

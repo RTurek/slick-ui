@@ -1,4 +1,5 @@
-import { create } from '@storybook/theming';
+import type { CSSProperties } from 'react';
+import { create } from 'storybook/theming';
 import { COLORS } from '../src/styles/colors';
 
 // Source: https://storybook.js.org/docs/configurations/theming/
@@ -35,43 +36,15 @@ export default create({
   inputBorderRadius: 4,
 
   brandTitle: 'slick-ui',
-  brandUrl: 'https://turek.works',
   // brandImage: 'tbd',
+  brandUrl: 'https://turek.works'
 });
 
 // Global style for components only
-export const globalStyle = {
+export const globalStyle: CSSProperties = {
   flexDirection: 'column',
   justifyContent: 'center',
   alignItems: 'center',
   width: '100%',
   margin: '0 auto'
 };
-
-export const storybookStyles = {
-  info: {
-    // Placeholder
-  },
-  children: {
-    // Placeholder
-  },
-  infoBody: {
-    marginBottom: '16px'
-  },
-  infoContent: {
-    // Placeholder
-  },
-  jsxInfoContent: {
-    // Placeholder
-  },
-  header: {
-    // Placeholder
-  },
-  infoStory: {
-    alignContent: 'center',
-    textAlign: 'center',
-    alignSelf: 'center',
-    justifyContent: 'center',
-    marginBottom: '16px'
-  }
-}

@@ -1,6 +1,6 @@
-import MaterialBadge, { BadgeProps as MaterialBadgeProps } from '@material-ui/core/Badge';
-import { Theme, useTheme, withStyles } from '@material-ui/core/styles';
-import { CSSProperties } from '@material-ui/core/styles/withStyles';
+import type { CSSProperties } from 'react';
+import MaterialBadge, { type BadgeProps as MaterialBadgeProps } from '@mui/material/Badge';
+import { type Theme, useTheme } from '@mui/material/styles';
 import hexToRgba from '../../utils/hexToRgba';
 import { decagramWithBorderEncoded, santaHatEncoded } from '../../assets/encodedSVGs';
 
@@ -14,8 +14,6 @@ interface BadgeProps extends MaterialBadgeProps {
   /** max number to show in badge */
   max?: number;
 }
-
-type VariantBadgeProps = BadgeProps & { classes: { badge: string } };
 
 function buildStyle(props: BadgeProps & { theme: Theme }) {
   const style: CSSProperties = {
@@ -90,42 +88,21 @@ function buildStyle(props: BadgeProps & { theme: Theme }) {
   return {
     ...style,
     ...props.style
-  } as CSSProperties;
+  };
 }
 
-function Badge({ customBadgeVariant = 'alert-right', max = 9, ...otherProps }: BadgeProps) {
-  const props = { ...otherProps, customBadgeVariant, max };
-  const styles = {
-    badge: buildStyle({
-      ...props,
-      theme: useTheme()
-    })
-  };
-
-  const VariantBadge = withStyles(styles)((variantProps: VariantBadgeProps) => {
-    const {
-      classes,
-      children,
-      style,
-      customBadgeVariant: badgeVariant,
-      ...badgeProps
-    } = variantProps;
-
-    return (
-      <MaterialBadge
-        variant={badgeVariant?.includes('dot') ? 'dot' : 'standard'}
-        classes={{
-          badge: classes.badge
-        }}
-        {...badgeProps}
-      >
-        {children}
-      </MaterialBadge>
-    );
-  });
+function Badge({ customBadgeVariant = 'alert-right', max = 9, style, ...otherProps }: BadgeProps) {
+  const theme = useTheme();
 
   return (
-    <VariantBadge {...props} />
+    <MaterialBadge
+      variant={customBadgeVariant.includes('dot') ? 'dot' : 'standard'}
+      max={max}
+      slotProps={{
+        badge: { sx: buildStyle({ customBadgeVariant, style, theme }) }
+      }}
+      {...otherProps}
+    />
   );
 }
 

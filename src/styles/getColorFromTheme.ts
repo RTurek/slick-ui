@@ -1,4 +1,4 @@
-import { Theme } from '@material-ui/core/styles';
+import type { Theme } from '@mui/material/styles';
 
 export default function getColorFromTheme(theme: Theme, color?: string) {
   try {

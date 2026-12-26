@@ -1,10 +1,10 @@
-import { useTheme } from '@material-ui/core/styles';
+import { useTheme } from '@mui/material/styles';
 import styled, { css } from 'styled-components';
 import classNames from 'classnames';
 import { rgba } from 'polished';
-import MaterialButton, { ButtonProps as MaterialButtonProps } from '@material-ui/core/Button';
+import MaterialButton, { type ButtonProps as MaterialButtonProps } from '@mui/material/Button';
 import getColorFromTheme from '../../styles/getColorFromTheme';
-import { BUTTON_SIZES, ButtonSize } from '../../styles/sizes';
+import { BUTTON_SIZES, type ButtonSize } from '../../styles/sizes';
 
 interface ButtonProps extends Omit<MaterialButtonProps, 'color' | 'variant'> {
   /** variant */

@@ -10,9 +10,9 @@ jobs:
     docker:
       # Relevant tags can be found on the CircleCI Developer Hub
       # https://circleci.com/developer/images/image/cimg/node
-      - image: cimg/node:16.10
+      - image: cimg/node:26.15
     steps:
-      # The built-in `checkout` step fails because this project's SSH key stopped working. A public repo doesn't need one.
+      # The built-in `checkout` step fails for this project. A public repo can be cloned over HTTPS without a key.
       - run:
           name: Checkout code
           command: |

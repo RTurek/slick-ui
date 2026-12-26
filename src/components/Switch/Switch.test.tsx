@@ -1,4 +1,4 @@
-import renderer from 'react-test-renderer';
+import { render } from '@testing-library/react';
 import Switch from './Switch';
 import ThemeWrapper from '../../styles/ThemeWrapper';
 
@@ -13,6 +13,6 @@ test('Switch should render', () => {
       />
     </ThemeWrapper>
   );
-  const tree = renderer.create(component).toJSON();
-  expect(tree).toMatchSnapshot();
+  const { container } = render(component);
+  expect(container.firstChild).toMatchSnapshot();
 });

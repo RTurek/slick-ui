@@ -1,27 +1,11 @@
-// Jest Snapshot v1, https://goo.gl/fbAQLP
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
 
 exports[`Button should render 1`] = `
 <button
-  className="MuiButtonBase-root MuiButton-root MuiButton-contained Button__StyledButton-sc-wz4ohv-0 frrgmV react-css"
-  disabled={false}
-  onBlur={[Function]}
-  onDragLeave={[Function]}
-  onFocus={[Function]}
-  onKeyDown={[Function]}
-  onKeyUp={[Function]}
-  onMouseDown={[Function]}
-  onMouseLeave={[Function]}
-  onMouseUp={[Function]}
-  onTouchEnd={[Function]}
-  onTouchMove={[Function]}
-  onTouchStart={[Function]}
-  tabIndex={0}
+  class="MuiButtonBase-root MuiButton-root MuiButton-contained MuiButton-sizeMedium MuiButton-colorPrimary Button__StyledButton-sc-wz4ohv-0 cpVNnB react-css css-jsvn0s-MuiButtonBase-root-MuiButton-root"
+  tabindex="0"
   type="button"
 >
-  <span
-    className="MuiButton-label"
-  >
-    This Is A Test
-  </span>
+  This Is A Test
 </button>
 `;

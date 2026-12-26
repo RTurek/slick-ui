@@ -1,4 +1,4 @@
-import renderer from 'react-test-renderer';
+import { render } from '@testing-library/react';
 import Button from './Button';
 import ThemeWrapper from '../../styles/ThemeWrapper';
 
@@ -12,6 +12,6 @@ test('Button should render', () => {
       </Button>
     </ThemeWrapper>
   );
-  const tree = renderer.create(component).toJSON();
-  expect(tree).toMatchSnapshot();
+  const { container } = render(component);
+  expect(container.firstChild).toMatchSnapshot();
 });

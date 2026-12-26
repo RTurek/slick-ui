@@ -1,5 +1,5 @@
-import { useRef, useEffect, useReducer, CSSProperties, MouseEvent } from 'react';
-import InputBase from '@material-ui/core/InputBase';
+import { useRef, useEffect, useReducer, type CSSProperties, type MouseEvent } from 'react';
+import InputBase from '@mui/material/InputBase';
 import styled from 'styled-components';
 import Button from '../Button/Button';
 

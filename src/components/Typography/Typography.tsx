@@ -1,9 +1,9 @@
-import MaterialTypography, { TypographyProps as MaterialTypographyProps } from '@material-ui/core/Typography';
-import { useTheme } from '@material-ui/core/styles';
+import MaterialTypography, { type TypographyProps as MaterialTypographyProps } from '@mui/material/Typography';
+import { useTheme } from '@mui/material/styles';
 
 interface TypographyProps extends Omit<MaterialTypographyProps, 'color'> {
   /** color from the theme */
-  color?: MaterialTypographyProps['color'] | 'success' | 'alert' | 'urgent' | 'warning' | 'lightGrey' | 'mediumGrey' | 'contrastPrimary' | 'contrastSecondary';
+  color?: 'inherit' | 'primary' | 'secondary' | 'textPrimary' | 'textSecondary' | 'error' | 'success' | 'alert' | 'urgent' | 'warning' | 'lightGrey' | 'mediumGrey' | 'contrastPrimary' | 'contrastSecondary';
 }
 
 const Typography = ({ color = 'textPrimary', ...otherProps }: TypographyProps) => {

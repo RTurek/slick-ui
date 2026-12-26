@@ -26,6 +26,31 @@ export const COLORS = {
   orange: '#E89C30'
 };
 
+export const BUTTON_COLORS = [
+  'inherit',
+  'default',
+  'primary',
+  'secondary',
+  'textPrimary',
+  'textSecondary',
+  'alert',
+  'success',
+  'warning',
+  'backgroundColor',
+  'mediumGrey',
+  'lightGrey'
+] as const;
+
+export const BUTTON_TEXT_COLORS = [
+  ...BUTTON_COLORS,
+  'contrastPrimary',
+  'contrastSecondary',
+  'white',
+  'black'
+] as const;
+
 export default {
-  COLORS
+  COLORS,
+  BUTTON_COLORS,
+  BUTTON_TEXT_COLORS
 };
