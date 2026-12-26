@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import styled from 'styled-components';
+import { styled } from 'styled-components';
 import ThemeWrapper from './ThemeWrapper';
 
 const StyledStoryWrapper = styled.div`

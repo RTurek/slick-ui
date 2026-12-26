@@ -25,16 +25,7 @@ jobs:
       - run: npm run lint:css
       - run: npm test
       - run: npm run build
-      - name: Render a component from both builds
-        run: |
-          node -e "
-            const { createElement } = require('react');
-            const { renderToString } = require('react-dom/server');
-            const render = ({ Chip }) => console.log(renderToString(createElement(Chip, { label: 'It works' })));
-
-            render(require('@rturek/slick-ui'));
-            import('@rturek/slick-ui').then(render);
-          "
+      - run: npm run test:build
 
   e2e:
     name: Playwright

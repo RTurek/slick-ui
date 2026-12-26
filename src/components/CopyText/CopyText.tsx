@@ -1,6 +1,6 @@
 import { useEffect, useState, type CSSProperties } from 'react';
 import InputBase from '@mui/material/InputBase';
-import styled from 'styled-components';
+import { styled } from 'styled-components';
 import Button from '../Button/Button';
 
 const CopyTextWrapper = styled.div`
