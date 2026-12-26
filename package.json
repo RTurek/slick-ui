@@ -37,8 +37,9 @@
     "lint": "eslint .",
     "lint:css": "stylelint \"src/**/*.tsx\"",
     "typecheck": "tsc",
-    "test": "TZ=UTC jest --runInBand",
-    "test-windows": "jest --runInBand",
+    "test": "TZ=UTC NODE_OPTIONS=--experimental-vm-modules jest --runInBand",
+    "test-windows": "node --experimental-vm-modules node_modules/jest/bin/jest.js --runInBand",
+    "test:build": "node .github/check-builds.js",
     "test:e2e": "playwright test",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build -o static-storybook",
@@ -47,8 +48,12 @@
   "jest": {
     "testEnvironment": "jsdom",
     "roots": [
-      "<rootDir>/src"
+      "<rootDir>/src",
+      "<rootDir>/.github"
     ],
+    "moduleNameMapper": {
+      "\\.(css|md|svg)$": "<rootDir>/.storybook/jestAssetStub.js"
+    },
     "collectCoverage": true,
     "coverageReporters": [
       "lcov"
@@ -88,6 +93,7 @@
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@typescript/native": "npm:typescript@^7.1.2",
+    "axe-core": "^4.14.1",
     "babel-loader": "^10.1.1",
     "babel-plugin-styled-components": "^2.4.0",
     "classnames": "^2.5.1",

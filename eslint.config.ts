@@ -45,7 +45,20 @@ export default defineConfig(
     }
   },
   {
-    files: ['src/**/*.test.tsx'],
+    // CommonJS, because GitHub Actions and Jest load these with require()
+    files: ['.github/**/*.js', '.storybook/*.js'],
+    languageOptions: {
+      sourceType: 'commonjs',
+      globals: { __dirname: 'readonly' }
+    },
+    rules: {
+      '@typescript-eslint/no-require-imports': 'off',
+      // check-builds.js imports the package itself, which can't be found until it's built
+      'import-x/no-unresolved': ['error', { ignore: ['^@rturek/slick-ui$'] }]
+    }
+  },
+  {
+    files: ['src/**/*.test.tsx', '.github/**/*.test.js'],
     ...jest.configs['flat/recommended']
   }
 );

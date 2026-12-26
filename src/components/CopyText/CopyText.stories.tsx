@@ -1,4 +1,4 @@
-import styled from 'styled-components';
+import { styled } from 'styled-components';
 import preview from '../../../.storybook/preview';
 import CopyText from './CopyText';
 import copyTextNotes from './copyTextNotes.md';

@@ -1,5 +1,5 @@
 import { type Theme, useTheme } from '@mui/material/styles';
-import styled, { css } from 'styled-components';
+import { css, styled } from 'styled-components';
 import classNames from 'classnames';
 import { rgba } from 'polished';
 import MaterialButton, { type ButtonProps as MaterialButtonProps } from '@mui/material/Button';

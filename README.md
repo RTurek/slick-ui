@@ -1,6 +1,5 @@
 [![Netlify Status](https://api.netlify.com/api/v1/badges/73200f96-fc74-4825-98cd-a97f105e3155/deploy-status)](https://app.netlify.com/sites/slick-ui/deploys)
 [![GitHub Actions](https://github.com/RTurek/slick-ui/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/RTurek/slick-ui/actions/workflows/ci.yml?query=branch%3Amain)
-[![CircleCI](https://img.shields.io/circleci/project/github/RTurek/slick-ui/main.svg?style=flat&logo=circleci)](https://app.circleci.com/pipelines/github/RTurek/slick-ui?branch=main)
 
 <!-- [![Coverage Status](https://img.shields.io/codecov/c/github/RTurek/slick-ui/main.svg)](https://codecov.io/gh/RTurek/slick-ui/branch/main) -->
 
@@ -28,8 +27,8 @@ _Things I'm playing around with for this project just to practice and learn..._
 - Storybook
 - Netlify
 - GitHub Actions
-- CircleCI
 - Codecov
+- GitHub Agentic Workflows
 - (not yet) tailwindcss (utility based css)
 - (not yet) Custom HTML Elements (web components)
 - Accessibility testing
@@ -141,6 +140,35 @@ GitHub Actions runs the types, lint, tests, build and browser tests on every pul
   ```shell
     npx storybook@latest upgrade
   ```
+
+# New Component Workflow
+
+Every 2 days, [`new-slick-component`](.github/workflows/new-slick-component.md) adds a new component based on one of Material-UI's. It's a [GitHub Agentic Workflow](https://github.github.com/gh-aw/) that opens an issue, has Claude build the component with stories and tests, and then opens a PR with a screenshot of it in Storybook. If the types, lint, a test, or either build fails, the PR isn't opened.
+
+**It only starts the next component once you have approved _and_ merged its last PR.** If you merged without approving, you can still approve it afterwards.
+
+### Setup
+
+1. Create an API key in the [Claude Console](https://console.anthropic.com/settings/keys), and add it as a repository secret called `ANTHROPIC_API_KEY`. Each run is billed to that Anthropic account.
+2. In `Settings > Actions > General`, turn on `Allow GitHub Actions to create and approve pull requests`.
+3. If you don't want to wait for the first scheduled run, start one from `Actions > New Slick Component > Run workflow`.
+4. _(Optional)_ GitHub doesn't run the `CI` workflow on PRs that another workflow opens. The same checks have already passed by then, but if you want to see them on the PR too, add a secret called `GH_AW_CI_TRIGGER_TOKEN`. It should be a fine-grained token for this repo with the `Contents: Read and write` permission.
+
+### Making changes
+
+| To... | Do this |
+| --- | --- |
+| choose what gets built next | Edit [`components.txt`](.github/new-slick-component/components.txt). |
+| carry on after closing a PR without merging it | Run the workflow from the `Actions` tab with its box checked. It will try the same component again, unless you delete it from `components.txt` first. |
+| change how components are built | Comment on a PR, and the next component will take it into account. To make it permanent, edit the instructions in the [workflow file](.github/workflows/new-slick-component.md). |
+| change the schedule or other settings | Edit the top part of the same file, between the `---` lines. Then run `gh aw compile new-slick-component` and commit the `.lock.yml` file it updates. This needs `gh extension install github/gh-aw`. |
+| spend less | Change `model` in those settings, or add `max-ai-credits: 500`. A credit is $0.01, and the default limit is 1000 per run. The security check of each PR has its own limit of 400. |
+
+If a run fails, it opens an issue that explains why, and the next run tries the same component again. The exception is a mistake in `components.txt`, which only shows up as a failed run in the `Actions` tab.
+
+_It runs on odd days of the month, so a run on the 31st is followed by one on the 1st._
+
+_GitHub turns off scheduled workflows in public repos after 60 days without any activity. You can turn it back on from the `Actions` tab._
 
 # Netlify Deployment
 

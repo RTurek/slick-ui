@@ -17,7 +17,7 @@ Run the first line again in every new shell, for example `. ~/.nvm/nvm.sh --no-u
 Then check that everything works:
 
 ```shell
-npm run typecheck && npm run lint && npm run lint:css && npm test && npm run build && npm run test:e2e
+npm run typecheck && npm run lint && npm run lint:css && npm test && npm run build && npm run test:build && npm run test:e2e
 ```
 
 Start Storybook with `npm run storybook -- --ci`, so it never stops to ask a question. It keeps running, so start it in the background, wait for http://localhost:6006 to respond, and give the user that link.
@@ -35,6 +35,7 @@ Start Storybook with `npm run storybook -- --ci`, so it never stops to ask a que
 - `npm run lint` - run ESLint
 - `npm run lint:css` - run stylelint on the styled-components CSS
 - `npm run build` - bundle the library into `dist/`
+- `npm run test:build` - render a component from `dist/`, after building it
 - `npm run storybook` - start Storybook at http://localhost:6006
 - `npm run build-storybook` - build the static Storybook into `static-storybook/`
 
@@ -55,8 +56,10 @@ Shared code:
 - `src/styles/` - colors, sizes, and the `ThemeWrapper` that builds the Material UI theme
 - `src/utils/` and `src/assets/` - small helpers and SVGs
 - `src/index.ts` - the public API of the library
+- `src/stories.test.tsx` - renders every story and checks its accessibility
 - `.storybook/` - Storybook config and branding
 - `e2e/` - Playwright tests, which open the stories in a real browser
+- `.github/workflows/new-slick-component.md` - the agentic workflow that adds a component every 2 days. After editing it, compile it as described in the README. Its scripts are in `.github/new-slick-component/`.
 
 ## Code style
 
@@ -65,6 +68,7 @@ Shared code:
 - Describe props with an `interface`, and put a short `/** comment */` above each one. Storybook shows it in the props table.
 - Give optional props their defaults in the function's parameters.
 - Don't reach for `any` or a cast when a better type would fix it.
+- Import `styled` by name, `import { styled } from 'styled-components'`. The default import breaks the ES module build in Node.
 - Get colors and sizes from `src/styles` instead of hard-coding them.
 - Keep it DRY, but don't add an abstraction that only gets used once.
 - Only comment on code that would surprise someone. Leave the existing TODOs and Material UI links alone.
