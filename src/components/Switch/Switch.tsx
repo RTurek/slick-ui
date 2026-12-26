@@ -2,7 +2,7 @@ import MaterialSwitch, { type SwitchProps as MaterialSwitchProps } from '@mui/ma
 
 // https://mui.com/components/switches
 
-interface SwitchProps extends MaterialSwitchProps {
+interface SwitchProps extends Omit<MaterialSwitchProps, 'color'> {
   /** id (use for accessibility or nav) */
   id: string;
   /** classes */
