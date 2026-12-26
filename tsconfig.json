@@ -10,5 +10,5 @@
     "verbatimModuleSyntax": true,
     "skipLibCheck": true
   },
-  "include": ["src", ".storybook", "*.config.ts", "*.config.mts"]
+  "include": ["src", "e2e", ".storybook", "*.config.ts", "*.config.mts"]
 }
