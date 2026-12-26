@@ -8,7 +8,7 @@ This is a wrapper component for Material Chip, mostly to apply custom styling an
 
 ---
 
-This could be used as an input, or for displaying data in a more noticable way.
+This could be used as an input, or for displaying data in a more noticeable way.
 
 #### Sources
 

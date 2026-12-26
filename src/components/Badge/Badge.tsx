@@ -1,7 +1,7 @@
 import type { CSSProperties } from 'react';
+import { rgba } from 'polished';
 import MaterialBadge, { type BadgeProps as MaterialBadgeProps } from '@mui/material/Badge';
 import { type Theme, useTheme } from '@mui/material/styles';
-import hexToRgba from '../../utils/hexToRgba';
 import { decagramWithBorderEncoded, santaHatEncoded } from '../../assets/encodedSVGs';
 
 interface BadgeProps extends MaterialBadgeProps {
@@ -15,80 +15,73 @@ interface BadgeProps extends MaterialBadgeProps {
   max?: number;
 }
 
-function buildStyle(props: BadgeProps & { theme: Theme }) {
-  const style: CSSProperties = {
-    lineHeight: 1,
-    boxShadow: `0 2px 4px 0 ${hexToRgba(props.theme.palette.alert.main, 0.4)}`,
-    color: props.theme.palette.common.white
-  };
+function shadow(color: string) {
+  return `0 2px 4px 0 ${rgba(color, 0.4)}`;
+}
 
-  if (props.customBadgeVariant === 'dot') {
-    style.top = '0.2rem';
-    style.right = '0.2rem';
-    style.backgroundColor = props.theme.palette.alert.main;
-  } else if (props.customBadgeVariant === 'menu-dot') {
-    style.top = '0.7rem';
-    style.right = '0.7rem';
-    style.backgroundColor = props.theme.palette.alert.main;
-  } else if (props.customBadgeVariant === 'mobile-dot') {
-    style.top = '0.9rem';
-    style.right = '35%';
-    style.backgroundColor = props.theme.palette.alert.main;
-  } else if (props.customBadgeVariant === 'alert-right') {
-    style.top = '0.3rem';
-    style.right = '0';
-    style.backgroundColor = props.theme.palette.alert.main;
-  } else if (props.customBadgeVariant === 'alert-top-right') {
-    style.top = '-10px';
-    style.right = '0.8rem';
-    style.fontSize = '0.7rem';
-    style.backgroundColor = props.theme.palette.alert.main;
-  } else if (props.customBadgeVariant === 'point-progress') {
-    style.top = '-5px';
-    style.right = '50px';
-    style.backgroundColor = props.theme.palette.secondary.main;
-    style.boxShadow = `0 2px 4px 0 ${hexToRgba(props.theme.palette.secondary.main, 0.4)}`;
-  } else if (props.customBadgeVariant === 'grey-left') {
-    style.top = '0rem';
-    style.right = '2rem';
-    style.height = '22px';
-    style.width = '22px';
-    style.boxShadow = 'none';
-    style.borderRadius = '50%';
-    style.fontSize = '0.8rem';
-    style.backgroundColor = props.theme.palette.mediumGrey.main;
-  } else if (props.customBadgeVariant === 'decagram-left') {
-    style.top = '0.20rem';
-    style.right = '1.80rem';
-    style.height = '26px';
-    style.width = '27px';
-    style.boxShadow = 'none';
-    style.borderRadius = '50%';
-    style.fontSize = '0.8rem';
-    style.backgroundImage = `url("data:image/svg+xml;base64,${decagramWithBorderEncoded}")`;
-  } else if (props.customBadgeVariant === 'seasonal-badge-left') {
-    style.left = '-1.8rem';
-    style.top = '0rem';
-    style.width = '32px';
-    style.height = '28px';
-    style.borderRadius = '0px';
-    style.padding = '0px';
-    style.margin = '0px';
-    style.boxShadow = 'none';
-    style.color = props.theme.palette.common.black;
-    style.backgroundImage = `url("data:image/svg+xml;base64,${santaHatEncoded}")`;
-  } else if (props.customBadgeVariant === 'bottom-right') {
-    style.right = '0';
-    style.bottom = '0';
-    style.top = 'unset !important';
-    style.backgroundColor = props.theme.palette.warning.main;
-    style.transform = 'scale(1) translateX(50%)';
+function variantStyle(variant: BadgeProps['customBadgeVariant'], { palette }: Theme): CSSProperties {
+  switch (variant) {
+    case 'dot':
+      return { top: '0.2rem', right: '0.2rem', backgroundColor: palette.alert.main };
+    case 'menu-dot':
+      return { top: '0.7rem', right: '0.7rem', backgroundColor: palette.alert.main };
+    case 'mobile-dot':
+      return { top: '0.9rem', right: '35%', backgroundColor: palette.alert.main };
+    case 'alert-top-right':
+      return { top: '-10px', right: '0.8rem', fontSize: '0.7rem', backgroundColor: palette.alert.main };
+    case 'point-progress':
+      return {
+        top: '-5px',
+        right: '50px',
+        backgroundColor: palette.secondary.main,
+        boxShadow: shadow(palette.secondary.main)
+      };
+    case 'grey-left':
+      return {
+        top: '0rem',
+        right: '2rem',
+        height: '22px',
+        width: '22px',
+        boxShadow: 'none',
+        borderRadius: '50%',
+        fontSize: '0.8rem',
+        backgroundColor: palette.mediumGrey.main
+      };
+    case 'decagram-left':
+      return {
+        top: '0.20rem',
+        right: '1.80rem',
+        height: '26px',
+        width: '27px',
+        boxShadow: 'none',
+        borderRadius: '50%',
+        fontSize: '0.8rem',
+        backgroundImage: `url("data:image/svg+xml;base64,${decagramWithBorderEncoded}")`
+      };
+    case 'seasonal-badge-left':
+      return {
+        left: '-1.8rem',
+        top: '0rem',
+        width: '32px',
+        height: '28px',
+        borderRadius: '0px',
+        padding: '0px',
+        margin: '0px',
+        boxShadow: 'none',
+        color: palette.common.black,
+        backgroundImage: `url("data:image/svg+xml;base64,${santaHatEncoded}")`
+      };
+    case 'bottom-right':
+      return {
+        right: '0',
+        bottom: '0',
+        top: 'unset !important',
+        backgroundColor: palette.warning.main,
+        transform: 'scale(1) translateX(50%)'
+      };
+    default: // alert-right
+      return { top: '0.3rem', right: '0', backgroundColor: palette.alert.main };
   }
-
-  return {
-    ...style,
-    ...props.style
-  };
 }
 
 function Badge({ customBadgeVariant = 'alert-right', max = 9, style, ...otherProps }: BadgeProps) {
@@ -99,7 +92,15 @@ function Badge({ customBadgeVariant = 'alert-right', max = 9, style, ...otherPro
       variant={customBadgeVariant.includes('dot') ? 'dot' : 'standard'}
       max={max}
       slotProps={{
-        badge: { sx: buildStyle({ customBadgeVariant, style, theme }) }
+        badge: {
+          sx: {
+            lineHeight: 1,
+            boxShadow: shadow(theme.palette.alert.main),
+            color: theme.palette.common.white,
+            ...variantStyle(customBadgeVariant, theme),
+            ...style
+          }
+        }
       }}
       {...otherProps}
     />

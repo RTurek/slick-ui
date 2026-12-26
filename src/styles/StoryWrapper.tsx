@@ -13,12 +13,12 @@ interface StoryWrapperProps {
   children: ReactNode;
 }
 
-const StoryWrapper = (props: StoryWrapperProps) => (
-  <ThemeWrapper>
-    <StyledStoryWrapper>
-      {props.children}
-    </StyledStoryWrapper>
-  </ThemeWrapper>
-);
+function StoryWrapper({ children }: StoryWrapperProps) {
+  return (
+    <ThemeWrapper>
+      <StyledStoryWrapper>{children}</StyledStoryWrapper>
+    </ThemeWrapper>
+  );
+}
 
 export default StoryWrapper;

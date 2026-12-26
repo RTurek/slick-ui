@@ -3,16 +3,8 @@ import { createTheme, ThemeProvider } from '@mui/material/styles';
 import { COLORS } from './colors';
 
 /** Colors that slick-ui adds to the Material UI palette */
-interface CustomColors {
-  alert: { main: string };
-  urgent: { main: string };
-  backgroundColor: { main: string };
-  mediumGrey: { main: string };
-  lightGrey: { main: string };
-  darkGreen: { main: string };
-  darkGrey: { main: string };
-  darkOrange: { main: string };
-}
+type CustomColor = 'alert' | 'urgent' | 'backgroundColor' | 'mediumGrey' | 'lightGrey' | 'darkGreen' | 'darkGrey' | 'darkOrange';
+type CustomColors = Record<CustomColor, { main: string }>;
 
 declare module '@mui/material/styles' {
   interface Palette extends CustomColors {}
@@ -150,10 +142,8 @@ interface ThemeWrapperProps {
   children?: ReactNode;
 }
 
-const ThemeWrapper = (props: ThemeWrapperProps) => (
-  <ThemeProvider theme={muiTheme}>
-    {props.children}
-  </ThemeProvider>
-);
+function ThemeWrapper({ children }: ThemeWrapperProps) {
+  return <ThemeProvider theme={muiTheme}>{children}</ThemeProvider>;
+}
 
 export default ThemeWrapper;

@@ -3,12 +3,7 @@ import MaterialAvatar from '@mui/material/Avatar';
 import { COLORS } from '../../styles/colors';
 import Anonymous from '../../assets/svg/Anonymous';
 import { hasFullName, getFirstLetter } from '../../utils/string';
-import {
-  AVATAR_SIZES,
-  AVATAR_VIEWBOX_SIZES,
-  AVATAR_FONT_SIZES,
-  type AvatarSize
-} from '../../styles/sizes';
+import { AVATAR_SIZES, AVATAR_FONT_SIZES, type AvatarSize } from '../../styles/sizes';
 
 // TODO: Add a border with a few color variants
 
@@ -54,18 +49,11 @@ function Avatar({
   const showImage = imageUrl && imageUrl !== failedUrl;
   const showInitials = defaultToInitials && hasFullName(firstName, lastName);
 
-  const height = AVATAR_SIZES.get(size);
+  const height = AVATAR_SIZES[size];
   const width = height;
 
   if (!showImage && !showInitials) {
-    return (
-      <Anonymous
-        fill={COLORS.primary}
-        height={height}
-        width={width}
-        viewBox={AVATAR_VIEWBOX_SIZES.get(size)}
-      />
-    );
+    return <Anonymous fill={COLORS.primary} height={height} width={width} />;
   }
 
   return (
@@ -79,7 +67,7 @@ function Avatar({
       sx={{
         color: COLORS.white,
         backgroundColor: COLORS.primary,
-        fontSize: AVATAR_FONT_SIZES.get(size),
+        fontSize: AVATAR_FONT_SIZES[size],
         height,
         width,
         margin

@@ -4,13 +4,11 @@ import Badge from './Badge';
 import ThemeWrapper from '../../styles/ThemeWrapper';
 
 test('Badge should render', () => {
-  const component = (
-    <ThemeWrapper>
-      <Badge invisible={false} badgeContent={1} customBadgeVariant="alert-right">
-        <AccountCircle fontSize="large" />
-      </Badge>
-    </ThemeWrapper>
+  const { container } = render(
+    <Badge invisible={false} badgeContent={1} customBadgeVariant="alert-right">
+      <AccountCircle fontSize="large" />
+    </Badge>,
+    { wrapper: ThemeWrapper }
   );
-  const { container } = render(component);
   expect(container.firstChild).toMatchSnapshot();
 });

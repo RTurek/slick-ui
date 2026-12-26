@@ -2,18 +2,41 @@
 
 `slick-ui` is Ryan Turek's React component library. Each component wraps a Material UI component, adds some opinionated styling, and is documented in Storybook.
 
+## Setup
+
+Run this from the root of the repo to set up a local dev environment:
+
+```shell
+. ~/.nvm/nvm.sh                    # nvm is a shell function, so load it in every new shell
+nvm install                        # installs and uses the Node version in .nvmrc
+npm ci                             # installs exactly what is in package-lock.json
+npx playwright install chromium    # the browser for npm run test:e2e
+```
+
+Then check that everything works:
+
+```shell
+npm run typecheck && npm run lint && npm run lint:css && npm test && npm run build && npm run test:e2e
+```
+
+Start Storybook with `npm run storybook -- --ci`, so it never stops to ask a question. It keeps running, so start it in the background, wait for http://localhost:6006 to respond, and give the user that link.
+
+- There are no environment variables, secrets, databases or other services.
+- If `~/.nvm` doesn't exist, ask before installing nvm. Any other way to get the Node version in `.nvmrc` is fine too.
+- If something fails to install or start, check `node --version` first. Don't pipe `nvm install` into another command, because then it can't change the version for your shell.
+
 ## Commands
 
-- `npm install` - install dependencies (needs the Node version in `.nvmrc`)
 - `npm test` - run Jest (`npm test -- Button` runs one component, `npm test -- -u` updates snapshots)
+- `npm run test:e2e` - build Storybook and test it with Playwright (add `-- -g Button` to run one test)
 - `npm run typecheck` - check the types
 - `npm run lint` - run ESLint
 - `npm run lint:css` - run stylelint on the styled-components CSS
 - `npm run build` - bundle the library into `dist/`
-- `npm run storybook` - start Storybook locally
+- `npm run storybook` - start Storybook at http://localhost:6006
 - `npm run build-storybook` - build the static Storybook into `static-storybook/`
 
-Types, tests, both linters and the build should pass before you call something done. If you changed a component or a story, look at it in Storybook too.
+All of the checks should pass before you call something done, and `.github/workflows/ci.yml` runs them again on every pull request. If you changed a component or a story, look at it in Storybook too.
 
 ## Project layout
 
@@ -31,6 +54,7 @@ Shared code:
 - `src/utils/` and `src/assets/` - small helpers and SVGs
 - `src/index.ts` - the public API of the library
 - `.storybook/` - Storybook config and branding
+- `e2e/` - Playwright tests, which open the stories in a real browser
 
 ## Code style
 
@@ -43,9 +67,15 @@ Shared code:
 - Keep it DRY, but don't add an abstraction that only gets used once.
 - Only comment on code that would surprise someone. Leave the existing TODOs and Material UI links alone.
 
+## Playwright tests
+
+- Keep them simple: one test per component, for something you can only trust in a real browser.
+- Find elements by role or text, and use assertions that wait, like `toBeVisible()`. Don't use timeouts.
+- Don't depend on the network. Block or mock it with `page.route()`.
+
 ## Boundaries
 
 - Never update a snapshot just to make a test pass. Read the diff first and be able to explain it.
 - Ask before adding a dependency or changing what `src/index.ts` exports.
-- Don't commit `dist/`, `coverage/` or `static-storybook/`.
+- Don't commit `dist/`, `coverage/`, `static-storybook/`, `playwright-report/` or `test-results/`.
 - Don't push to `deploy-netlify-storybook`. Netlify deploys the live demo from that branch.

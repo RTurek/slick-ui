@@ -1,6 +1,6 @@
 import preview from '../../../.storybook/preview';
 import kitten from '../../assets/svg/kitten.svg';
-import { AVATAR_SIZE_OPTIONS } from '../../styles/sizes';
+import { AVATAR_SIZES } from '../../styles/sizes';
 import Avatar from './Avatar';
 import avatarNotes from './avatarNotes.md';
 
@@ -11,7 +11,7 @@ const meta = preview.meta({
     docs: { description: { component: avatarNotes } }
   },
   argTypes: {
-    size: { control: 'select', options: AVATAR_SIZE_OPTIONS }
+    size: { control: 'select', options: Object.keys(AVATAR_SIZES) }
   },
   args: {
     size: 'small'

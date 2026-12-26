@@ -1,4 +1,4 @@
-import { useTheme } from '@mui/material/styles';
+import { type Theme, useTheme } from '@mui/material/styles';
 import styled, { css } from 'styled-components';
 import classNames from 'classnames';
 import { rgba } from 'polished';
@@ -29,7 +29,7 @@ interface ButtonProps extends Omit<MaterialButtonProps, 'color' | 'variant'> {
   iconPadding?: boolean;
 }
 
-/** checks to see if the color is default of inherit - set it to */
+/** 'default' and 'inherit' aren't in the theme, so they use secondary */
 function defaultColors(color?: string) {
   return color === 'default' || color === 'inherit' ? 'secondary' : color;
 }
@@ -68,7 +68,7 @@ function basicCss(color: string, size?: ButtonSize, iconPadding?: boolean) {
   return `
     transition: box-shadow 0.3s ease-in-out, transform 0.3s ease-in-out;
     color: ${color};
-    font-family: Lato;
+    font-family: Lato, sans-serif;
     text-transform: capitalize;
     font-style: normal;
     font-weight: 800;
@@ -78,22 +78,54 @@ function basicCss(color: string, size?: ButtonSize, iconPadding?: boolean) {
   `;
 }
 
-function focusCss(square: boolean | undefined, colorVariant: string) {
+function focusCss(colorVariant: string) {
   return `
     &:focus {
-      border-radius: ${square ? 8 : 999}px;
       box-shadow: 0 0 0 4px ${rgba(colorVariant, 0.2)};
     }
   `;
 }
 
-function hoverAndPopCss(square: boolean | undefined, colorVariant: string, makeItPop?: boolean) {
+function hoverAndPopCss(colorVariant: string, makeItPop?: boolean) {
   return `
     &:hover {
       transform: ${makeItPop ? 'scale(1.1)' : 'scale(1)'};
-      border-radius: ${square ? 8 : 999}px;
       box-shadow: 0 0 0 4px ${rgba(colorVariant, 0.2)};
     }
+  `;
+}
+
+function variantCss(variant: ButtonProps['variant'], colorVariant: string) {
+  switch (variant) {
+    case 'contained':
+      return `
+        background-color: ${colorVariant};
+        box-shadow: unset;
+      `;
+    case 'outlined':
+      return `
+        background-color: inherit;
+        border: 2px solid ${rgba(colorVariant, 0.4)};
+      `;
+    case 'light':
+      return `
+        background-color: ${rgba(colorVariant, 0.1)};
+        border: none;
+      `;
+    default: // Text
+      return `
+        background-color: inherit;
+      `;
+  }
+}
+
+function disabledCss(variant: ButtonProps['variant'], { palette }: Theme) {
+  return css`
+    color: ${palette.lightGrey.main} !important;
+    box-shadow: unset;
+    ${variant === 'contained' && `background-color: ${palette.backgroundColor.main} !important;`}
+    ${variant === 'outlined' && `border: 2px solid ${rgba(palette.backgroundColor.main, 0.7)};`}
+    ${variant === 'light' && `background-color: ${rgba(palette.backgroundColor.main, 0.4)};`}
   `;
 }
 
@@ -109,66 +141,18 @@ const StyledButton = styled(({
     margin-right: 0px;
   }
   border-radius: ${({ square }) => (square ? 8 : 999)}px;
-  min-width: 120px;
   max-width: 288px;
-  color: #FFFFFF;
-  ${({ variant, color, makeItPop, disabled, textColor, square, size, iconPadding }) => {
+  ${({ variant, color, makeItPop, disabled, textColor, size, iconPadding }) => {
     const theme = useTheme();
     const colorVariant = getColorFromTheme(theme, defaultColors(color)) || 'white';
     const textColorVariant = getColorFromTheme(theme, defaultColors(textColor)) || 'white';
-    switch (variant) {
-      case 'contained':
-        return css`
-          background-color: ${colorVariant};
-          box-shadow: unset;
-          ${basicCss(textColorVariant, size, iconPadding)}
-          ${focusCss(square, colorVariant)}
-          ${hoverAndPopCss(square, colorVariant, makeItPop)}
-          ${disabled && `
-            background-color: ${theme.palette.backgroundColor.main} !important;
-            color: ${theme.palette.lightGrey.main} !important;
-          `}
-        `;
-      case 'outlined':
-        return css`
-          background-color: inherit;
-          border: 2px solid ${rgba(colorVariant, 0.4)};
-          ${basicCss(colorVariant, size, iconPadding)}
-          ${focusCss(square, colorVariant)}
-          ${hoverAndPopCss(square, colorVariant, makeItPop)}
-          ${disabled && `
-            border: 2px solid ${rgba(theme.palette.backgroundColor.main, 0.7)};
-            color: ${theme.palette.lightGrey.main} !important;
-            box-shadow: unset;
-          `}
-        `;
-      case 'light':
-        return css`
-          border: none;
-          background-color: ${rgba(colorVariant, 0.1)};
-          ${basicCss(colorVariant, size, iconPadding)}
-          ${focusCss(square, colorVariant)}
-          ${hoverAndPopCss(square, colorVariant, makeItPop)}
-          ${disabled && `
-            background-color: ${rgba(theme.palette.backgroundColor.main, 0.4)};
-            color: ${theme.palette.lightGrey.main} !important;
-            box-shadow: unset;
-          `}
-        `;
-      case 'text':
-        return css`
-          background-color: inherit;
-          ${basicCss(colorVariant, size, iconPadding)}
-          ${focusCss(square, colorVariant)}
-          ${hoverAndPopCss(square, colorVariant, makeItPop)}
-          ${disabled && `
-            color: ${theme.palette.lightGrey.main} !important;
-            box-shadow: unset;
-          `}
-        `;
-      default:
-        return '';
-    }
+    return css`
+      ${basicCss(variant === 'contained' ? textColorVariant : colorVariant, size, iconPadding)}
+      ${variantCss(variant, colorVariant)}
+      ${focusCss(colorVariant)}
+      ${hoverAndPopCss(colorVariant, makeItPop)}
+      ${disabled && disabledCss(variant, theme)}
+    `;
   }}
 }
 `;

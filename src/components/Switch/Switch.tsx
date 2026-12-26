@@ -1,14 +1,14 @@
-import MuiSwitch, { type SwitchProps as MuiSwitchProps } from '@mui/material/Switch';
+import MaterialSwitch, { type SwitchProps as MaterialSwitchProps } from '@mui/material/Switch';
 
 // https://mui.com/components/switches
 
-interface SwitchProps extends MuiSwitchProps {
+interface SwitchProps extends MaterialSwitchProps {
   /** id (use for accessibility or nav) */
   id: string;
   /** classes */
-  classes?: MuiSwitchProps['classes'];
+  classes?: MaterialSwitchProps['classes'];
   /** On Change Event handler (typically makes an API call and changes the checked value) */
-  onChange: NonNullable<MuiSwitchProps['onChange']>;
+  onChange: NonNullable<MaterialSwitchProps['onChange']>;
   /** Checked sets switch to true or false (right or left) */
   checked: boolean;
   /** Renders a disabled switch element */
@@ -16,7 +16,7 @@ interface SwitchProps extends MuiSwitchProps {
 }
 
 function Switch(props: SwitchProps) {
-  return <MuiSwitch {...props} color="success" />;
+  return <MaterialSwitch {...props} color="success" />;
 }
 
 export default Switch;

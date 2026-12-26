@@ -10,13 +10,13 @@ const config: Configuration = {
     index: path.join(import.meta.dirname, 'src/index.ts')
   },
   resolve: {
-    extensions: ['.ts', '.tsx', '.js', '.jsx']
+    extensions: ['.ts', '.tsx', '.js']
   },
   output: {
     path: path.join(import.meta.dirname, 'dist'),
     filename: 'index.js',
     library: {
-      name: '@turekworks/slick-ui',
+      name: '@rturek/slick-ui',
       type: 'umd'
     },
     globalObject: 'this',
@@ -34,7 +34,7 @@ const config: Configuration = {
   module: {
     rules: [
       {
-        test: /\.(ts|tsx|js|jsx)$/,
+        test: /\.tsx?$/,
         use: 'babel-loader',
         exclude: /node_modules/
       },
