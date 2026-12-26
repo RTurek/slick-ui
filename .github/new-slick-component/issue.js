@@ -22,12 +22,12 @@ module.exports = async ({
 
 It is done when there is:
 
-- a component in \`src/components/${component}\`, exported from \`src/index.js\`
+- a component in \`src/components/${component}\`, exported from \`src/index.ts\`
 - a Storybook entry covering its variants and states
 - snapshot, behavior, accessibility and story tests
 - a pull request with a screenshot of it in Storybook
 
-The [Daily Slick Component workflow](${run}) is working on this and will open a pull request that closes this issue.`
+The [New Slick Component workflow](${run}) is working on this and will open a pull request that closes this issue.`
     }));
   }
 

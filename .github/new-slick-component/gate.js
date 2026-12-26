@@ -1,11 +1,11 @@
-// Decides whether the daily-slick-component workflow runs today, and which component it builds.
+// Decides whether the new-slick-component workflow runs, and which component it builds.
 
 const fs = require('fs');
 const path = require('path');
 
 // How this workflow's pull requests are recognized: must match branch-prefix in the workflow file.
-const BRANCH_PREFIX = 'daily-component/';
-const LIST = '.github/daily-slick-component/components.txt';
+const BRANCH_PREFIX = 'new-component/';
+const LIST = '.github/new-slick-component/components.txt';
 
 const nextComponent = (root) => {
   const names = fs.readFileSync(path.join(root, LIST), 'utf8')

@@ -21,8 +21,8 @@ const runGate = async ({
   pulls = [], reviews = [], override = false, list = 'Checkbox\nRadio', built = []
 } = {}) => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'gate-'));
-  fs.mkdirSync(path.join(root, '.github/daily-slick-component'), { recursive: true });
-  fs.writeFileSync(path.join(root, '.github/daily-slick-component/components.txt'), list);
+  fs.mkdirSync(path.join(root, '.github/new-slick-component'), { recursive: true });
+  fs.writeFileSync(path.join(root, '.github/new-slick-component/components.txt'), list);
   built.forEach((name) => fs.mkdirSync(path.join(root, 'src/components', name), { recursive: true }));
 
   const result = {};
@@ -90,6 +90,6 @@ test.each(['checkbox', 'Text Field', '- Checkbox', '../Checkbox'])('Gate should 
 });
 
 test('Gate should look for the branch prefix that the workflow uses', () => {
-  const workflow = fs.readFileSync(path.join(__dirname, '../workflows/daily-slick-component.md'), 'utf8');
+  const workflow = fs.readFileSync(path.join(__dirname, '../workflows/new-slick-component.md'), 'utf8');
   expect(workflow).toContain(`branch-prefix: ${gate.BRANCH_PREFIX}\n`);
 });

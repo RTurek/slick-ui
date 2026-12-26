@@ -141,29 +141,32 @@ GitHub Actions runs the types, lint, tests, build and browser tests on every pul
     npx storybook@latest upgrade
   ```
 
-# Daily Component Workflow
+# New Component Workflow
 
-Once a day, [`daily-slick-component`](.github/workflows/daily-slick-component.md) adds a new component based on one of Material-UI's. It's a [GitHub Agentic Workflow](https://github.github.com/gh-aw/) that opens an issue, has Copilot build the component with stories and tests, and then opens a PR with a screenshot of it in Storybook. If lint, a test, or either build fails, the PR isn't opened.
+Every 2 days, [`new-slick-component`](.github/workflows/new-slick-component.md) adds a new component based on one of Material-UI's. It's a [GitHub Agentic Workflow](https://github.github.com/gh-aw/) that opens an issue, has Claude build the component with stories and tests, and then opens a PR with a screenshot of it in Storybook. If the types, lint, a test, or either build fails, the PR isn't opened.
 
 **It only starts the next component once you have approved _and_ merged its last PR.** If you merged without approving, you can still approve it afterwards.
 
 ### Setup
 
-1. Add a repository secret called `COPILOT_GITHUB_TOKEN`. It should be a fine-grained token owned by your own account, with the `Copilot Requests` permission ([this link](https://github.com/settings/personal-access-tokens/new?name=COPILOT_GITHUB_TOKEN&description=GitHub+Agentic+Workflows+-+Copilot+engine+authentication&user_copilot_requests=read) fills that in for you).
+1. Create an API key in the [Claude Console](https://console.anthropic.com/settings/keys), and add it as a repository secret called `ANTHROPIC_API_KEY`. Each run is billed to that Anthropic account.
 2. In `Settings > Actions > General`, turn on `Allow GitHub Actions to create and approve pull requests`.
-3. If you don't want to wait for the first daily run, start one from `Actions > Daily Slick Component > Run workflow`.
+3. If you don't want to wait for the first scheduled run, start one from `Actions > New Slick Component > Run workflow`.
+4. _(Optional)_ GitHub doesn't run the `CI` workflow on PRs that another workflow opens. The same checks have already passed by then, but if you want to see them on the PR too, add a secret called `GH_AW_CI_TRIGGER_TOKEN`. It should be a fine-grained token for this repo with the `Contents: Read and write` permission.
 
 ### Making changes
 
 | To... | Do this |
 | --- | --- |
-| choose what gets built next | Edit [`components.txt`](.github/daily-slick-component/components.txt). |
+| choose what gets built next | Edit [`components.txt`](.github/new-slick-component/components.txt). |
 | carry on after closing a PR without merging it | Run the workflow from the `Actions` tab with its box checked. It will try the same component again, unless you delete it from `components.txt` first. |
-| change how components are built | Comment on a PR, and the next component will take it into account. To make it permanent, edit the instructions in the [workflow file](.github/workflows/daily-slick-component.md). |
-| change the workflow's settings | Edit the top part of the same file, between the `---` lines. Then run `gh aw compile daily-slick-component` and commit the `.lock.yml` file it updates. This needs `gh extension install github/gh-aw`. |
-| spend less | Add `max-ai-credits: 500` to those settings. A credit is $0.01, and the default limit is 1000 per run. |
+| change how components are built | Comment on a PR, and the next component will take it into account. To make it permanent, edit the instructions in the [workflow file](.github/workflows/new-slick-component.md). |
+| change the schedule or other settings | Edit the top part of the same file, between the `---` lines. Then run `gh aw compile new-slick-component` and commit the `.lock.yml` file it updates. This needs `gh extension install github/gh-aw`. |
+| spend less | Change `model` in those settings, or add `max-ai-credits: 500`. A credit is $0.01, and the default limit is 1000 per run. The security check of each PR has its own limit of 400. |
 
-If a run fails, it opens an issue that explains why, and the next day's run tries the same component again.
+If a run fails, it opens an issue that explains why, and the next run tries the same component again. The exception is a mistake in `components.txt`, which only shows up as a failed run in the `Actions` tab.
+
+_It runs on odd days of the month, so a run on the 31st is followed by one on the 1st._
 
 _GitHub turns off scheduled workflows in public repos after 60 days without any activity. You can turn it back on from the `Actions` tab._
 

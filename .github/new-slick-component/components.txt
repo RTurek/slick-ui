@@ -1,4 +1,4 @@
-# MUI components for the daily-slick-component workflow to build, one per line, in order.
+# MUI components for the new-slick-component workflow to build, one per line, in order.
 #
 # Each run builds the first one that has no folder in src/components.
 # Move a line up to build it sooner, or delete it to skip it. Changes apply once they are on main.
