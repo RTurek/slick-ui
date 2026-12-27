@@ -100,7 +100,8 @@ post-steps:
       COMPONENT: ${{ needs.tracking_issue.outputs.component }}
       PLAYWRIGHT_BROWSERS_PATH: ${{ runner.temp }}/gh-aw/playwright-browsers
     run: |
-      test -s /tmp/gh-aw/agent/screenshot.png || { echo "::error::There is no screenshot."; exit 1; }
+      count=$(find /tmp/gh-aw/agent/screenshots -name '*.png' -size +0 | wc -l)
+      [ "$count" -ge 3 ] || { echo "::error::There should be at least 3 screenshots, but there are $count."; exit 1; }
       git show "$GITHUB_SHA:.github/new-slick-component/verify.sh" > "$RUNNER_TEMP/verify.sh"
       bash "$RUNNER_TEMP/verify.sh" "$COMPONENT"
 
@@ -164,31 +165,41 @@ Commit to a new branch called `new-component/` followed by the component's name.
 
 It stops at the first problem. Fix the cause, commit, and run it again until it says the component is ready for review. It runs once more after you finish, and nothing is published if it fails.
 
-Next, take a screenshot of the Storybook it built. This example opens the `outlined` story of `Inputs / Chip`:
+Next, take 3 to 5 screenshots of the Storybook it built, so that the reviewer can judge the component without running it. The first shows the default story inside Storybook. The others show only a story, so that it is easy to see up close. This example uses the `chip` and `outlined` stories of `Inputs / Chip`:
 
 ```bash
-timeout 120 python3 -m http.server 6006 --bind 127.0.0.1 --directory static-storybook > /tmp/gh-aw/agent/server.log 2>&1 &
+timeout 600 python3 -m http.server 6006 --bind 127.0.0.1 --directory static-storybook > /tmp/gh-aw/agent/server.log 2>&1 &
 curl -fsS --retry 10 --retry-connrefused --retry-delay 1 -o /dev/null http://127.0.0.1:6006/
-playwright-cli open --browser=chromium "http://127.0.0.1:6006/?path=/story/inputs-chip--outlined"
+mkdir -p /tmp/gh-aw/agent/screenshots
+playwright-cli open --browser=chromium "http://127.0.0.1:6006/?path=/story/inputs-chip--chip"
 playwright-cli resize 1440 900
-playwright-cli screenshot --filename=/tmp/gh-aw/agent/screenshot.png
+playwright-cli screenshot --filename=/tmp/gh-aw/agent/screenshots/chip.png
+playwright-cli goto "http://127.0.0.1:6006/iframe.html?id=inputs-chip--outlined&viewMode=story"
+playwright-cli resize 800 400
+playwright-cli screenshot --filename=/tmp/gh-aw/agent/screenshots/outlined.png
 playwright-cli close
 ```
 
-Show the story that says the most about the component, and if it only appears after a click, open it first. Then view the image. The component has to be in it, fully styled and not cut off, and colors or states that should differ have to look different.
+Between them, show everything a reviewer would want to see: the colors, the sizes, the states, and anything that only appears after a click, hover or key press. For those, click, hover or press the key before the screenshot, using a ref from `playwright-cli snapshot`, and then `sleep 1` so that it has finished appearing. If there are too few stories for that, show one of them in another state, but not just in one more color. Make the window just big enough for each story. Then view every image. The component has to be in it, fully styled and not cut off, and colors or states that should differ have to look different. Delete any image that you do not use.
 
-Also open its docs page (`?path=/docs/inputs-chip--docs` for Chip), and look at a disabled one in an extra color next to one in MUI's own, if it has those. Check that the notes, the props table and every story can be read, work and make sense, and that the page does not scroll sideways. If anything is off, fix it and repeat this section.
+Also look at its docs page, which for Chip is `iframe.html?id=inputs-chip--docs&viewMode=docs` (`screenshot --full-page` gets all of it), and at a disabled one in an extra color next to one in MUI's own, if it has those. Check that the notes, the props table and every story can be read, work and make sense, and that the page does not scroll sideways. If anything is off, fix it and repeat this section.
 
 ## Open the pull request
 
-Upload the screenshot with `upload_asset`, which returns its URL. Then call `create_pull_request` with the title `Add ${{ needs.pre_activation.outputs.component }} component` and this body:
+Upload each screenshot with `upload_asset`, which returns its URL. Then call `create_pull_request` with the title `Add ${{ needs.pre_activation.outputs.component }} component` and this body:
 
 ```markdown
 Closes #${{ needs.tracking_issue.outputs.number }}
 
 <One or two sentences: what it is for, and what it adds to MUI's.>
 
-![${{ needs.pre_activation.outputs.component }} in Storybook](<URL of the screenshot>)
+![${{ needs.pre_activation.outputs.component }} in Storybook](<URL of the first screenshot>)
+
+**<Its name, such as Colors>:** <what can be seen in it, and anything that may look wrong but is not>
+
+![<Its name>](<URL of the next screenshot>)
+
+<The same for each of the others.>
 
 **Stories:** <their names>
 **Tests:** <what they cover>

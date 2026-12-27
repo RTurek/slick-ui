@@ -143,7 +143,7 @@ GitHub Actions runs the types, lint, tests, build and browser tests on every pul
 
 # New Component Workflow
 
-Every 2 days, [`new-slick-component`](.github/workflows/new-slick-component.md) adds a new component based on one of Material-UI's. It's a [GitHub Agentic Workflow](https://github.github.com/gh-aw/) that opens an issue, has Claude build the component with stories and tests, and then opens a PR with a screenshot of it in Storybook. If the types, lint, a test, or either build fails, the PR isn't opened.
+Every 2 days, [`new-slick-component`](.github/workflows/new-slick-component.md) adds a new component based on one of Material-UI's. It's a [GitHub Agentic Workflow](https://github.github.com/gh-aw/) that opens an issue, has Claude build the component with stories and tests, and then opens a PR with a few screenshots of it in Storybook. If the types, lint, a test, or either build fails, the PR isn't opened.
 
 **It only starts the next component once you have approved _and_ merged its last PR.** If you merged without approving, you can still approve it afterwards.
 

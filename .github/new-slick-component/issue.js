@@ -25,7 +25,7 @@ It is done when there is:
 - a component in \`src/components/${component}\`, exported from \`src/index.ts\`
 - a Storybook entry covering its variants and states
 - snapshot, behavior, accessibility and story tests
-- a pull request with a screenshot of it in Storybook
+- a pull request with a few screenshots of it in Storybook
 
 The [New Slick Component workflow](${run}) is working on this and will open a pull request that closes this issue.`
     }));
