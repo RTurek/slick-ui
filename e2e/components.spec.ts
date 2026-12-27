@@ -31,7 +31,7 @@ test('Checkbox turns the alert color when Space checks it', async ({ page }) => 
   await checkbox.focus();
   await page.keyboard.press('Space');
   await expect(checkbox).toBeChecked();
-  await expect(story.getByTestId('CheckBoxIcon')).toHaveCSS('color', 'rgb(255, 61, 127)');
+  await expect(checkbox.locator('..')).toHaveCSS('color', 'rgb(255, 61, 127)');
 });
 
 test('Chip shows its label', async ({ page }) => {
