@@ -25,7 +25,7 @@ exports[`Checkbox should render 1`] = `
     </svg>
   </span>
   <span
-    class="MuiTypography-root MuiTypography-body1 MuiFormControlLabel-label css-1ld908k-MuiTypography-root"
+    class="MuiTypography-root MuiTypography-body1 MuiFormControlLabel-label css-au2iio-MuiTypography-root"
   >
     Remember me
   </span>

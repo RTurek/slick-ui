@@ -17,10 +17,14 @@ const meta = preview.meta({
     color: { control: 'select', options: COLORS },
     size: { control: 'select', options: SIZES },
     labelPlacement: { control: 'select', options: ['end', 'start', 'top', 'bottom'] },
-    label: { control: 'text' }
+    label: { control: 'text' },
+    checkedIcon: { control: false },
+    icon: { control: false },
+    indeterminateIcon: { control: false }
   },
   args: {
     label: 'Email me when there is a new release',
+    labelPlacement: 'end',
     color: 'primary',
     size: 'medium',
     checked: true,
@@ -76,7 +80,6 @@ export const states = meta.story({
       <Checkbox {...args} checked={false} disabled label="Disabled" />
       <Checkbox {...args} checked disabled label="Disabled and checked" />
       <Checkbox {...args} checked={false} required label="I accept the terms" />
-      <Checkbox {...args} checked slotProps={{ input: { 'aria-label': 'Select row' } }} label={undefined} />
     </div>
   )
 });

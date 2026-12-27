@@ -85,3 +85,8 @@ test('Checkbox should be required and show an asterisk when required', () => {
   expect(getByRole('checkbox')).toHaveProperty('required', true);
   expect(getByText('*', { exact: false }).getAttribute('aria-hidden')).toBe('true');
 });
+
+test('Checkbox should keep the required asterisk on the line of its label', () => {
+  const { getByText } = render(<Checkbox label="I accept the terms" required />, { wrapper: ThemeWrapper });
+  expect(getComputedStyle(getByText('I accept the terms')).display).toBe('inline');
+});
