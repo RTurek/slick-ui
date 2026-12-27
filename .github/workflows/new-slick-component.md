@@ -1,16 +1,15 @@
 ---
 name: New Slick Component
-description: Builds one new component every 2 days, once the previous pull request has been approved and merged.
+description: Builds one new component every day, whether or not the previous pull requests have been merged.
 intent: Grow slick-ui by one reviewed component at a time.
 
 on:
-  schedule: every 2 days
+  schedule: daily
   workflow_dispatch:
     inputs:
-      override:
-        description: Carry on after a pull request that was closed, or merged without approval
-        type: boolean
-        default: false
+      component:
+        description: Build this one instead of the next on the list, such as one whose pull request you closed
+        type: string
   permissions:
     contents: read
     pull-requests: read
@@ -18,15 +17,15 @@ on:
     - uses: actions/checkout@v7.0.1
       with:
         persist-credentials: false
-    - name: Check the previous pull request and pick a component
+    - name: Pick a component
       id: gate
       uses: actions/github-script@v9.0.0
       env:
-        OVERRIDE: ${{ inputs.override }}
+        REQUESTED: ${{ inputs.component }}
       with:
         script: |
           const gate = require('./.github/new-slick-component/gate.js');
-          await gate({ github, context, core, override: process.env.OVERRIDE === 'true' });
+          await gate({ github, context, core, requested: process.env.REQUESTED.trim() });
 
 if: needs.pre_activation.outputs.ready == 'true'
 
@@ -82,6 +81,19 @@ jobs:
           script: |
             const openIssue = require('./.github/new-slick-component/issue.js');
             await openIssue({ github, context, core, component: process.env.COMPONENT });
+  copilot_review:
+    needs: safe_outputs
+    if: always() && needs.safe_outputs.outputs.created_pr_number
+    detection-gate: status-only # Otherwise a pull request that the security check warns about would not get a review.
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      # Adding copilot to the reviewers below does nothing, because GitHub ignores it when a bot asks.
+      - name: Ask for a review as the owner of COPILOT_REVIEW_TOKEN
+        run: gh api --method POST "repos/$GITHUB_REPOSITORY/pulls/$NUMBER/copilot-code-review" -f review_effort=lite
+        env:
+          GH_TOKEN: ${{ secrets.COPILOT_REVIEW_TOKEN }}
+          NUMBER: ${{ needs.safe_outputs.outputs.created_pr_number }}
 
 steps:
   - name: Install dependencies
@@ -107,6 +119,7 @@ post-steps:
 
 safe-outputs:
   require-agent-success: true
+  report-failed-jobs: false # Otherwise every run opens another issue for as long as copilot_review keeps failing.
   upload-asset:
     branch: assets/new-slick-component
   create-pull-request:
@@ -120,17 +133,17 @@ safe-outputs:
       - src/index.ts
       - e2e/components.spec.ts
     normalize-closing-keywords: true
-    body-footer: The types, lint, Jest tests, browser tests, library build and Storybook build passed before this was opened. The next component starts after you approve **and** merge this one.
+    body-footer: The types, lint, Jest tests, browser tests, library build and Storybook build passed before this was opened.
 ---
 
 # Build a slick ${{ needs.pre_activation.outputs.component }}
 
 slick-ui wraps Material UI components with its own look and documents them in Storybook. Build its `${{ needs.pre_activation.outputs.component }}` and open a pull request that closes issue #${{ needs.tracking_issue.outputs.number }}.
 
-@${{ github.repository_owner }} reviews every one, and the next component is not started until this one is approved and merged. You are done when it could be merged as it is.
+@${{ github.repository_owner }} reviews every one. You are done when it could be merged as it is.
 
 {{#if needs.pre_activation.outputs.previous}}
-First read @${{ github.repository_owner }}'s reviews and comments on the previous component's pull request, #${{ needs.pre_activation.outputs.previous }}, and follow anything that would apply to this one too.
+First read @${{ github.repository_owner }}'s reviews and comments on the pull requests of the previous components (${{ needs.pre_activation.outputs.previous }}), and follow anything that would apply to this one too. Some of them may not be merged yet, so do not rely on their code.
 {{/if}}
 
 ## Write it

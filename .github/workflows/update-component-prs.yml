@@ -1,0 +1,57 @@
+name: Update Component PRs
+
+# Every new component adds lines to the same two files, so merging one PR puts the other open ones in conflict.
+on:
+  push:
+    branches: [main]
+    paths: [src/index.ts, e2e/components.spec.ts]
+  # The one that was being built during the merge is only opened after it.
+  workflow_run:
+    workflows: [New Slick Component]
+    types: [completed]
+
+permissions:
+  contents: write
+  pull-requests: read
+
+concurrency:
+  group: update-component-prs
+
+jobs:
+  update:
+    name: Merge main into the open ones
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          files=(src/index.ts e2e/components.spec.ts)
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+
+          # Keep the lines from both sides. Without diff3, a line that two new tests share, such as their last one, is kept only once.
+          git config merge.conflictStyle diff3
+          printf '%s merge=union\n' "${files[@]}" > .git/info/attributes
+
+          gh pr list --base main --limit 100 --json headRefName,isCrossRepository \
+            --jq '.[] | select(.isCrossRepository | not) | .headRefName | select(startswith("new-component/"))' > "$RUNNER_TEMP/branches"
+
+          while read -r branch; do
+            # Skip it if main has not changed those files since.
+            git diff --quiet "origin/$branch...origin/main" -- "${files[@]}" && continue
+
+            # Keeping both sides also brings back lines that main has removed or changed. The PR would then add more lines than before.
+            before=$(git diff --numstat "origin/main...origin/$branch" -- "${files[@]}")
+            git switch --quiet --detach "origin/$branch"
+            if git merge -m "Merge branch 'main' into $branch" origin/main &&
+              [ "$(git diff --numstat origin/main HEAD -- "${files[@]}")" = "$before" ]; then
+              git push origin "HEAD:refs/heads/$branch"
+            else
+              git reset --quiet --hard
+              echo "::warning::$branch has a conflict that needs a person."
+            fi
+          done < "$RUNNER_TEMP/branches"

@@ -59,7 +59,7 @@ Shared code:
 - `src/stories.test.tsx` - renders every story and checks its accessibility
 - `.storybook/` - Storybook config and branding
 - `e2e/` - Playwright tests, which open the stories in a real browser
-- `.github/workflows/new-slick-component.md` - the agentic workflow that adds a component every 2 days. After editing it, compile it as described in the README. Its scripts are in `.github/new-slick-component/`.
+- `.github/workflows/new-slick-component.md` - the agentic workflow that adds a component every day. After editing it, compile it as described in the README. Its scripts are in `.github/new-slick-component/`, and `update-component-prs.yml` keeps its open PRs mergeable.
 
 ## Code style
 

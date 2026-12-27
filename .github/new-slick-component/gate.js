@@ -1,4 +1,4 @@
-// Decides whether the new-slick-component workflow runs, and which component it builds.
+// Decides which component the new-slick-component workflow builds, if there is one left.
 
 const fs = require('fs');
 const path = require('path');
@@ -7,36 +7,21 @@ const path = require('path');
 const BRANCH_PREFIX = 'new-component/';
 const LIST = '.github/new-slick-component/components.txt';
 
-const nextComponent = (root) => {
-  const names = fs.readFileSync(path.join(root, LIST), 'utf8')
-    .split('\n')
-    .map((line) => line.replace(/#.*/, '').trim())
-    .filter(Boolean);
-
-  const invalid = names.filter((name) => !/^[A-Z][A-Za-z]+$/.test(name));
-  if (invalid.length) {
-    throw new Error(`${LIST} takes one MUI component name per line. Not valid: ${invalid.join(', ')}`);
-  }
-
-  return names.find((name) => !fs.existsSync(path.join(root, 'src/components', name)));
-};
-
-// A later "request changes" or a dismissal cancels an approval. A later comment does not.
-const isApprovedBy = (login, reviews) => {
-  const verdicts = reviews.filter(({ user, state }) => user?.login === login && state !== 'COMMENTED');
-  return verdicts.length > 0 && verdicts[verdicts.length - 1].state === 'APPROVED';
-};
+const readList = (root) => fs.readFileSync(path.join(root, LIST), 'utf8')
+  .split('\n')
+  .map((line) => line.replace(/#.*/, '').trim())
+  .filter(Boolean);
 
 const gate = async ({
-  github, context, core, override = false, root = path.join(__dirname, '../..')
+  github, context, core, requested = '', root = path.join(__dirname, '../..')
 }) => {
   const { owner, repo } = context.repo;
 
-  const skip = async (reason) => {
-    core.setOutput('ready', 'false');
-    core.notice(reason);
-    await core.summary.addRaw(reason).write();
-  };
+  const names = requested ? [requested] : readList(root);
+  const invalid = names.filter((name) => !/^[A-Z][A-Za-z]+$/.test(name));
+  if (invalid.length) {
+    throw new Error(`Component names look like TextField. Not valid${requested ? '' : ` in ${LIST}`}: ${invalid.join(', ')}`);
+  }
 
   const pulls = await github.paginate(github.rest.pulls.list, {
     owner, repo, state: 'all', sort: 'created', direction: 'desc', per_page: 100
@@ -44,37 +29,29 @@ const gate = async ({
   const ours = pulls.filter(({ head }) => (
     head.ref.startsWith(BRANCH_PREFIX) && head.repo?.full_name === `${owner}/${repo}`
   ));
-  const previous = ours.find(({ state }) => state === 'open') || ours[0];
 
-  if (previous?.state === 'open') {
-    await skip(`Waiting for @${owner} to approve and merge #${previous.number}.`);
-    return;
-  }
+  // The dash is there because the workflow adds a random suffix to the branch.
+  // A closed pull request counts too, unless someone asks for that component again.
+  const hasPull = (name) => ours.some(({ head, state }) => (
+    head.ref.startsWith(`${BRANCH_PREFIX}${name}-`) && (state === 'open' || !requested)
+  ));
+  const component = names.find((name) => (
+    !fs.existsSync(path.join(root, 'src/components', name)) && !hasPull(name)
+  ));
 
-  if (previous && !override) {
-    if (!previous.merged_at) {
-      await skip(`#${previous.number} was closed without being merged. To carry on, run this workflow manually with its box checked. To skip that component, delete it from ${LIST} first.`);
-      return;
-    }
-
-    const reviews = await github.paginate(github.rest.pulls.listReviews, {
-      owner, repo, pull_number: previous.number, per_page: 100
-    });
-    if (!isApprovedBy(owner, reviews)) {
-      await skip(`#${previous.number} was merged without an approval from @${owner}. To carry on, approve it now (merged pull requests can still be approved).`);
-      return;
-    }
-  }
-
-  const component = nextComponent(root);
   if (!component) {
-    await skip(`Every component in ${LIST} has been built. Add more to carry on.`);
+    const reason = requested
+      ? `${requested} is already in src/components or in an open pull request.`
+      : `Every component in ${LIST} has been built or has a pull request. Add more to carry on.`;
+    core.setOutput('ready', 'false');
+    core.notice(reason);
+    await core.summary.addRaw(reason).write();
     return;
   }
 
   core.setOutput('ready', 'true');
   core.setOutput('component', component);
-  core.setOutput('previous', previous ? previous.number : '');
+  core.setOutput('previous', ours.map(({ number }) => `#${number}`).join(', '));
 };
 
 module.exports = gate;

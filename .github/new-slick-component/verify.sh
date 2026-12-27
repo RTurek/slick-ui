@@ -28,6 +28,8 @@ check() {
   echo "ok: $label"
 }
 
+[ "$(git branch --show-current)" = "new-component/$name" ] || fail "The branch has to be called new-component/$name, because that is how the next run knows not to build $name again."
+
 uncommitted=$(git diff --name-only HEAD; git ls-files --others --exclude-standard -- src e2e)
 [ -z "$uncommitted" ] || fail "Commit these first, so that what is checked is what gets reviewed:
 $uncommitted"

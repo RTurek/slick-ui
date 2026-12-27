@@ -1,6 +1,6 @@
 # MUI components for the new-slick-component workflow to build, one per line, in order.
 #
-# Each run builds the first one that has no folder in src/components.
+# Each run builds the first one that has no folder in src/components and has not had a pull request yet.
 # Move a line up to build it sooner, or delete it to skip it. Changes apply once they are on main.
 
 # Inputs and small pieces

@@ -143,30 +143,33 @@ GitHub Actions runs the types, lint, tests, build and browser tests on every pul
 
 # New Component Workflow
 
-Every 2 days, [`new-slick-component`](.github/workflows/new-slick-component.md) adds a new component based on one of Material-UI's. It's a [GitHub Agentic Workflow](https://github.github.com/gh-aw/) that opens an issue, has Claude build the component with stories and tests, and then opens a PR with a few screenshots of it in Storybook. If the types, lint, a test, or either build fails, the PR isn't opened.
+Every day, [`new-slick-component`](.github/workflows/new-slick-component.md) adds a new component based on one of Material-UI's. It's a [GitHub Agentic Workflow](https://github.github.com/gh-aw/) that opens an issue, has Claude build the component with stories and tests, opens a PR with a few screenshots of it in Storybook, and then asks Copilot to review it. If the types, lint, a test, or either build fails, the PR isn't opened.
 
-**It only starts the next component once you have approved _and_ merged its last PR.** If you merged without approving, you can still approve it afterwards.
+**It doesn't wait for you to merge its last PR**, so several can be open at once. Merge them in any order: after each one, [`update-component-prs`](.github/workflows/update-component-prs.yml) brings the others up to date, because they all add lines to the same two files. If you close a PR without merging it, that component is skipped, so close its issue too.
+
+GitHub doesn't run the `CI` workflow on these PRs until you click `Approve workflows to run`. The same checks passed before the PR was opened, so you only need to do that if it has been brought up to date since.
 
 ### Setup
 
 1. Create an API key in the [Claude Console](https://console.anthropic.com/settings/keys), and add it as a repository secret called `ANTHROPIC_API_KEY`. Each run is billed to that Anthropic account.
 2. In `Settings > Actions > General`, turn on `Allow GitHub Actions to create and approve pull requests`.
-3. If you don't want to wait for the first scheduled run, start one from `Actions > New Slick Component > Run workflow`.
-4. _(Optional)_ GitHub doesn't run the `CI` workflow on PRs that another workflow opens. The same checks have already passed by then, but if you want to see them on the PR too, add a secret called `GH_AW_CI_TRIGGER_TOKEN`. It should be a fine-grained token for this repo with the `Contents: Read and write` permission.
+3. Create a [fine-grained token](https://github.com/settings/personal-access-tokens/new?name=slick-ui+Copilot+review&expires_in=366&pull_requests=write) for only this repo with the `Pull requests: Read and write` permission, and add it as a repository secret called `COPILOT_REVIEW_TOKEN`. In a personal repo, a workflow can't ask Copilot for a review itself, so it asks as you. Each review uses about $0.25 of your Copilot plan's credits, and it has to be a paid plan.
+4. If you don't want to wait for the first scheduled run, start one from `Actions > New Slick Component > Run workflow`.
 
 ### Making changes
 
 | To... | Do this |
 | --- | --- |
 | choose what gets built next | Edit [`components.txt`](.github/new-slick-component/components.txt). |
-| carry on after closing a PR without merging it | Run the workflow from the `Actions` tab with its box checked. It will try the same component again, unless you delete it from `components.txt` first. |
-| change how components are built | Comment on a PR, and the next component will take it into account. To make it permanent, edit the instructions in the [workflow file](.github/workflows/new-slick-component.md). |
+| have a component built again after closing its PR | Run the workflow from the `Actions` tab, and type the component's name in the box. |
+| change how components are built | Comment on a PR, and the next components will take it into account. To make it permanent, edit the instructions in the [workflow file](.github/workflows/new-slick-component.md). |
 | change the schedule or other settings | Edit the top part of the same file, between the `---` lines. Then run `gh aw compile new-slick-component` and commit the `.lock.yml` file it updates. This needs `gh extension install github/gh-aw`. |
 | spend less | Change `model` in those settings, or add `max-ai-credits: 500`. A credit is $0.01, and the default limit is 1000 per run. The security check of each PR has its own limit of 400. |
+| have Copilot review more thoroughly | Change `review_effort` in those settings from `lite` to `balanced`. Each review then costs about $1.50. |
 
-If a run fails, it opens an issue that explains why, and the next run tries the same component again. The exception is a mistake in `components.txt`, which only shows up as a failed run in the `Actions` tab.
+If Claude can't finish a component, an issue explains why, and the next run tries the same one again. The others wait for it, so if it keeps failing, move it down or delete it in [`components.txt`](.github/new-slick-component/components.txt).
 
-_It runs on odd days of the month, so a run on the 31st is followed by one on the 1st._
+Other problems, such as a mistake in `components.txt`, only show up as a failed run in the `Actions` tab. If only the `copilot_review` job failed, the PR is fine. Fix the problem, such as an expired token, and re-run that job.
 
 _GitHub turns off scheduled workflows in public repos after 60 days without any activity. You can turn it back on from the `Actions` tab._
 
