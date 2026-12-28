@@ -37,6 +37,8 @@ interface RadioProps extends MaterialRadioProps {
   onChange?: MaterialRadioProps['onChange'];
   /** Renders a disabled button and greys out its label */
   disabled?: MaterialRadioProps['disabled'];
+  /** Marks it as required and adds an asterisk to the label */
+  required?: MaterialRadioProps['required'];
 }
 
 function Radio({ label, labelPlacement = 'end', color = 'primary', ...otherProps }: RadioProps) {
@@ -48,7 +50,12 @@ function Radio({ label, labelPlacement = 'end', color = 'primary', ...otherProps
     <FormControlLabel
       label={label}
       labelPlacement={labelPlacement}
-      sx={{ margin: label ? undefined : 0 }}
+      sx={{
+        margin: label ? undefined : 0,
+        // ThemeWrapper makes Typography a block, which would put the required asterisk on its own line
+        '&.Mui-required > div': { display: 'flex' },
+        '& .MuiFormControlLabel-asterisk': { flexShrink: 0 }
+      }}
       control={<MaterialRadio {...otherProps} color={themeColor} />}
     />
   );

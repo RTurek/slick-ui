@@ -2,7 +2,7 @@
 
 exports[`Radio should render 1`] = `
 <label
-  class="MuiFormControlLabel-root MuiFormControlLabel-labelPlacementEnd css-19opgx6-MuiFormControlLabel-root"
+  class="MuiFormControlLabel-root MuiFormControlLabel-labelPlacementEnd css-8hgbqw-MuiFormControlLabel-root"
 >
   <span
     class="MuiButtonBase-root MuiRadio-root MuiRadio-colorPrimary PrivateSwitchBase-root MuiRadio-root MuiRadio-colorPrimary MuiRadio-root MuiRadio-colorPrimary css-11ycmtb-MuiButtonBase-root-MuiSwitchBase-root-MuiRadio-root"

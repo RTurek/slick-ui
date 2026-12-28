@@ -1,6 +1,7 @@
 import { fireEvent, render } from '@testing-library/react';
 import FormControl from '@mui/material/FormControl';
 import RadioGroup from '@mui/material/RadioGroup';
+import Typography from '@mui/material/Typography';
 import Radio from './Radio';
 import ThemeWrapper from '../../styles/ThemeWrapper';
 
@@ -90,4 +91,16 @@ test('Radio should take disabled from its FormControl', () => {
     { wrapper: ThemeWrapper }
   );
   expect(getByRole('radio')).toHaveProperty('disabled', true);
+});
+
+test('Radio should be required and show an asterisk when required', () => {
+  const { getByRole, getByText } = render(<Radio label="Standard shipping" required />, { wrapper: ThemeWrapper });
+  expect(getByRole('radio')).toHaveProperty('required', true);
+  expect(getByText('*', { exact: false }).getAttribute('aria-hidden')).toBe('true');
+});
+
+test('Radio should keep the required asterisk on the line of its label', () => {
+  const { getByText } = render(<Radio label={<Typography>Standard shipping</Typography>} required />, { wrapper: ThemeWrapper });
+  expect(getComputedStyle(getByText('Standard shipping').parentElement as Element).display).toBe('flex');
+  expect(getComputedStyle(getByText('*', { exact: false })).flexShrink).toBe('0');
 });

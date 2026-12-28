@@ -33,6 +33,7 @@ const meta = preview.meta({
     size: 'medium',
     checked: false,
     disabled: false,
+    required: false,
     onChange: fn()
   }
 });
@@ -54,6 +55,10 @@ export const radio = meta.story({
 });
 
 export const group = meta.story({
+  argTypes: {
+    label: { control: false },
+    checked: { control: false }
+  },
   render: function GroupStory({ label, checked, ...args }) {
     const [shipping, setShipping] = useState('standard');
 
@@ -76,6 +81,9 @@ export const group = meta.story({
 });
 
 export const colors = meta.story({
+  argTypes: {
+    checked: { control: false }
+  },
   render: args => (
     <div style={{ display: 'flex', flexDirection: 'column' }}>
       {COLORS.map(color => (
@@ -86,6 +94,9 @@ export const colors = meta.story({
 });
 
 export const sizes = meta.story({
+  argTypes: {
+    checked: { control: false }
+  },
   render: args => (
     <div style={{ display: 'flex', flexDirection: 'column' }}>
       {SIZES.map(size => (
@@ -102,6 +113,7 @@ export const states = meta.story({
       <Radio {...args} checked label="Checked" />
       <Radio {...args} checked={false} disabled label="Disabled" />
       <Radio {...args} checked disabled label="Disabled and checked" />
+      <Radio {...args} checked={false} required label="Required" />
     </div>
   )
 });

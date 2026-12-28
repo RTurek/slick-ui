@@ -18,7 +18,7 @@ Besides Material UI's `small` and `medium`, it also comes in `large`, the same s
 
 Clicking the label picks the button. Without a `label`, give it a name with `slotProps={{ input: { 'aria-label': '...' } }}`, for example in a table row.
 
-`disabled` also greys out the label. Inside a `FormControl`, the button takes `disabled` from it. Every other prop, such as `name`, `required`, `slotProps` or `sx`, goes to the Material Radio.
+`disabled` and `required` also change the label: `disabled` greys it out and `required` adds an asterisk. Inside a `FormControl`, the button takes `disabled` from it. Every other prop, such as `name`, `slotProps` or `sx`, goes to the Material Radio.
 
 #### Sources
 
