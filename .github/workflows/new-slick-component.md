@@ -4,7 +4,11 @@ description: Builds one new component every day, whether or not the previous pul
 intent: Grow slick-ui by one reviewed component at a time.
 
 on:
-  schedule: daily
+  # GitHub sometimes drops a scheduled run, so the second time is there to catch up.
+  # The gate skips it when the first one already opened a pull request that day.
+  schedule:
+    - cron: "19 10 * * *"
+    - cron: "19 22 * * *"
   workflow_dispatch:
     inputs:
       component:

@@ -7,11 +7,13 @@ const OWNER = 'RTurek';
 const REPO = 'slick-ui';
 const HEAD = { ref: `${gate.BRANCH_PREFIX}Checkbox-1a2b`, repo: { full_name: `${OWNER}/${REPO}` } };
 
-const open = { number: 12, state: 'open', head: HEAD };
+const open = {
+  number: 12, state: 'open', head: HEAD, created_at: '2026-12-27T17:11:30Z'
+};
 const closed = { ...open, state: 'closed' };
 
 const runGate = async ({
-  pulls = [], requested, list = 'Checkbox\nRadio', built = []
+  pulls = [], requested, list = 'Checkbox\nRadio', built = [], eventName = 'schedule', now = '2026-12-28T10:19:00Z'
 } = {}) => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'gate-'));
   fs.mkdirSync(path.join(root, '.github/new-slick-component'), { recursive: true });
@@ -30,7 +32,7 @@ const runGate = async ({
   };
 
   await gate({
-    github, core, requested, root, context: { repo: { owner: OWNER, repo: REPO } }
+    github, core, requested, root, now: new Date(now), context: { eventName, repo: { owner: OWNER, repo: REPO } }
   });
   return result;
 };
@@ -46,7 +48,9 @@ test.each([
   ['a fork has a pull request with a similar branch', { pulls: [{ ...open, head: { ...HEAD, repo: { full_name: 'fork/slick-ui' } } }] }, 'Checkbox'],
   ['a fork with an open pull request was deleted', { pulls: [{ ...open, head: { ...HEAD, repo: null } }] }, 'Checkbox'],
   ['another one is requested', { requested: 'Slider' }, 'Slider'],
-  ['one is requested again after its pull request was closed', { pulls: [closed], requested: 'Checkbox' }, 'Checkbox']
+  ['one is requested again after its pull request was closed', { pulls: [closed], requested: 'Checkbox' }, 'Checkbox'],
+  ['the last pull request was opened yesterday', { pulls: [open], now: '2026-12-28T00:00:00Z' }, 'Radio'],
+  ['it is started by hand on a day that already has a pull request', { pulls: [open], now: '2026-12-27T22:19:00Z', eventName: 'workflow_dispatch' }, 'Radio']
 ])('Gate should pick the next component when %s', async (_, setup, component) => {
   expect(await runGate(setup)).toMatchObject({ ready: 'true', component });
 });
@@ -54,7 +58,8 @@ test.each([
 test.each([
   ['every component has been built or has a pull request', { pulls: [open], built: ['Radio'] }, 'Add more to carry on'],
   ['the requested one has been built', { requested: 'Checkbox', built: ['Checkbox'] }, 'Checkbox is already in'],
-  ['the requested one is waiting in an open pull request', { requested: 'Checkbox', pulls: [open] }, 'Checkbox is already in']
+  ['the requested one is waiting in an open pull request', { requested: 'Checkbox', pulls: [open] }, 'Checkbox is already in'],
+  ['a scheduled run already opened a pull request today', { pulls: [open], now: '2026-12-27T22:19:00Z' }, 'already in #12']
 ])('Gate should not run when %s', async (_, setup, reason) => {
   const result = await runGate(setup);
   expect(result.ready).toBe('false');

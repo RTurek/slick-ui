@@ -173,6 +173,8 @@ Other problems, such as a mistake in `components.txt`, only show up as a failed 
 
 _GitHub turns off scheduled workflows in public repos after 60 days without any activity. You can turn it back on from the `Actions` tab._
 
+_GitHub can also start a scheduled run hours late, or skip it. So the workflow is scheduled at 10:19 and again at 22:19 UTC. A scheduled run stops right away if the workflow already opened a PR that day (UTC), even from a run you started by hand. If the first run failed without opening one, the second tries again, so a component that keeps failing costs two runs a day._
+
 # Netlify Deployment
 
 [![Netlify Status](https://api.netlify.com/api/v1/badges/73200f96-fc74-4825-98cd-a97f105e3155/deploy-status)](https://app.netlify.com/sites/slick-ui/deploys)
