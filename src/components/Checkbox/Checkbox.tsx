@@ -48,9 +48,12 @@ function Checkbox({ label, labelPlacement = 'end', color = 'primary', ...otherPr
     <FormControlLabel
       label={label}
       labelPlacement={labelPlacement}
-      sx={label ? undefined : { margin: 0 }}
-      // ThemeWrapper makes Typography a block, which would put the required asterisk on its own line
-      slotProps={{ typography: { sx: { display: 'inline' } } }}
+      sx={{
+        margin: label ? undefined : 0,
+        // ThemeWrapper makes Typography a block, which would put the required asterisk on its own line
+        '&.Mui-required > div': { display: 'flex' },
+        '& .MuiFormControlLabel-asterisk': { flexShrink: 0 }
+      }}
       control={<MaterialCheckbox {...otherProps} color={themeColor} />}
     />
   );

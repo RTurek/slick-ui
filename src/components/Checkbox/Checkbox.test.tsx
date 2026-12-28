@@ -1,5 +1,6 @@
 import { fireEvent, render } from '@testing-library/react';
 import FormControl from '@mui/material/FormControl';
+import Typography from '@mui/material/Typography';
 import Checkbox from './Checkbox';
 import ThemeWrapper from '../../styles/ThemeWrapper';
 
@@ -87,6 +88,7 @@ test('Checkbox should be required and show an asterisk when required', () => {
 });
 
 test('Checkbox should keep the required asterisk on the line of its label', () => {
-  const { getByText } = render(<Checkbox label="I accept the terms" required />, { wrapper: ThemeWrapper });
-  expect(getComputedStyle(getByText('I accept the terms')).display).toBe('inline');
+  const { getByText } = render(<Checkbox label={<Typography>I accept the terms</Typography>} required />, { wrapper: ThemeWrapper });
+  expect(getComputedStyle(getByText('I accept the terms').parentElement as Element).display).toBe('flex');
+  expect(getComputedStyle(getByText('*', { exact: false })).flexShrink).toBe('0');
 });
