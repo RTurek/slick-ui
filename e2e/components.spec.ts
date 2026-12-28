@@ -25,6 +25,15 @@ test('Button shows every variant, with text and with an icon', async ({ page }) 
   await expect(story.getByRole('button')).toHaveCount(8);
 });
 
+test('Checkbox turns the alert color when Space checks it', async ({ page }) => {
+  const story = await openStory(page, 'inputs-checkbox--checkbox&args=color:alert;checked:!false');
+  const checkbox = story.getByRole('checkbox', { name: 'Email me when there is a new release' });
+  await checkbox.focus();
+  await page.keyboard.press('Space');
+  await expect(checkbox).toBeChecked();
+  await expect(checkbox.locator('..')).toHaveCSS('color', 'rgb(255, 61, 127)');
+});
+
 test('Chip shows its label', async ({ page }) => {
   const story = await openStory(page, 'inputs-chip--contained-default');
   await expect(story.getByRole('button', { name: 'test@turekworks.com' })).toBeVisible();
