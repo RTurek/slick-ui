@@ -47,6 +47,18 @@ test('CopyText copies its text to the clipboard', async ({ page, context }) => {
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('123TEST');
 });
 
+test('Radio moves to the next option in the alert color when ArrowDown is pressed', async ({ page }) => {
+  const story = await openStory(page, 'inputs-radio--group&args=color:alert');
+  const standard = story.getByRole('radio', { name: 'Standard, 3 to 5 days' });
+  const express = story.getByRole('radio', { name: 'Express, 1 to 2 days' });
+  await standard.focus();
+  await page.keyboard.press('ArrowDown');
+  await expect(express).toBeChecked();
+  await expect(express).toBeFocused();
+  await expect(standard).not.toBeChecked();
+  await expect(express.locator('..')).toHaveCSS('color', 'rgb(255, 61, 127)');
+});
+
 test('Switch turns on when it is clicked', async ({ page }) => {
   const story = await openStory(page, 'inputs-switch--enabled-and-unchecked-switch');
   const toggle = story.getByRole('switch', { name: 'Switch Input Label:' });
