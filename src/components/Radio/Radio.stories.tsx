@@ -22,6 +22,7 @@ const meta = preview.meta({
     size: { control: 'select', options: SIZES },
     labelPlacement: { control: 'select', options: ['end', 'start', 'top', 'bottom'] },
     label: { control: 'text' },
+    value: { control: false },
     checkedIcon: { control: false },
     icon: { control: false }
   },
