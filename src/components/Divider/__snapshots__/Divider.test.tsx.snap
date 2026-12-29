@@ -1,0 +1,9 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`Divider should render 1`] = `
+<div
+  aria-orientation="horizontal"
+  class="MuiDivider-root MuiDivider-fullWidth css-11ypr4e-MuiDivider-root"
+  role="separator"
+/>
+`;
