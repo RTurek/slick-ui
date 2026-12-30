@@ -67,6 +67,16 @@ test('Switch turns on when it is clicked', async ({ page }) => {
   await expect(toggle).toBeChecked();
 });
 
+test('Tooltip shows its title in the alert color with dark text when the button is hovered', async ({ page }) => {
+  const story = await openStory(page, 'core-tooltip--tooltip&args=color:alert');
+  await story.getByRole('button', { name: 'Delete' }).hover();
+  // The tooltip is rendered at the end of the page, outside of the story
+  const tooltip = page.getByRole('tooltip').getByText('Delete');
+  await expect(tooltip).toBeVisible();
+  await expect(tooltip).toHaveCSS('background-color', 'rgb(255, 61, 127)');
+  await expect(tooltip).toHaveCSS('color', 'rgb(10, 22, 55)');
+});
+
 test('Typography shows its headings', async ({ page }) => {
   const story = await openStory(page, 'core-typography--typography-list');
   await expect(story.getByRole('heading', { name: 'h1 Slick-UI' })).toBeVisible();
