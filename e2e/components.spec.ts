@@ -59,6 +59,23 @@ test('Divider draws the line on both sides of its text in the alert color', asyn
   }
 });
 
+test('LinearProgress fills the bar up to its value in the alert color', async ({ page }) => {
+  const story = await openStory(page, 'core-linearprogress--linear-progress&args=color:alert;value:25');
+  const progressbar = story.getByRole('progressbar', { name: 'Uploading quarterly-report.pdf' });
+  await expect(story.getByText('25%')).toBeVisible();
+  const bar = progressbar.locator('.MuiLinearProgress-bar1');
+  await expect(bar).toHaveCSS('background-color', 'rgb(255, 61, 127)');
+  const track = await progressbar.boundingBox();
+  // The bar slides in from the left, so its right edge is where the progress is
+  await expect.poll(async () => {
+    const box = await bar.boundingBox();
+    return box && track ? Math.round((box.x + box.width - track.x) / track.width * 100) : null;
+  }).toBe(25);
+  // Forced colors take away every background, so it has to draw the bar in a system color
+  await page.emulateMedia({ forcedColors: 'active' });
+  await expect(bar).toHaveCSS('background-color', 'rgb(0, 0, 0)');
+});
+
 test('Radio moves to the next option in the alert color when ArrowDown is pressed', async ({ page }) => {
   const story = await openStory(page, 'inputs-radio--group&args=color:alert');
   const standard = story.getByRole('radio', { name: 'Standard, 3 to 5 days' });
