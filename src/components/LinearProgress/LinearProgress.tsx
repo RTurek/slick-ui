@@ -1,7 +1,7 @@
 import { useTheme } from '@mui/material/styles';
 import { styled } from 'styled-components';
 import MaterialLinearProgress, { type LinearProgressProps as MaterialLinearProgressProps } from '@mui/material/LinearProgress';
-import { COLORS } from '../../styles/colors';
+import MaterialTypography from '@mui/material/Typography';
 
 // https://mui.com/components/progress/
 
@@ -26,14 +26,6 @@ const StyledLinearProgress = styled.span`
   display: flex;
   align-items: center;
   gap: 8px;
-`;
-
-const StyledValue = styled.span`
-  min-width: 2.5rem;
-  color: ${COLORS.textPrimary};
-  font-size: 0.875rem;
-  font-variant-numeric: tabular-nums;
-  text-align: right;
 `;
 
 interface LinearProgressProps extends MaterialLinearProgressProps {
@@ -87,7 +79,15 @@ function LinearProgress({
       />
       {showValue && hasValue && (
         // The progressbar already tells screen readers its value
-        <StyledValue aria-hidden>{`${Math.round((value - min) / (max - min) * 100)}%`}</StyledValue>
+        <MaterialTypography
+          aria-hidden
+          component="span"
+          variant="body2"
+          color="textPrimary"
+          sx={{ minWidth: '2.5rem', textAlign: 'right', fontVariantNumeric: 'tabular-nums' }}
+        >
+          {`${Math.round((value - min) / (max - min) * 100)}%`}
+        </MaterialTypography>
       )}
     </StyledLinearProgress>
   );

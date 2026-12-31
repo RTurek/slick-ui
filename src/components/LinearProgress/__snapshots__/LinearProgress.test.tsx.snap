@@ -19,7 +19,7 @@ exports[`LinearProgress should render 1`] = `
   </span>
   <span
     aria-hidden="true"
-    class="LinearProgress__StyledValue-sc-fux2g8-1 byWjil"
+    class="MuiTypography-root MuiTypography-body2 css-1w1drwk-MuiTypography-root"
   >
     60%
   </span>

@@ -77,7 +77,8 @@ export const variants = meta.story({
     variant: { control: false }
   },
   args: {
-    valueBuffer: 80
+    valueBuffer: 80,
+    showValue: false
   },
   render: args => (
     <div style={gridStyle}>
