@@ -1,0 +1,27 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`LinearProgress should render 1`] = `
+<span
+  class="LinearProgress__StyledLinearProgress-sc-fux2g8-0 jsjrfx"
+>
+  <span
+    aria-label="Uploading"
+    aria-valuemax="100"
+    aria-valuemin="0"
+    aria-valuenow="60"
+    class="MuiLinearProgress-root MuiLinearProgress-colorPrimary MuiLinearProgress-determinate css-1llg9ph-MuiLinearProgress-root"
+    role="progressbar"
+  >
+    <span
+      class="MuiLinearProgress-bar MuiLinearProgress-bar1 css-12c2mfe-MuiLinearProgress-bar1"
+      style="transform: translateX(-40%);"
+    />
+  </span>
+  <span
+    aria-hidden="true"
+    class="LinearProgress__StyledValue-sc-fux2g8-1 byWjil"
+  >
+    60%
+  </span>
+</span>
+`;
