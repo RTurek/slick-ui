@@ -49,7 +49,7 @@ test('CopyText copies its text to the clipboard', async ({ page, context }) => {
 
 test('Divider draws the line on both sides of its text in the alert color', async ({ page }) => {
   const story = await openStory(page, 'core-divider--with-text&args=color:alert;thickness:2');
-  const divider = story.getByText('OR').locator('..');
+  const divider = story.getByText('OR', { exact: true }).locator('..');
   await expect(divider).toBeVisible();
   for (const side of ['::before', '::after']) {
     await expect.poll(() => divider.evaluate((element, pseudo) => {

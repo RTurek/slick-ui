@@ -4,7 +4,7 @@ import getColorFromTheme from '../../styles/getColorFromTheme';
 
 // https://mui.com/components/dividers/
 
-interface DividerProps extends Omit<MaterialDividerProps, 'color'> {
+interface DividerProps extends Omit<MaterialDividerProps<'div'>, 'color'> {
   /** Text or Node shown in the middle of the line, such as "OR" */
   children?: MaterialDividerProps['children'];
   /** Color of the line, from the theme */
@@ -27,26 +27,32 @@ function Divider({
   color = 'lightGrey',
   thickness = 1,
   orientation = 'horizontal',
+  component = 'div',
   children,
   sx,
   ...otherProps
 }: DividerProps) {
   const theme = useTheme();
-  // Most of the colors only exist inside of ThemeWrapper
-  const lineColor = color in theme.palette ? getColorFromTheme(theme, color) : theme.palette.divider;
+  // Most of the colors only exist inside of ThemeWrapper. Without them, the line keeps Material UI's own color
+  const lineColor = color in theme.palette ? getColorFromTheme(theme, color) : undefined;
   const width = `${thickness}px`;
   const vertical = orientation === 'vertical';
-  // With children, Material UI draws the line on both sides of them
+  // With children, Material UI draws the line on both sides of them, and leaves their font to the page
   const lineSx = children
-    ? { '&::before, &::after': vertical ? { borderLeftColor: lineColor, borderLeftWidth: width } : { borderTopColor: lineColor, borderTopWidth: width } }
+    ? {
+        typography: 'body2',
+        '&::before, &::after': vertical
+          ? { borderLeftColor: lineColor, borderLeftWidth: width }
+          : { borderTopColor: lineColor, borderTopWidth: width }
+      }
     : { borderColor: lineColor, [vertical ? 'borderRightWidth' : 'borderBottomWidth']: width };
 
   return (
     <MaterialDivider
-      component="div"
-      // A separator hides what is inside it from screen readers
+      // A separator can hide what is inside it from screen readers
       role={children ? 'presentation' : undefined}
       {...otherProps}
+      component={component}
       orientation={orientation}
       sx={[lineSx, ...(Array.isArray(sx) ? sx : [sx])]}
     >

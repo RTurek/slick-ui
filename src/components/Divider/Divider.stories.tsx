@@ -6,6 +6,7 @@ import dividerNotes from './dividerNotes.md';
 
 const COLORS = ['lightGrey', 'mediumGrey', 'darkGrey', 'primary', 'secondary', 'success', 'warning', 'alert', 'urgent', 'darkGreen', 'darkOrange'] as const;
 const THICKNESSES = [1, 2, 4] as const;
+const VARIANTS = ['fullWidth', 'inset', 'middle'] as const;
 
 const meta = preview.meta({
   title: 'Core / Divider',
@@ -16,9 +17,11 @@ const meta = preview.meta({
   argTypes: {
     color: { control: 'select', options: COLORS },
     thickness: { control: { type: 'number', min: 1, max: 8 } },
-    variant: { control: 'select', options: ['fullWidth', 'inset', 'middle'] },
+    variant: { control: 'select', options: VARIANTS },
     textAlign: { control: 'select', options: ['left', 'center', 'right'] },
-    children: { control: 'text' }
+    children: { control: 'text' },
+    orientation: { control: false },
+    flexItem: { control: false }
   },
   args: {
     color: 'lightGrey',
@@ -29,10 +32,6 @@ const meta = preview.meta({
 });
 
 export const divider = meta.story({
-  argTypes: {
-    orientation: { control: false },
-    flexItem: { control: false }
-  },
   render: args => (
     <div style={{ width: '360px' }}>
       <Typography variant="h6">Order #1042</Typography>
@@ -45,10 +44,6 @@ export const divider = meta.story({
 
 export const withText = meta.story({
   args: { children: 'OR' },
-  argTypes: {
-    orientation: { control: false },
-    flexItem: { control: false }
-  },
   render: args => (
     <div style={{ width: '360px' }}>
       <Typography variant="body1">Sign in with your email</Typography>
@@ -61,6 +56,7 @@ export const withText = meta.story({
 export const vertical = meta.story({
   args: { orientation: 'vertical', flexItem: true },
   argTypes: {
+    variant: { control: false },
     textAlign: { control: false },
     children: { control: false }
   },
@@ -107,7 +103,7 @@ export const variants = meta.story({
   },
   render: args => (
     <div style={{ width: '360px', border: `1px solid ${THEME_COLORS.lightGrey}`, borderRadius: '8px', padding: '16px 0' }}>
-      {(['fullWidth', 'inset', 'middle'] as const).map(variant => (
+      {VARIANTS.map(variant => (
         <div key={variant}>
           <Typography variant="body2" sx={{ px: 2, py: 1 }}>{variant}</Typography>
           <Divider {...args} variant={variant} />
