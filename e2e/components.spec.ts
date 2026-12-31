@@ -47,6 +47,18 @@ test('CopyText copies its text to the clipboard', async ({ page, context }) => {
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('123TEST');
 });
 
+test('Divider draws the line on both sides of its text in the alert color', async ({ page }) => {
+  const story = await openStory(page, 'core-divider--with-text&args=color:alert;thickness:2');
+  const divider = story.getByText('OR', { exact: true }).locator('..');
+  await expect(divider).toBeVisible();
+  for (const side of ['::before', '::after']) {
+    await expect.poll(() => divider.evaluate((element, pseudo) => {
+      const { borderTopColor, borderTopWidth } = getComputedStyle(element, pseudo);
+      return { borderTopColor, borderTopWidth };
+    }, side)).toEqual({ borderTopColor: 'rgb(255, 61, 127)', borderTopWidth: '2px' });
+  }
+});
+
 test('Radio moves to the next option in the alert color when ArrowDown is pressed', async ({ page }) => {
   const story = await openStory(page, 'inputs-radio--group&args=color:alert');
   const standard = story.getByRole('radio', { name: 'Standard, 3 to 5 days' });
