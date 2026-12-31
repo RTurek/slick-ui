@@ -1,3 +1,4 @@
+import { fn } from 'storybook/test';
 import DeleteOutlined from '@mui/icons-material/DeleteOutlined';
 import IconButton from '@mui/material/IconButton';
 import MaterialButton from '@mui/material/Button';
@@ -16,6 +17,11 @@ const PLACEMENT_CELLS = {
   left: { gridColumn: 1, gridRow: 2, justifySelf: 'end' }
 } as const;
 
+// A frame of its own on the docs page, so that scrolling the page doesn't flip the tooltips that are open
+function ownFrame(height: string) {
+  return { docs: { story: { inline: false, height } } };
+}
+
 const meta = preview.meta({
   title: 'Core / Tooltip',
   component: Tooltip,
@@ -27,7 +33,9 @@ const meta = preview.meta({
     size: { control: 'select', options: SIZES },
     placement: { control: 'select', options: PLACEMENTS },
     title: { control: 'text' },
-    children: { control: false }
+    children: { control: false },
+    // Material UI decides on the first render whether open is controlled, so a control can't switch it
+    open: { control: false }
   },
   args: {
     title: 'Delete',
@@ -35,6 +43,9 @@ const meta = preview.meta({
     size: 'medium',
     placement: 'top',
     arrow: true,
+    describeChild: false,
+    onOpen: fn(),
+    onClose: fn(),
     children: (
       <IconButton>
         <DeleteOutlined />
@@ -43,15 +54,19 @@ const meta = preview.meta({
   }
 });
 
-export const tooltip = meta.story();
+export const tooltip = meta.story({
+  // In the middle of the canvas, so that there is room for the tooltip on every side
+  parameters: { layout: 'centered' }
+});
 
 export const colors = meta.story({
   args: { title: 'Saved as a draft', describeChild: true },
   argTypes: {
     color: { control: false }
   },
+  parameters: ownFrame('400px'),
   render: args => (
-    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5, 150px)', rowGap: '80px', paddingTop: '48px' }}>
+    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, 150px)', justifyContent: 'center', width: '100%', maxWidth: '750px', rowGap: '80px', paddingTop: '48px' }}>
       {COLORS.map(color => (
         <Tooltip key={color} {...args} open color={color}>
           <MaterialButton>{color}</MaterialButton>
@@ -66,6 +81,7 @@ export const sizes = meta.story({
   argTypes: {
     size: { control: false }
   },
+  parameters: ownFrame('200px'),
   render: args => (
     <div style={{ display: 'flex', gap: '64px', paddingTop: '56px' }}>
       {SIZES.map(size => (
@@ -82,6 +98,7 @@ export const placements = meta.story({
   argTypes: {
     placement: { control: false }
   },
+  parameters: ownFrame('340px'),
   render: args => (
     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 200px)', gridTemplateRows: 'repeat(3, 72px)', placeItems: 'center' }}>
       {PLACEMENTS.map(placement => (

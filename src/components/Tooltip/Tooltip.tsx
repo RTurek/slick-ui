@@ -1,6 +1,7 @@
 import { getContrastRatio, useTheme } from '@mui/material/styles';
 import { mergeSlotProps } from '@mui/material/utils';
 import MaterialTooltip, { type TooltipProps as MaterialTooltipProps } from '@mui/material/Tooltip';
+import { COLORS } from '../../styles/colors';
 import getColorFromTheme from '../../styles/getColorFromTheme';
 
 // https://mui.com/components/tooltips/
@@ -26,9 +27,9 @@ interface TooltipProps extends Omit<MaterialTooltipProps, 'color'> {
   arrow?: MaterialTooltipProps['arrow'];
   /** Open state, when you control it */
   open?: MaterialTooltipProps['open'];
-  /** Fires when it wants to open, when you control `open` */
+  /** Fires when it opens, or wants to when you control `open` */
   onOpen?: MaterialTooltipProps['onOpen'];
-  /** Fires when it wants to close, when you control `open` */
+  /** Fires when it closes, or wants to when you control `open` */
   onClose?: MaterialTooltipProps['onClose'];
   /** Uses the title as the description of the element instead of its name. Use it when the element already has a name */
   describeChild?: MaterialTooltipProps['describeChild'];
@@ -47,7 +48,8 @@ function Tooltip({
   const theme = useTheme();
   const backgroundColor = getColorFromTheme(theme, color) ?? theme.palette.primary.main;
   const { white } = theme.palette.common;
-  const dark = theme.palette.text.primary;
+  // The theme's own text color is light in a dark theme
+  const dark = COLORS.textPrimary;
 
   return (
     <MaterialTooltip
@@ -60,10 +62,12 @@ function Tooltip({
           sx: {
             backgroundColor,
             color: getContrastRatio(backgroundColor, white) >= getContrastRatio(backgroundColor, dark) ? white : dark,
+            // Forced colors take away the background and the shadow, and show this instead
+            outline: '1px solid transparent',
             borderRadius: '8px',
             boxShadow: '0 2px 8px rgb(0 0 0 / 20%)',
             lineHeight: 1.4,
-            // Material UI makes the text bigger on touch screens
+            // Material UI has its own size for touch screens
             '&:not(.MuiTooltip-touch)': TOOLTIP_SIZES[size]
           }
         }),
