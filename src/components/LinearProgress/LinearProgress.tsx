@@ -39,6 +39,10 @@ interface LinearProgressProps extends MaterialLinearProgressProps {
   value?: MaterialLinearProgressProps['value'];
   /** How far the buffer variant has loaded, between value and max */
   valueBuffer?: MaterialLinearProgressProps['valueBuffer'];
+  /** Value of an empty bar */
+  min?: MaterialLinearProgressProps['min'];
+  /** Value of a full bar */
+  max?: MaterialLinearProgressProps['max'];
   /** Shows the value as a percentage next to the bar, when it has one */
   showValue?: boolean;
 }
@@ -48,6 +52,8 @@ function LinearProgress({
   size = 'medium',
   value,
   variant = value === undefined ? 'indeterminate' : 'determinate',
+  min = 0,
+  max = 100,
   showValue = false,
   sx,
   ...otherProps
@@ -55,10 +61,9 @@ function LinearProgress({
   const theme = useTheme();
   // The extra colors only exist inside of ThemeWrapper
   const themeColor = color === 'inherit' || color in theme.palette ? color : 'primary';
-  // Material UI ignores the value of the other variants
-  const hasValue = value !== undefined && (variant === 'determinate' || variant === 'buffer');
-  // Material UI's defaults. Passing them on would make it warn for the variants without a value
-  const { min = 0, max = 100 } = otherProps;
+  // Material UI ignores the value, min and max of the other variants, and warns about a min or max
+  const hasRange = variant === 'determinate' || variant === 'buffer';
+  const hasValue = value !== undefined && hasRange;
 
   return (
     <StyledLinearProgress>
@@ -67,12 +72,27 @@ function LinearProgress({
         color={themeColor}
         value={value}
         variant={variant}
+        min={hasRange ? min : undefined}
+        max={hasRange ? max : undefined}
         sx={[
           {
-            flexGrow: 1,
+            width: '100%',
             height: HEIGHTS[size],
             borderRadius: HEIGHTS[size],
-            '& .MuiLinearProgress-bar': { borderRadius: HEIGHTS[size] }
+            '& .MuiLinearProgress-bar': { borderRadius: HEIGHTS[size] },
+            // Material UI draws the dots of the buffer variant for a 4px bar
+            '& .MuiLinearProgress-dashed': { top: 'calc(50% - 2px)', height: 4 },
+            // Material UI only stops these when the theme has motion.reducedMotion
+            '@media (prefers-reduced-motion: reduce)': {
+              '& .MuiLinearProgress-dashed, & .MuiLinearProgress-bar': { animation: 'none' },
+              '&.MuiLinearProgress-indeterminate .MuiLinearProgress-bar1, &.MuiLinearProgress-query .MuiLinearProgress-bar1': { left: '30%', width: '40%' }
+            },
+            // Forced colors take away every background, which is all that Material UI draws it with
+            '@media (forced-colors: active)': {
+              outline: '1px solid CanvasText',
+              '& .MuiLinearProgress-bar': { backgroundColor: 'CanvasText' },
+              '&.MuiLinearProgress-buffer .MuiLinearProgress-bar2': { backgroundColor: 'GrayText' }
+            }
           },
           ...(Array.isArray(sx) ? sx : [sx])
         ]}
@@ -83,10 +103,10 @@ function LinearProgress({
           aria-hidden
           component="span"
           variant="body2"
-          color="textPrimary"
-          sx={{ minWidth: '2.5rem', textAlign: 'right', fontVariantNumeric: 'tabular-nums' }}
+          color={color === 'inherit' ? 'inherit' : 'textPrimary'}
+          sx={{ flexShrink: 0, minWidth: '2.5rem', textAlign: 'right', fontVariantNumeric: 'tabular-nums' }}
         >
-          {`${Math.round((value - min) / (max - min) * 100)}%`}
+          {`${max > min ? Math.round((value - min) / (max - min) * 100) : 0}%`}
         </MaterialTypography>
       )}
     </StyledLinearProgress>

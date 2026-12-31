@@ -9,7 +9,7 @@ exports[`LinearProgress should render 1`] = `
     aria-valuemax="100"
     aria-valuemin="0"
     aria-valuenow="60"
-    class="MuiLinearProgress-root MuiLinearProgress-colorPrimary MuiLinearProgress-determinate css-1llg9ph-MuiLinearProgress-root"
+    class="MuiLinearProgress-root MuiLinearProgress-colorPrimary MuiLinearProgress-determinate css-1op7yez-MuiLinearProgress-root"
     role="progressbar"
   >
     <span
@@ -19,7 +19,7 @@ exports[`LinearProgress should render 1`] = `
   </span>
   <span
     aria-hidden="true"
-    class="MuiTypography-root MuiTypography-body2 css-1w1drwk-MuiTypography-root"
+    class="MuiTypography-root MuiTypography-body2 css-qlyme0-MuiTypography-root"
   >
     60%
   </span>

@@ -1,5 +1,6 @@
+import { useId } from 'react';
+import Typography from '@mui/material/Typography';
 import preview from '../../../.storybook/preview';
-import Typography from '../Typography';
 import LinearProgress from './LinearProgress';
 import linearProgressNotes from './linearProgressNotes.md';
 
@@ -9,7 +10,7 @@ const VARIANTS = ['determinate', 'buffer', 'indeterminate', 'query'] as const;
 
 const gridStyle = {
   display: 'grid',
-  gridTemplateColumns: 'auto 320px',
+  gridTemplateColumns: 'auto minmax(0, 320px)',
   alignItems: 'center',
   gap: '16px 24px'
 };
@@ -23,7 +24,7 @@ const meta = preview.meta({
   argTypes: {
     color: { control: 'select', options: COLORS },
     size: { control: 'select', options: SIZES },
-    variant: { control: 'select', options: VARIANTS },
+    variant: { control: 'select', options: VARIANTS, table: { defaultValue: { summary: 'determinate with a value, indeterminate without' } } },
     value: { control: { type: 'range', min: 0, max: 100 } },
     valueBuffer: { control: { type: 'range', min: 0, max: 100 } }
   },
@@ -36,12 +37,16 @@ const meta = preview.meta({
 });
 
 export const linearProgress = meta.story({
-  render: args => (
-    <div style={{ width: 360 }}>
-      <Typography id="upload-label" variant="body2" gutterBottom>Uploading quarterly-report.pdf</Typography>
-      <LinearProgress {...args} aria-labelledby="upload-label" />
-    </div>
-  )
+  render: function LinearProgressStory(args) {
+    const labelId = useId();
+
+    return (
+      <div style={{ width: 360 }}>
+        <Typography id={labelId} variant="body2" color="textPrimary" gutterBottom>Uploading quarterly-report.pdf</Typography>
+        <LinearProgress {...args} aria-labelledby={labelId} />
+      </div>
+    );
+  }
 });
 
 export const colors = meta.story({
@@ -51,7 +56,7 @@ export const colors = meta.story({
   render: args => (
     <div style={gridStyle}>
       {COLORS.flatMap(color => [
-        <Typography key={color} variant="body2" id={`color-${color}`}>{color}</Typography>,
+        <Typography key={color} id={`color-${color}`} variant="body2" color="textPrimary">{color}</Typography>,
         <LinearProgress key={`${color}-bar`} {...args} color={color} aria-labelledby={`color-${color}`} />
       ])}
     </div>
@@ -65,7 +70,7 @@ export const sizes = meta.story({
   render: args => (
     <div style={gridStyle}>
       {SIZES.flatMap(size => [
-        <Typography key={size} variant="body2" id={`size-${size}`}>{size}</Typography>,
+        <Typography key={size} id={`size-${size}`} variant="body2" color="textPrimary">{size}</Typography>,
         <LinearProgress key={`${size}-bar`} {...args} size={size} aria-labelledby={`size-${size}`} />
       ])}
     </div>
@@ -83,7 +88,7 @@ export const variants = meta.story({
   render: args => (
     <div style={gridStyle}>
       {VARIANTS.flatMap(variant => [
-        <Typography key={variant} variant="body2" id={`variant-${variant}`}>{variant}</Typography>,
+        <Typography key={variant} id={`variant-${variant}`} variant="body2" color="textPrimary">{variant}</Typography>,
         <LinearProgress key={`${variant}-bar`} {...args} variant={variant} aria-labelledby={`variant-${variant}`} />
       ])}
     </div>
