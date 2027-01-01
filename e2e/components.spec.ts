@@ -39,6 +39,20 @@ test('Chip shows its label', async ({ page }) => {
   await expect(story.getByRole('button', { name: 'test@turekworks.com' })).toBeVisible();
 });
 
+test('CircularProgress draws its arc in the alert color with round ends', async ({ page }) => {
+  const story = await openStory(page, 'core-circularprogress--circular-progress&args=color:alert;value:25');
+  const progressbar = story.getByRole('progressbar', { name: 'Uploading quarterly-report.pdf' });
+  await expect(story.getByText('25%')).toBeVisible();
+  const arc = progressbar.locator('.MuiCircularProgress-circle');
+  await expect(arc).toHaveCSS('stroke', 'rgb(255, 61, 127)');
+  await expect(arc).toHaveCSS('stroke-linecap', 'round');
+  await expect(progressbar.locator('.MuiCircularProgress-track')).toHaveCSS('opacity', '0.12');
+  // Forced colors would leave the track too faint to see
+  await page.emulateMedia({ forcedColors: 'active' });
+  await expect(arc).toHaveCSS('stroke', 'rgb(0, 0, 0)');
+  await expect(progressbar.locator('.MuiCircularProgress-track')).toHaveCSS('opacity', '1');
+});
+
 test('CopyText copies its text to the clipboard', async ({ page, context }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   const story = await openStory(page, 'novel-features-copytext--copy-text');

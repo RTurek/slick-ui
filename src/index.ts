@@ -11,3 +11,5 @@ export { default as Tooltip } from './components/Tooltip';
 export { default as Divider } from './components/Divider';
 
 export { default as LinearProgress } from './components/LinearProgress';
+
+export { default as CircularProgress } from './components/CircularProgress';
