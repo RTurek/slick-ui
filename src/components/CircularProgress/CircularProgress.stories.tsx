@@ -32,8 +32,7 @@ const meta = preview.meta({
     color: { control: 'select', options: COLORS },
     size: { control: 'select', options: SIZES },
     variant: { control: 'select', options: VARIANTS, table: { defaultValue: { summary: 'determinate with a value, indeterminate without' } } },
-    value: { control: { type: 'range', min: 0, max: 100 } },
-    thickness: { control: { type: 'range', min: 1, max: 10, step: 0.2 } }
+    value: { control: { type: 'range', min: 0, max: 100 } }
   },
   args: {
     color: 'primary',

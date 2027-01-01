@@ -98,9 +98,9 @@ function CircularProgress({
             '@media (prefers-reduced-motion: reduce)': {
               '& .MuiCircularProgress-circle': { animation: 'none' }
             },
-            // The track is too faint to see against a system background
+            // The track is too faint to see against a system background. Some system colors are close to each other, so it is thinner too
             '@media (forced-colors: active)': {
-              '& .MuiCircularProgress-track': { stroke: 'GrayText', opacity: 1 },
+              '& .MuiCircularProgress-track': { stroke: 'GrayText', opacity: 1, strokeWidth: thickness / 2 },
               '& .MuiCircularProgress-circle': { stroke: 'CanvasText' }
             }
           },
