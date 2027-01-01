@@ -20,6 +20,14 @@ test('CircularProgress should be determinate and draw its value when it has one'
   expect(getCircle(progressbar).style.strokeDashoffset).toBe(`${(2 * Math.PI * 20 / 4).toFixed(3)}px`);
 });
 
+// Material UI only warns once, so this has to come before the other tests that are indeterminate
+test('CircularProgress should not make Material UI warn about a max when it has no value yet', () => {
+  const warn = jest.spyOn(console, 'warn').mockImplementation(() => {});
+  render(<CircularProgress aria-label="Uploading" max={5} />, { wrapper: ThemeWrapper });
+  expect(warn).not.toHaveBeenCalled();
+  warn.mockRestore();
+});
+
 test('CircularProgress should be indeterminate when it has no value', () => {
   const { getByRole } = render(<CircularProgress aria-label="Loading" />, { wrapper: ThemeWrapper });
   const progressbar = getByRole('progressbar');
@@ -51,9 +59,9 @@ test('CircularProgress should take the color of its text when its color is inher
 });
 
 test.each([
-  ['24px', 'small'],
-  ['40px', 'medium'],
-  ['56px', 'large']
+  ['1.5rem', 'small'],
+  ['2.5rem', 'medium'],
+  ['3.5rem', 'large']
 ] as const)('CircularProgress should be %s wide when its size is %s', (width, size) => {
   const { getByRole } = render(<CircularProgress aria-label="Uploading" value={60} size={size} />, { wrapper: ThemeWrapper });
   const progressbar = getByRole('progressbar');
@@ -63,7 +71,7 @@ test.each([
 
 test('CircularProgress should be medium when it has no size', () => {
   const { getByRole } = render(<CircularProgress aria-label="Uploading" value={60} />, { wrapper: ThemeWrapper });
-  expect(getByRole('progressbar').style.width).toBe('40px');
+  expect(getByRole('progressbar').style.width).toBe('2.5rem');
 });
 
 test('CircularProgress should draw an arc 4 wide when it has no thickness', () => {
@@ -103,6 +111,17 @@ test('CircularProgress should not draw a dot when it has no progress yet', () =>
   expect(getComputedStyle(getCircle(getByRole('progressbar'))).strokeLinecap).toBe('butt');
 });
 
+test.each([
+  ['round', 96, 4],
+  ['butt', 97, 4],
+  ['butt', 100, 4],
+  ['round', 94, 6],
+  ['butt', 96, 6]
+])('CircularProgress should have %s ends at %s%% with a thickness of %s', (linecap, value, thickness) => {
+  const { getByRole } = render(<CircularProgress aria-label="Uploading" value={value} thickness={thickness} />, { wrapper: ThemeWrapper });
+  expect(getComputedStyle(getCircle(getByRole('progressbar'))).strokeLinecap).toBe(linecap);
+});
+
 test('CircularProgress should keep the sx it is given', () => {
   const { getByRole } = render(<CircularProgress aria-label="Uploading" value={60} sx={{ opacity: 0.5 }} />, { wrapper: ThemeWrapper });
   expect(getComputedStyle(getByRole('progressbar')).opacity).toBe('0.5');
@@ -124,7 +143,11 @@ test('CircularProgress should show its value as a percentage in the middle of th
   expect(style.inset).toBe('0');
   expect(style.alignItems).toBe('center');
   expect(style.justifyContent).toBe('center');
-  expect(getComputedStyle(text.parentElement as Element).position).toBe('relative');
+  const parentStyle = getComputedStyle(text.parentElement as Element);
+  expect(parentStyle.position).toBe('relative');
+  // A flex or grid parent would stretch it otherwise, and move the percentage out of the circle
+  expect(parentStyle.width).toBe('fit-content');
+  expect(parentStyle.height).toBe('fit-content');
 });
 
 test.each([
@@ -169,13 +192,6 @@ test('CircularProgress should show 0% when max is not above min', () => {
   const { container } = render(<CircularProgress aria-label="Uploading" value={0} max={0} showValue />, { wrapper: ThemeWrapper });
   expect(container.textContent).toBe('0%');
   error.mockRestore();
-});
-
-test('CircularProgress should not make Material UI warn about a max when it has no value yet', () => {
-  const warn = jest.spyOn(console, 'warn').mockImplementation(() => {});
-  render(<CircularProgress aria-label="Uploading" max={5} />, { wrapper: ThemeWrapper });
-  expect(warn).not.toHaveBeenCalled();
-  warn.mockRestore();
 });
 
 test('CircularProgress should not show its value without showValue', () => {

@@ -2,16 +2,16 @@
 
 exports[`CircularProgress should render 1`] = `
 <span
-  class="CircularProgress__StyledCircularProgress-sc-y0ioys-0 gLIdaL"
+  class="CircularProgress__StyledCircularProgress-sc-y0ioys-0 cBiXzi"
 >
   <span
     aria-label="Uploading"
     aria-valuemax="100"
     aria-valuemin="0"
     aria-valuenow="60"
-    class="MuiCircularProgress-root MuiCircularProgress-determinate MuiCircularProgress-colorPrimary css-1wt54q6-MuiCircularProgress-root"
+    class="MuiCircularProgress-root MuiCircularProgress-determinate MuiCircularProgress-colorPrimary css-17yctxs-MuiCircularProgress-root"
     role="progressbar"
-    style="width: 40px; height: 40px; transform: rotate(-90deg);"
+    style="width: 2.5rem; height: 2.5rem; transform: rotate(-90deg);"
   >
     <svg
       class="MuiCircularProgress-svg css-54pwck-MuiCircularProgress-svg"

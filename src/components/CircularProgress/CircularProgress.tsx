@@ -16,10 +16,11 @@ declare module '@mui/material/CircularProgress' {
   }
 }
 
+// In rem, so that the circle grows along with the percentage inside it
 const SIZES = {
-  small: 24,
-  medium: 40,
-  large: 56
+  small: '1.5rem',
+  medium: '2.5rem',
+  large: '3.5rem'
 };
 
 const FONT_SIZES: Record<keyof typeof SIZES, string> = {
@@ -31,13 +32,15 @@ const FONT_SIZES: Record<keyof typeof SIZES, string> = {
 const StyledCircularProgress = styled.span`
   position: relative;
   display: inline-flex;
+  width: fit-content;
+  height: fit-content;
   vertical-align: middle;
 `;
 
 interface CircularProgressProps extends MaterialCircularProgressProps {
   /** Color from the theme, used for the arc. The track behind it is a lighter shade of it */
   color?: MaterialCircularProgressProps['color'];
-  /** Width and height of the circle: 24px, 40px or 56px */
+  /** Width and height of the circle: 24px, 40px or 56px at the default font size */
   size?: keyof typeof SIZES;
   /** Width of the arc, relative to the size of the circle */
   thickness?: MaterialCircularProgressProps['thickness'];
@@ -76,6 +79,9 @@ function CircularProgress({
   // Material UI ignores the value, min and max of the indeterminate variant, and warns about a min or max
   const isDeterminate = variant === 'determinate';
   const hasValue = value !== undefined && isDeterminate;
+  const progress = hasValue && max > min ? (value - min) / (max - min) : 0;
+  // How much longer the round ends make the arc. Material UI draws it in a 44px wide viewBox
+  const roundEnds = thickness / (Math.PI * (44 - thickness));
 
   return (
     <StyledCircularProgress>
@@ -91,9 +97,8 @@ function CircularProgress({
         enableTrackSlot={enableTrackSlot}
         sx={[
           {
-            '& .MuiCircularProgress-circle': { strokeLinecap: 'round' },
-            // A round end would still draw a dot when there is no progress yet
-            '&.MuiCircularProgress-determinate .MuiCircularProgress-circle': hasValue && value <= min ? { strokeLinecap: 'butt' } : {},
+            // Round ends could draw a dot when there is no progress yet, and would close the circle just before it is done
+            '& .MuiCircularProgress-circle': { strokeLinecap: isDeterminate && (progress <= 0 || progress > 1 - roundEnds) ? 'butt' : 'round' },
             // Material UI only stops these when the theme has motion.reducedMotion. Turning is enough to show that it is busy
             '@media (prefers-reduced-motion: reduce)': {
               '& .MuiCircularProgress-circle': { animation: 'none' }
@@ -125,7 +130,7 @@ function CircularProgress({
             fontVariantNumeric: 'tabular-nums'
           }}
         >
-          {`${max > min ? Math.round((value - min) / (max - min) * 100) : 0}%`}
+          {`${Math.round(progress * 100)}%`}
         </MaterialTypography>
       )}
     </StyledCircularProgress>

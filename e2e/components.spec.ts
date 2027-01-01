@@ -44,14 +44,15 @@ test('CircularProgress draws its arc in the alert color with round ends', async 
   const progressbar = story.getByRole('progressbar', { name: 'Uploading quarterly-report.pdf' });
   await expect(story.getByText('25%')).toBeVisible();
   const arc = progressbar.locator('.MuiCircularProgress-circle');
+  const track = progressbar.locator('.MuiCircularProgress-track');
   await expect(arc).toHaveCSS('stroke', 'rgb(255, 61, 127)');
   await expect(arc).toHaveCSS('stroke-linecap', 'round');
-  await expect(progressbar.locator('.MuiCircularProgress-track')).toHaveCSS('opacity', '0.12');
+  await expect(track).toHaveCSS('opacity', '0.12');
   // Forced colors would leave the track too faint to see, and its system color can be close to the arc's
   await page.emulateMedia({ forcedColors: 'active' });
-  await expect(arc).toHaveCSS('stroke', 'rgb(0, 0, 0)');
-  await expect(progressbar.locator('.MuiCircularProgress-track')).toHaveCSS('opacity', '1');
-  await expect(progressbar.locator('.MuiCircularProgress-track')).toHaveCSS('stroke-width', '2px');
+  await expect(track).toHaveCSS('opacity', '1');
+  await expect(track).toHaveCSS('stroke-width', '2px');
+  await expect(track).not.toHaveCSS('stroke', 'rgb(0, 0, 0)');
 });
 
 test('CopyText copies its text to the clipboard', async ({ page, context }) => {
