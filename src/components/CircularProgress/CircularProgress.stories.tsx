@@ -32,7 +32,7 @@ const meta = preview.meta({
     color: { control: 'select', options: COLORS },
     size: { control: 'select', options: SIZES },
     variant: { control: 'select', options: VARIANTS, table: { defaultValue: { summary: 'determinate with a value, indeterminate without' } } },
-    value: { control: { type: 'range', min: 0, max: 100 } }
+    value: { control: { type: 'range', min: 0, max: 100 }, table: { defaultValue: { summary: 'none, so it keeps turning' } } }
   },
   args: {
     color: 'primary',
