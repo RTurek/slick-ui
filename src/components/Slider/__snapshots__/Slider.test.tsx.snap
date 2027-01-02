@@ -1,0 +1,49 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`Slider should render 1`] = `
+<span
+  class="MuiSlider-root MuiSlider-colorPrimary MuiSlider-sizeMedium css-1kv58ol-MuiSlider-root"
+>
+  <span
+    class="MuiSlider-rail css-hat6nr-MuiSlider-rail"
+  />
+  <span
+    class="MuiSlider-track css-xvk2i-MuiSlider-track"
+    style="left: 0%; width: 30%;"
+  />
+  <span
+    class="MuiSlider-thumb MuiSlider-thumb css-1xkb7k8-MuiSlider-thumb"
+    data-index="0"
+    style="left: 30%;"
+  >
+    <input
+      aria-label="Volume"
+      aria-orientation="horizontal"
+      aria-valuemax="100"
+      aria-valuemin="0"
+      aria-valuenow="30"
+      data-index="0"
+      max="100"
+      min="0"
+      step="1"
+      style="border: 0px; clip-path: inset(50%); height: 100%; margin: -1px; overflow: hidden; padding: 0px; position: absolute; white-space: nowrap; width: 100%; direction: ltr;"
+      type="range"
+      value="30"
+    />
+    <span
+      aria-hidden="true"
+      class="MuiSlider-valueLabel css-11ruumn-MuiSlider-valueLabel"
+    >
+      <span
+        class="MuiSlider-valueLabelCircle"
+      >
+        <span
+          class="MuiSlider-valueLabelLabel"
+        >
+          30
+        </span>
+      </span>
+    </span>
+  </span>
+</span>
+`;
