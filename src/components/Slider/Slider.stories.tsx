@@ -33,7 +33,8 @@ const meta = preview.meta({
     defaultValue: { control: false },
     marks: { control: false },
     valueLabelFormat: { control: false },
-    getAriaValueText: { control: false }
+    getAriaValueText: { control: false, table: { defaultValue: { summary: 'valueLabelFormat, when it is a function that returns text' } } },
+    step: { control: 'number' }
   },
   args: {
     color: 'primary',
