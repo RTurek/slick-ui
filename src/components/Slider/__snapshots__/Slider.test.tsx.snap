@@ -2,7 +2,7 @@
 
 exports[`Slider should render 1`] = `
 <span
-  class="MuiSlider-root MuiSlider-colorPrimary MuiSlider-sizeMedium css-1kv58ol-MuiSlider-root"
+  class="MuiSlider-root MuiSlider-colorPrimary MuiSlider-sizeMedium css-1rcxgam-MuiSlider-root"
 >
   <span
     class="MuiSlider-rail css-hat6nr-MuiSlider-rail"

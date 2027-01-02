@@ -80,6 +80,27 @@ test('Slider should show and read out the text of valueLabelFormat', () => {
   expect(getByRole('slider').getAttribute('aria-valuetext')).toBe('21°C');
 });
 
+test('Slider should read out the text of each thumb of a range', () => {
+  const { getByRole } = render(
+    <Slider
+      getAriaLabel={index => (index === 0 ? 'Lowest price' : 'Highest price')}
+      defaultValue={[20, 80]}
+      valueLabelFormat={(value, index) => `${index === 0 ? 'From' : 'To'} $${value}`}
+    />,
+    { wrapper: ThemeWrapper }
+  );
+  expect(getByRole('slider', { name: 'Lowest price' }).getAttribute('aria-valuetext')).toBe('From $20');
+  expect(getByRole('slider', { name: 'Highest price' }).getAttribute('aria-valuetext')).toBe('To $80');
+});
+
+test('Slider should read out the number that valueLabelFormat returns', () => {
+  const { getByRole } = render(
+    <Slider aria-label="Opacity" defaultValue={0.5} max={1} step={0.1} valueLabelFormat={value => value * 100} />,
+    { wrapper: ThemeWrapper }
+  );
+  expect(getByRole('slider').getAttribute('aria-valuetext')).toBe('50');
+});
+
 test('Slider should read out the value when valueLabelFormat does not return text', () => {
   const { getByRole } = render(
     <Slider aria-label="Temperature" defaultValue={20} valueLabelFormat={value => <strong>{value}</strong>} />,
@@ -147,6 +168,11 @@ test('Slider should use its size', () => {
   expect(getComputedStyle(container.querySelector('.MuiSlider-thumb') as Element).width).toBe('12px');
 });
 
+test('Slider should be medium when it has no size', () => {
+  const { container } = render(<Slider aria-label="Volume" />, { wrapper: ThemeWrapper });
+  expect(container.firstElementChild?.className).toContain('MuiSlider-sizeMedium');
+});
+
 test('Slider should be vertical when its orientation is vertical', () => {
   const { container, getByRole } = render(<Slider aria-label="Bass" orientation="vertical" />, { wrapper: ThemeWrapper });
   expect(container.firstElementChild?.className).toContain('MuiSlider-vertical');
@@ -165,6 +191,18 @@ test('Slider should disable its thumb and grey out when disabled', () => {
   expect(getByRole('slider')).toHaveProperty('disabled', true);
   expect(container.firstElementChild?.className).toContain('Mui-disabled');
   expect(getComputedStyle(container.firstElementChild as Element).color).toBe('rgb(189, 189, 189)');
+});
+
+test('Slider should keep the sx it is given', () => {
+  const { container } = render(<Slider aria-label="Volume" sx={{ opacity: 0.5 }} />, { wrapper: ThemeWrapper });
+  expect(getComputedStyle(container.firstElementChild as Element).opacity).toBe('0.5');
+});
+
+test('Slider should keep every style of an sx array', () => {
+  const { container } = render(<Slider aria-label="Volume" sx={[{ margin: 2 }, { opacity: 0.5 }]} />, { wrapper: ThemeWrapper });
+  const style = getComputedStyle(container.firstElementChild as Element);
+  expect(style.margin).toBe('16px');
+  expect(style.opacity).toBe('0.5');
 });
 
 test('Slider should pass other props on to the Material Slider', () => {

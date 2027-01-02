@@ -107,14 +107,15 @@ test('Radio moves to the next option in the alert color when ArrowDown is presse
 test('Slider jumps to where its track is clicked and shows the value above its alert colored thumb', async ({ page }) => {
   const story = await openStory(page, 'inputs-slider--slider&args=color:alert');
   const slider = story.getByRole('slider', { name: 'Volume' });
-  const box = await story.locator('.MuiSlider-root').boundingBox();
-  expect(box).not.toBeNull();
-  if (box) {
-    await page.mouse.click(box.x + box.width * 0.75, box.y + box.height / 2);
-  }
+  // The slider is 320px wide, so this is 75% of the way
+  await story.locator('.MuiSlider-root').click({ position: { x: 240, y: 15 } });
   await expect(slider).toHaveAttribute('aria-valuenow', '75');
   await expect(story.locator('.MuiSlider-valueLabelOpen')).toHaveText('75');
   await expect(story.locator('.MuiSlider-thumb')).toHaveCSS('background-color', 'rgb(255, 61, 127)');
+  // Forced colors take away the shadow that shows the focus
+  await page.emulateMedia({ forcedColors: 'active' });
+  await page.keyboard.press('ArrowRight');
+  await expect(story.locator('.MuiSlider-thumb')).toHaveCSS('outline-style', 'solid');
 });
 
 test('Switch turns on when it is clicked', async ({ page }) => {

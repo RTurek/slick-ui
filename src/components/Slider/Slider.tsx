@@ -1,3 +1,4 @@
+import type { ReactElement } from 'react';
 import { useTheme } from '@mui/material/styles';
 import MaterialSlider, { type SliderProps as MaterialSliderProps } from '@mui/material/Slider';
 
@@ -14,19 +15,19 @@ declare module '@mui/material/Slider' {
   }
 }
 
-interface SliderProps extends MaterialSliderProps {
+interface SliderProps<Value extends number | readonly number[] = number | number[]> extends MaterialSliderProps<'span', unknown, Value> {
   /** Color from the theme, used for the thumb and the track */
   color?: MaterialSliderProps['color'];
   /** Size of the track and the thumb */
   size?: MaterialSliderProps['size'];
   /** Value, when you control it. Two numbers make a range with two thumbs */
-  value?: MaterialSliderProps['value'];
+  value?: MaterialSliderProps<'span', unknown, Value>['value'];
   /** Value to start with, when you don't control it. Two numbers make a range with two thumbs */
-  defaultValue?: MaterialSliderProps['defaultValue'];
+  defaultValue?: MaterialSliderProps<'span', unknown, Value>['defaultValue'];
   /** Fires with the event, the new value and the index of the thumb that moved, while it moves */
-  onChange?: MaterialSliderProps['onChange'];
-  /** Fires with the event and the new value when the thumb is let go */
-  onChangeCommitted?: MaterialSliderProps['onChangeCommitted'];
+  onChange?: MaterialSliderProps<'span', unknown, Value>['onChange'];
+  /** Fires with the event and the new value when the thumb is let go, and on every press of a key that moves it, such as an arrow key */
+  onChangeCommitted?: MaterialSliderProps<'span', unknown, Value>['onChangeCommitted'];
   /** Lowest value */
   min?: MaterialSliderProps['min'];
   /** Highest value */
@@ -68,6 +69,7 @@ function Slider({
   'aria-valuetext': ariaValueText,
   // Material UI uses getAriaValueText over aria-valuetext, so it must not replace one that is given
   getAriaValueText = ariaValueText === undefined ? formattedValueText(valueLabelFormat) : undefined,
+  sx,
   ...otherProps
 }: SliderProps) {
   const theme = useTheme();
@@ -83,8 +85,25 @@ function Slider({
       valueLabelFormat={valueLabelFormat}
       aria-valuetext={ariaValueText}
       getAriaValueText={getAriaValueText}
+      sx={[
+        {
+          // Forced colors take away the shadow that shows the focus, the grey of a disabled slider and the marks
+          '@media (forced-colors: active)': {
+            '& .MuiSlider-thumb.Mui-focusVisible': { outline: '2px solid Highlight', outlineOffset: 2 },
+            '&.Mui-disabled .MuiSlider-thumb, &.Mui-disabled .MuiSlider-track': { borderColor: 'GrayText' },
+            '& .MuiSlider-mark': { backgroundColor: 'CanvasText' }
+          }
+        },
+        ...(Array.isArray(sx) ? sx : [sx])
+      ]}
     />
   );
 }
 
-export default Slider;
+// Like Material UI's own type, so that onChange gets a number for a number and an array for an array
+export default Slider as {
+  (props: SliderProps<number>): ReactElement;
+  (props: SliderProps<number[]>): ReactElement;
+  (props: SliderProps<readonly number[]>): ReactElement;
+  (props: SliderProps): ReactElement;
+};

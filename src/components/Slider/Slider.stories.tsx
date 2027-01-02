@@ -60,7 +60,7 @@ export const slider = meta.story({
 
     return (
       <div style={{ width: 320, maxWidth: '100%' }}>
-        <Typography id={labelId} variant="body2" color="textPrimary" gutterBottom>Volume</Typography>
+        <Typography id={labelId} variant="body2" color="textPrimary" sx={{ mb: 4 }}>Volume</Typography>
         <Slider
           {...args}
           aria-labelledby={labelId}
@@ -75,21 +75,23 @@ export const slider = meta.story({
 });
 
 export const range = meta.story({
+  args: {
+    min: 0,
+    max: 1000,
+    step: 50,
+    shiftStep: 100
+  },
   render: function RangeStory({ onChange, ...args }) {
     const [price, setPrice] = useState([200, 800]);
     const labelId = useId();
 
     return (
-      <div style={{ width: 320, maxWidth: '100%' }}>
-        <Typography id={labelId} variant="body2" color="textPrimary" gutterBottom>Price</Typography>
+      <div role="group" aria-labelledby={labelId} style={{ width: 320, maxWidth: '100%' }}>
+        <Typography id={labelId} variant="body2" color="textPrimary" sx={{ mb: 4 }}>Price</Typography>
         <Slider
           {...args}
-          aria-labelledby={labelId}
           getAriaLabel={index => (index === 0 ? 'Lowest price' : 'Highest price')}
           valueLabelFormat={value => `$${value}`}
-          min={0}
-          max={1000}
-          step={50}
           value={price}
           onChange={(event, value, activeThumb) => {
             if (Array.isArray(value)) {
@@ -105,19 +107,21 @@ export const range = meta.story({
 });
 
 export const marks = meta.story({
+  args: {
+    min: 10,
+    max: 30,
+    step: 1
+  },
   render: function MarksStory(args) {
     const labelId = useId();
 
     return (
       <div style={{ width: 320, maxWidth: '100%', padding: '0 16px' }}>
-        <Typography id={labelId} variant="body2" color="textPrimary" gutterBottom>Thermostat</Typography>
+        <Typography id={labelId} variant="body2" color="textPrimary" sx={{ mb: 4 }}>Thermostat</Typography>
         <Slider
           {...args}
           aria-labelledby={labelId}
           defaultValue={20}
-          min={10}
-          max={30}
-          step={1}
           marks={[10, 15, 20, 25, 30].map(value => ({ value, label: `${value}°C` }))}
           valueLabelFormat={value => `${value}°C`}
         />
@@ -177,8 +181,12 @@ export const states = meta.story({
 });
 
 export const vertical = meta.story({
+  args: {
+    min: -12,
+    max: 12
+  },
   render: args => (
-    <div style={{ display: 'flex', gap: 32 }}>
+    <div style={{ display: 'flex', gap: 72 }}>
       {['Bass', 'Mid', 'Treble'].map((band, index) => (
         <div key={band} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8 }}>
           <div style={{ height: 160 }}>
@@ -186,8 +194,6 @@ export const vertical = meta.story({
               {...args}
               orientation="vertical"
               defaultValue={[4, -2, 6][index]}
-              min={-12}
-              max={12}
               valueLabelFormat={value => `${value > 0 ? '+' : ''}${value} dB`}
               aria-labelledby={`band-${band}`}
             />
